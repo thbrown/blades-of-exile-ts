@@ -1378,8 +1378,9 @@ changed for BoE scenarios without a ruling.
 
 ### 63. How long a hit stays up, and how long a sound holds the game (2026-10-09)
 
-**DECIDED: faster than both originals, by the user's ruling after
-play-testing.** After a hit's sound, both originals' `boom_space` holds the
+**DECIDED: every blocking sound holds the game for its whole length and
+nothing more (the user's ruling, 2026-10-10; it replaces the 2026-10-09
+ruling below).** Both originals add a beat after it; the port doesn't. After a hit's sound, both originals' `boom_space` holds the
 sprite for `Delay(10)` (GRAPHICS.CPP:2349; E3's `1050:5d1f`), 160ms at 16ms a
 tick (GLOBAL.CPP:92, E3's `1048:024c`), and 12 ticks more for the squish
 (sound type 6); with sounds off, `GameSpeed * 3 + 4` ticks more. And every
@@ -1416,6 +1417,22 @@ Then (2026-10-10), by the same play-testing:
   only because MS Sans Serif Bold's digits are wide; this font's are not.
 
 Timing and placement only; no draws.
+
+Then (2026-10-10, later) **the user reversed the half-sound ruling**: a
+Fireball's damage numbers came up together, but its death cries and the
+level-ups after them ran into one another. Now:
+
+- **A hit holds for its whole blocking sound**, no `Delay(10)` after it;
+  `BOOM_MS` only with nothing blocking (sounds off, or an async sound). A
+  sword's 0.16–0.39s, against 0.27s before.
+- **Any other blocking sound holds the game for its whole length**
+  (`soundWait`), unpaced: the pace keys no longer reach it.
+- **A volley holds the game for its roar** (`runBoomAnim`): `play_sound` is
+  async there, but both originals' `do_explosion_anim` then wait until
+  `snd_len + 100` ms (E3's `1098:7a1b`); the port waits the length without
+  the 100 (a Fireball's 1.45s). The blast is still drawn for `volleyMs()` and
+  its linger, then the screen is clear while the roar ends, as in E3. The
+  `VOLLEY_EXTRA` booking above is now the floor, for sounds off.
 
 ### 64. Whose script a wandering group runs (2026-10-09)
 

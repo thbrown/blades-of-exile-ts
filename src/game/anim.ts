@@ -73,18 +73,15 @@ export function setCombatPace(value: number): void {
 }
 
 /**
- * How much of a blocking sound the game waits for: **half of it, at the
- * current pace.** Both originals wait for the whole sound (`livingSound`);
- * at that, a fight with sounds on ran at about half the speed play-testing
- * had settled on (2026-10-09), and the pace keys couldn't touch it. Half
- * keeps what blocking is for (a dual-wielder's two blows, a volley's death
- * cries, heard one after another rather than all at once) and the rest of
- * each sound plays on under the next thing. DIVERGENCES.md §63.
+ * How long a blocking sound holds the game: **the whole sound, and nothing
+ * more**, whatever the pace (a sound plays at its own speed). Both originals
+ * wait for the whole sound (`livingSound`) and then add a beat of their own;
+ * the port drops the beat. That is what keeps a dual-wielder's two blows, a
+ * fireball's death cries and the level-ups after them heard one after
+ * another rather than on top of each other. DIVERGENCES.md §63.
  */
-export const SOUND_WAIT_SHARE = 0.5;
-
 export function soundWait(soundMs: number): number {
-  return soundMs > 0 ? paced(soundMs * SOUND_WAIT_SHARE) : 0;
+  return Math.max(0, soundMs);
 }
 
 /** A faithful duration in ms, at the current pace. */

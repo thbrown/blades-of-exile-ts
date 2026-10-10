@@ -17514,6 +17514,18 @@ each other):
       numbers are centred by their width, the hit sprites' pixels being
       centred at 13.5–14px. DIVERGENCES §63.
 
+- [x] **(2026-10-10, later) "Block for the whole of the blocking sounds,
+      not any extra: a Fireball's damage all together, then distinct death
+      cries, then distinct level-ups."** The order was already blast →
+      `handleMarkedDamage` (deaths) → `award_xp` (sound 7), but each sound
+      booked half its length and the roar none, so they overlapped. Now a
+      hit's slot is its sound (`BOOM_MS` if none blocks), `soundWait` is the
+      whole sound unpaced, and `runBoomAnim` books the volley's roar
+      (`max(volleyMs(), roar)`; 1.45s for a Fireball) while drawing the blast
+      for `volleyMs()` as before. Sound 10 (cold's roar) joins
+      `COMBAT_SOUNDS` so its length is known on the first cast. DIVERGENCES
+      §63.
+
 ### EXILE3.EXE's combat timings, measured (2026-10-10)
 
 `tools/e3convert/emu/timings.py SAVE` runs E3's own `boom_space`
@@ -17552,10 +17564,10 @@ Against the port at pace 1 (× `PACE_BASELINE` 0.9):
 | arrow flight | 450 | 450 |
 | one-target Fireball flight | 700 | 630 |
 | Fireball blast, visible | ≈ 512 | 765 (`VOLLEY_EXTRA`, `VOLLEY_LINGER_MS`) |
-| Fireball blast, game held | 1612 | 405 |
+| Fireball blast, game held | 1612 | 1450 (the roar; was 405) |
 | monster step dwell | 16 (144 at speed 3) | 165 (`MONSTER_DWELL_TICKS` 9 + 2) |
 | after an action | 128 | 120 (`ACTION_PAUSE_MS`) |
-| other blocking sounds | 100% of the WAV | 45% (`soundWait`) |
+| other blocking sounds | 100% of the WAV | 100% (`soundWait`; was 45%) |
 
 The emulator can't see drawing time on 1997 hardware: every monster step
 redraws the whole terrain, and a missile redraws 60–100 times. Nor can it see
@@ -17621,8 +17633,8 @@ and the Great Circle's (62) can-find byte, 20 in E3 and 1 in the port, both
 **Next session starts here (2026-10-10):**
 
 1. **Set the combat knobs against the measurements above** and the user's
-   video of the original: chiefly whether a Fireball should hold the game
-   for its sound (1.6 s; the port holds 0.4) and whether monster steps
+   video of the original: a Fireball now holds the game for its roar
+   (1.45 s, decided 2026-10-10); still open, whether monster steps
    should dwell at E3's speed 1 (16 ms plus a redraw) or stay at 165 ms.
    Misses and deaths are `boom_space` too (a miss's swish is its sound), so
    the hit row covers them.

@@ -217,11 +217,10 @@ export function runBoomAnim(rng?: GameRng, onFrame?: () => void, snd = -1): void
   volleyOpen = false;
   queued = [];
   if (toPlay.length === 0) return;
-  // One slot for the whole volley: `do_explosion_anim` draws every explosion
-  // it collected in the same frames and sleeps once, so they land together —
-  // after whatever the missiles booked, and before whatever comes next.
-  const span = volleyMs();
-  const starts = animBook(span);
+  // One slot for the whole volley (booked below, once its sound's length is
+  // known): `do_explosion_anim` draws every explosion it collected in the
+  // same frames and sleeps once, so they land together — after whatever the
+  // missiles booked, and before whatever comes next.
   // `place_type == 1` scatters an explosion around its square, rolled here
   // (the C++ does it in the set-up loop of `do_explosion_anim`, before the
   // sound), which is what keeps the ordering of these two rolls per explosion.
@@ -241,12 +240,20 @@ export function runBoomAnim(rng?: GameRng, onFrame?: () => void, snd = -1): void
   const curBoomType = toPlay[toPlay.length - 1]!.type;
   const file = snd !== -1 ? snd
     : curBoomType < 6 ? (BOOM_TYPE_SOUND[curBoomType] ?? 1) : 1;
-  // `play_sound(-1 * snd_num)` (boe.newgraph.cpp:611): the volley's noise is
-  // the asynchronous kind, so it doesn't hold the blast up.
-  if (file > 0) livingSound(-file);
+  // `play_sound(-1 * snd_num)` (boe.newgraph.cpp:611) is asynchronous, but
+  // both originals' `do_explosion_anim` then wait, the screen clear, until
+  // the sound is over (`snd_len[type] + 100` ms from its start; E3's
+  // `1098:7a1b`): a Fireball holds the game for its roar. So does the port,
+  // without the 100, so the death cries and level-ups after it are heard on
+  // their own (DIVERGENCES §63). The slot is at least `volleyMs()`, for the
+  // blast to be seen with sounds off.
+  const at = animAt();
+  const roar = file > 0 ? soundWait(livingSound(file, at)) : 0;
+  const span = Math.max(volleyMs(), roar);
+  const starts = animBook(span);
   for (const boom of toPlay) {
     if (boom.type < 0 || boom.type > 6) continue;
-    sink?.({ ...boom, starts, expires: starts + span + paced(VOLLEY_LINGER_MS) });
+    sink?.({ ...boom, starts, expires: starts + volleyMs() + paced(VOLLEY_LINGER_MS) });
   }
   // **Eleven frames, and each one is a `draw_terrain(0)`**
   // (boe.newgraph.cpp:616: `for(t = 0; t < 11; t++) { ... draw_terrain(); }` —
@@ -318,10 +325,10 @@ export function boomSpace(
   // free by sleeping through the missile's flight, so `boom_space` isn't even
   // reached until the thing has landed.
   //
-  // **It blocks** in the C++ (`play_sound(sound_to_play)`,
-  // boe.graphics.cpp:1584, after the sprite is drawn): the sprite stays up
-  // while it plays. Here it is heard at the start of the hit's slot, which
-  // holds for `BOOM_MS` whatever its length (below).
+  // **It blocks** (`play_sound(sound_to_play)`, boe.graphics.cpp:1584, after
+  // the sprite is drawn): the sprite stays up while it plays, and the next
+  // blow — a dual-wielder's second weapon — waits for it. So the sound is
+  // heard at the start of the hit's slot and the slot is its length.
   const at = animAt();
   const blocks = file > 0 ? livingSound(file, at) : 0;
   if (type < 0 || type > 6) {
@@ -334,13 +341,14 @@ export function boomSpace(
   // landing on top of it, and anything waiting on the timeline — the rest of
   // the monster's turn, the party-death announcement — waits for the blast.
   //
-  // It holds for `BOOM_MS`, sound or no sound: about 1997's own pause with
-  // sounds off (`Delay(10)` and then `GameSpeed * 3 + 4` ticks, 272ms at the
-  // default speed). Both originals hold it for the whole sound and then
-  // `Delay(10)` (GRAPHICS.CPP:2349; Exile III's `1050:5d1f`), up to 0.6s a
-  // hit; play-testing found fights too slow at that, and the sound starts
-  // with the hit and plays on under the next blow. DIVERGENCES.md §63.
-  const hold = (soundType === 6 ? paced(SQUISH_HOLD_MS) : 0) + boomMs();
+  // It holds for the whole of a blocking sound and nothing more. Both
+  // originals add `Delay(10)` after it (GRAPHICS.CPP:2349; Exile III's
+  // `1050:5d1f`); the port leaves the beat out (DIVERGENCES.md §63). With
+  // nothing blocking (sounds off, or an asynchronous sound) it holds for
+  // `BOOM_MS`, about 1997's own pause with sounds off: `Delay(10)` and then
+  // `GameSpeed * 3 + 4` ticks, 272ms at the default speed.
+  const hold = (soundType === 6 ? paced(SQUISH_HOLD_MS) : 0)
+    + (blocks > 0 ? soundWait(blocks) : boomMs());
   const starts = animBook(hold);
   sink?.({
     where: { ...where }, type, damage, sound: file, starts, expires: starts + hold + paced(BOOM_LINGER_MS),

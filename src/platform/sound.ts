@@ -49,10 +49,10 @@ export const ALWAYS_ASYNC: ReadonlySet<number> = new Set([
  * The blocking sounds a fight makes, warmed at load so the first of each
  * already knows its length: a sound still being fetched can't block, so it
  * would overlap the next. Hits (`boom_space`'s table and the armour's clang),
- * the death cries, and a PC going down.
+ * the death cries, a PC going down, a volley's roar and a level-up.
  */
 const COMBAT_SOUNDS = [
-  2, 3, 4, 5, 7, 12, 14, 18, 19, 21, 29, 30, 31, 32, 33, 51, 52, 53, 60,
+  2, 3, 4, 5, 7, 10, 12, 14, 18, 19, 21, 29, 30, 31, 32, 33, 51, 52, 53, 60,
   69, 70, 71, 72, 73, 75, 86, 87, 88, 89, 97, 98,
 ];
 

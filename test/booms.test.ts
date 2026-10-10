@@ -14,7 +14,7 @@ function capture(fn: () => void): { booms: Boom[]; sounds: number[] } {
   const booms: Boom[] = [];
   const sounds: number[] = [];
   setBoomSink((b) => booms.push(b));
-  setLivingSound((n) => sounds.push(n));
+  setLivingSound((n) => { sounds.push(n); return 0; });
   // `boom_space` asks `party_can_see` before it draws, through a module-level
   // hook installed by whichever `GameSession` was built last. These tests have
   // no session, so take it out of the way rather than depend on that.
@@ -68,12 +68,12 @@ describe('boom_space', () => {
     expect(booms[0]!.damage).toBe(12);
   });
 
-  it('holds a hit for BOOM_MS, paced, however long its sound (DIVERGENCES §63)', () => {
+  it('holds a hit for the whole of its blocking sound and nothing more (DIVERGENCES §63)', () => {
     const booms: Boom[] = [];
     setBoomSink((b) => booms.push(b));
     setBoomScreen(null);
     try {
-      // A sword's hit (70), whose sound is 390ms: it plays on under the next blow.
+      // A sword's hit (70), whose sound blocks for 390ms.
       setLivingSound(() => 390);
       boomSpace({ x: 1, y: 1 }, 3, 5, 2);
       // Nothing blocking (sounds off): BOOM_MS, about 1997's pause then.
@@ -84,11 +84,10 @@ describe('boom_space', () => {
       setLivingSound(null);
     }
     // Seen for its slot and a linger the fight doesn't wait for.
-    const seen = boomMs() + paced(BOOM_LINGER_MS);
-    expect(booms[0]!.expires - booms[0]!.starts).toBeCloseTo(seen);
-    expect(booms[1]!.expires - booms[1]!.starts).toBeCloseTo(seen);
-    // The slot itself: the second hit starts once the first's BOOM_MS is up.
-    expect(booms[1]!.starts - booms[0]!.starts).toBeCloseTo(boomMs());
+    expect(booms[0]!.expires - booms[0]!.starts).toBeCloseTo(390 + paced(BOOM_LINGER_MS));
+    expect(booms[1]!.expires - booms[1]!.starts).toBeCloseTo(boomMs() + paced(BOOM_LINGER_MS));
+    // The slot itself: the second hit starts once the first's sound is over.
+    expect(booms[1]!.starts - booms[0]!.starts).toBeCloseTo(390);
     expect(boomMs()).toBeCloseTo(paced(BOOM_MS));
   });
 
@@ -106,8 +105,29 @@ describe('boom_space', () => {
     expect(next!.starts - blast!.starts).toBeCloseTo(volleyMs());
   });
 
-  it('waits for half a blocking sound, at the pace (DIVERGENCES §63)', () => {
-    expect(soundWait(400)).toBeCloseTo(paced(200));
+  it("holds the fight for a volley's whole roar, but shows the blast for volleyMs (DIVERGENCES §63)", () => {
+    const booms: Boom[] = [];
+    setBoomSink((b) => booms.push(b));
+    setBoomScreen(null);
+    try {
+      // A Fireball's roar (file 5) is 1450ms; the death cry after it, 440ms.
+      setLivingSound(() => 1450);
+      startBoomAnim();
+      boomSpace({ x: 1, y: 1 }, 0, 7, 5, rng());
+      runBoomAnim(rng());
+      setLivingSound(() => 440);
+      boomSpace({ x: 2, y: 2 }, 3, 5, 2);
+    } finally {
+      setBoomSink(null);
+      setLivingSound(null);
+    }
+    const [blast, next] = booms;
+    expect(blast!.expires - blast!.starts).toBeCloseTo(volleyMs() + paced(VOLLEY_LINGER_MS));
+    expect(next!.starts - blast!.starts).toBeCloseTo(1450);
+  });
+
+  it('waits for the whole of a blocking sound, whatever the pace (DIVERGENCES §63)', () => {
+    expect(soundWait(400)).toBe(400);
     expect(soundWait(0)).toBe(0);
   });
 
@@ -154,8 +174,9 @@ describe('do_explosion_anim (a volley)', () => {
       boomSpace({ x: 2, y: 2 }, 0, 9, 5, rng());
       runBoomAnim(rng());
     });
-    // Negative: `play_sound(-1 * snd_num)`, the asynchronous kind.
-    expect(sounds).toEqual([-5]);
+    // Asynchronous in the C++ (`play_sound(-1 * snd_num)`), but the blast
+    // then waits for it, so the port asks its length and books it.
+    expect(sounds).toEqual([5]);
     expect(booms.length).toBe(2);
     expect(booms.every((b) => b.animated)).toBe(true);
     expect(booms.every((b) => b.sound === 0)).toBe(true);

@@ -67,7 +67,7 @@ describe('the fight', () => {
    * busy-waits on it; only OBoE's WASM build skipped that. So a dual-wielder's
    * two blows, or a fireball's death cries, are heard one after another. Here
    * a blocking sound books its length on the animation timeline, and a hit's
-   * sprite stays up for its sound and then its own pause.
+   * slot is its sound.
    */
   it("gives each hit a slot of its own, the second blow after the first", () => {
     const booms: Boom[] = [];
@@ -82,11 +82,10 @@ describe('the fight', () => {
       animClear();
     }
     expect(booms.length).toBe(2);
-    // The second blow starts once the first's slot is over. The slot is
-    // BOOM_MS (paced), not the sound's length: the sound plays on under the
-    // next blow (DIVERGENCES §63, 2026-10-09), and the sprite lingers past
-    // it (BOOM_LINGER_MS, 2026-10-10).
-    expect(booms[1]!.starts - booms[0]!.starts).toBeCloseTo(boomMs());
+    // The second blow starts once the first's sound is over, and not a beat
+    // later (DIVERGENCES §63, 2026-10-10); the sprite lingers past it
+    // (BOOM_LINGER_MS).
+    expect(booms[1]!.starts - booms[0]!.starts).toBeCloseTo(300);
     expect(booms[0]!.expires).toBeGreaterThan(booms[1]!.starts);
   });
 
