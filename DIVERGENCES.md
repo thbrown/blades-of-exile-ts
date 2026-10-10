@@ -1434,6 +1434,19 @@ level-ups after them ran into one another. Now:
   its linger, then the screen is clear while the roar ends, as in E3. The
   `VOLLEY_EXTRA` booking above is now the floor, for sounds off.
 
+And after playing that (2026-10-10), "NPCs don't move fast enough; Fireball
+a bit slow; PC combat good":
+
+- **No dwell before a monster's first move**, and 5 ticks
+  (`MONSTER_STEP_DWELL_TICKS`) before each step after it, where both
+  originals pause the GameSpeed dwell (here 11 ticks) on every action point.
+  The camera still moves to the monster. `MONSTER_DWELL_TICKS` and its extra
+  now only time `monsterPauseMs()`'s other callers.
+- **A fire missile (launch sound 11) flies in 390ms, before the pace, and
+  doesn't hold for its whoosh** (`FIRE_FLIGHT_MS`), where both originals hold
+  it 700ms: Fireball 0.63s → 0.35s at pace 1. The user chose this over
+  cutting the roar's wait short.
+
 ### 64. Whose script a wandering group runs (2026-10-09)
 
 **DECIDED: Exile III's, under `<group-scripts>exile3</group-scripts>`.**

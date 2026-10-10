@@ -8,7 +8,9 @@ import { MonstAbil, MonstGen, MonstMissile } from '../src/data/monsterAbility';
 import { monsterBasicAbil } from '../src/game/monsterAbilities';
 import { Boom, setBoomSink } from '../src/game/booms';
 import { Scenario } from '../src/data/scenario';
-import { animClear, animPending } from '../src/game/anim';
+import {
+  FocusEvent, animClear, animPending, monsterPauseMs, monsterStepMs, setFocusSink,
+} from '../src/game/anim';
 import { NO_ONE } from '../src/game/combat';
 import {
   closestPc, combatRunMonst, doMonsterTurn, doMonsters, monstAdjacent, monsterAttack,
@@ -175,6 +177,31 @@ describe('a monster taking its turn', () => {
     await doMonsterTurn(session);
     expect(monst.curLoc).not.toEqual(before);
     expect(played.length).toBeGreaterThan(0);
+  });
+
+  /**
+   * Play-testing (2026-10-10): the view moves to a monster with no dwell
+   * before its first move, and a short one on each step after that.
+   */
+  it('dwells not at all before a walking monster moves, then a short pause a step', async () => {
+    const { session, monst } = combatWithOne();
+    monst.active = CreatureStatus.ALERTED;
+    monst.curLoc = loc(monst.curLoc.x + 5, monst.curLoc.y);
+    session.center = { ...monst.curLoc };
+    const focus: FocusEvent[] = [];
+    animClear();
+    setFocusSink((f) => focus.push(f));
+    try {
+      await doMonsterTurn(session);
+    } finally {
+      setFocusSink(null);
+      animClear();
+    }
+    expect(focus.length).toBeGreaterThanOrEqual(3);
+        expect(focus[2]!.at - focus[1]!.at).toBeCloseTo(monsterStepMs(), 0);
+    expect(monsterStepMs()).toBeLessThan(monsterPauseMs());
+    // The first move's own rest is nothing: the footstep after it isn't booked.
+    expect(focus[1]!.at - focus[0]!.at).toBeLessThan(monsterStepMs());
   });
 
   /**

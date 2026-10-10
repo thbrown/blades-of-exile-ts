@@ -39,7 +39,9 @@ import { e3CombatRoundItems } from './e3Items';
 import { e3Radiate } from './e3Radiate';
 import { FieldType } from '../data/fields';
 import { getProtLevel, hasAbilEquip } from '../universe/inventory';
-import { animSettle, bookActionPause, focusOn } from './anim';
+import {
+  animSettle, bookActionPause, focusOn, monsterStepMs,
+} from './anim';
 import { doPoison, dumpGold, handleAcid, handleDisease } from './increaseAge';
 import { monstInflictFields, processFields } from './processFields';
 import { specialIncreaseAge } from './specialIncreaseAge';
@@ -1293,6 +1295,10 @@ export async function doMonsterTurn(session: GameSession): Promise<void> {
       // question it answers is "did it leave?".
       const pcAdj = univ.party.pcs.map(
         (pc) => pc.isAlive && monstAdjacent(monst, pc.combatPos));
+      // Whether the view has moved to this monster yet this turn. The first
+      // move has no dwell at all, each step after it a short one
+      // (`monsterStepMs`): play-testing, 2026-10-10, DIVERGENCES §63.
+      let dwelt = false;
       while (monst.ap > 0 && monst.isAlive && guard-- > 0) {
         // In combat a monster picks a PC; in town the target is the party as a
         // whole, standing on one square, and do_monsters has already chosen it.
@@ -1337,7 +1343,8 @@ export async function doMonsterTurn(session: GameSession): Promise<void> {
         if (inCombat && monst.ap > 0 && monst.attitude !== Attitude.DOCILE
           && (target !== NO_ONE || !monst.isFriendly)
           && session.partyCanSeeMonst(monst)) {
-          focusOn(monst.curLoc);
+          focusOn(monst.curLoc, dwelt ? monsterStepMs() : 0);
+          dwelt = true;
           // `center = cur_monst->cur_loc; draw_terrain(0); pause(GameSpeed)` — the
           // view rests on the monster *before* it acts, which is only true if the
           // turn stops here. This is also what paces plain movement: a monster

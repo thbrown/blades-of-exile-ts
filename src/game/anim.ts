@@ -229,6 +229,20 @@ export function monsterPauseMs(): number {
 }
 
 /**
+ * **Play-testing, not the original.** The dwell for each *further* step of a
+ * monster the view is already on; the view moves to a monster about to act
+ * with no dwell at all. The C++ pauses the same GameSpeed dwell on every
+ * action point; at 11 ticks, monsters moved too slowly (2026-10-10). Exile III at its shipped speed 1 dwells 1 tick a step, plus
+ * a whole-screen redraw on 1990s hardware. DIVERGENCES.md §63.
+ */
+export const MONSTER_STEP_DWELL_TICKS = 5;
+
+/** A further step's dwell in ms, at the current pace. */
+export function monsterStepMs(): number {
+  return paced(MONSTER_STEP_DWELL_TICKS * TICK_MS);
+}
+
+/**
  * The beat after a monster's action lands — `do_monster_turn`'s own
  * `print_buf(); pause(8);` (boe.combat.cpp:2428), right after a flee, a
  * spell, a ranged shot or a melee swing resolves and before the loop moves
@@ -275,11 +289,11 @@ export function setFocusSink(fn: ((event: FocusEvent) => void) | null): void {
 
 /**
  * Centre the view on `where` when the timeline reaches it, then hold for the
- * game-speed pause. This is what lets you see *which* monster is acting before
- * its spear is in the air.
+ * game-speed pause (or `ms`). This is what lets you see *which* monster is
+ * acting before its spear is in the air.
  */
-export function focusOn(where: Location): void {
-  const at = animBook(monsterPauseMs());
+export function focusOn(where: Location, ms = monsterPauseMs()): void {
+  const at = animBook(ms);
   focusSink?.({ center: { ...where }, at });
 }
 

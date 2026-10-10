@@ -440,7 +440,7 @@ export async function flyMissiles(
   // to every `runAMissile` made Major Blessing ring out once for each PC.
   if (flew && sound > 0) livingSound(-sound);
   for (const m of flying) {
-    runAMissile(from, m.dest, m.type, m.pathType, 0, m.xAdj, m.yAdj, numSteps, false);
+    runAMissile(from, m.dest, m.type, m.pathType, 0, m.xAdj, m.yAdj, numSteps, false, sound);
   }
   if (flew) holdForSound(sound, t0);
   queue.length = 0;

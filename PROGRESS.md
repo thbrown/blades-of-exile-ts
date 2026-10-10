@@ -17526,6 +17526,14 @@ each other):
       `COMBAT_SOUNDS` so its length is known on the first cast. DIVERGENCES
       §63.
 
+- [x] **(2026-10-10, later still) "NPCs don't move fast enough in combat;
+      Fireball a bit slow; PC combat good. Skip the initial pause for NPCs
+      too."** The view moves to an acting monster with no dwell, and each
+      further step dwells `MONSTER_STEP_DWELL_TICKS` (5, ~75ms) where every
+      step was 11 ticks (~165ms). Fire missiles fly `FIRE_FLIGHT_MS` (390,
+      paced: 0.35s) with no whoosh hold (was 0.63s); the roar's wait after
+      the blast stays whole, by the user's choice. DIVERGENCES §63.
+
 ### EXILE3.EXE's combat timings, measured (2026-10-10)
 
 `tools/e3convert/emu/timings.py SAVE` runs E3's own `boom_space`
@@ -17562,10 +17570,10 @@ Against the port at pace 1 (× `PACE_BASELINE` 0.9):
 | sword hit, held | 322 ms | 270 (`BOOM_MS`), visible 405 |
 | squish hit, held | 352 | 443 |
 | arrow flight | 450 | 450 |
-| one-target Fireball flight | 700 | 630 |
+| one-target Fireball flight | 700 | 351 (`FIRE_FLIGHT_MS`; was 630) |
 | Fireball blast, visible | ≈ 512 | 765 (`VOLLEY_EXTRA`, `VOLLEY_LINGER_MS`) |
 | Fireball blast, game held | 1612 | 1450 (the roar; was 405) |
-| monster step dwell | 16 (144 at speed 3) | 165 (`MONSTER_DWELL_TICKS` 9 + 2) |
+| monster step dwell | 16 (144 at speed 3) | 0 first, then 75 (`MONSTER_STEP_DWELL_TICKS`; was 165) |
 | after an action | 128 | 120 (`ACTION_PAUSE_MS`) |
 | other blocking sounds | 100% of the WAV | 100% (`soundWait`; was 45%) |
 
@@ -17634,8 +17642,9 @@ and the Great Circle's (62) can-find byte, 20 in E3 and 1 in the port, both
 
 1. **Set the combat knobs against the measurements above** and the user's
    video of the original: a Fireball now holds the game for its roar
-   (1.45 s, decided 2026-10-10); still open, whether monster steps
-   should dwell at E3's speed 1 (16 ms plus a redraw) or stay at 165 ms.
+   (1.45 s) after a 0.35 s flight, and monster steps dwell 0 then 75 ms
+   (all decided 2026-10-10, by play-testing). Play-test these against the
+   video before turning them further.
    Misses and deaths are `boom_space` too (a miss's swish is its sound), so
    the hit row covers them.
 2. **The town sweep's known leftovers** (above, "The full town sweep,

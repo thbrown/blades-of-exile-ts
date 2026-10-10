@@ -57,8 +57,25 @@ export function missileMs(): number {
  */
 const SOUND_HOLD_MS: Readonly<Record<number, number>> = { 11: 660, 12: 410, 14: 200, 53: 1000, 64: 500 };
 
+/**
+ * **Play-testing, not the original.** A fire missile (launch sound 11:
+ * Fireball, Flame, a monster's fire) flies in this, before the pace, and
+ * doesn't hold for its whoosh: at 0.63s, the whoosh's hold, and then the
+ * blast's 1.45s roar (`runBoomAnim`), a Fireball read as "a bit slow"
+ * (2026-10-10). The user chose a quicker flight over cutting the roar short.
+ * DIVERGENCES.md §63.
+ */
+export const FIRE_FLIGHT_MS = 390;
+const FIRE_SOUND = 11;
+
+/** How long a missile with launch sound `soundNum` flies for, at 100 steps. */
+export function flightMs(soundNum: number): number {
+  return soundNum === FIRE_SOUND ? paced(FIRE_FLIGHT_MS) : missileMs();
+}
+
 /** What a missile volley with sound `soundNum` holds the turn for, at least. */
 export function missileHoldMs(soundNum: number): number {
+  if (soundNum === FIRE_SOUND) return 0;
   const hold = SOUND_HOLD_MS[soundNum];
   return hold === undefined ? 0 : paced(hold + 40);
 }
@@ -142,6 +159,8 @@ export function runAMissile(
   yAdj = 0,
   len = 100,
   hold = true,
+  /** The volley's launch sound, when `soundNum` is 0 because `flyMissiles` played it. */
+  launchSound = soundNum,
 ): void {
   // do_missile_anim plays its sound before the flight loop, and before the
   // per-missile setup has thrown anything away (boe.newgraph.cpp:429) — so a
@@ -160,7 +179,7 @@ export function runAMissile(
   // the C++'s per-step sleep makes it: Exile III's 200-step fireball at its
   // slime pools is twice a Fireball's. Shorter ones (a volley's 35 and 60)
   // keep this port's one pace (`MISSILE_EXTRA`).
-  const dur = missileMs() * Math.max(1, len / 100);
+  const dur = flightMs(launchSound) * Math.max(1, len / 100);
   const started = animBook(dur);
   // The camera work, `do_missile_anim`'s `camera_dest`/`recentered` pair: the
   // view opens on a centre that frames the shooter and the target together,
