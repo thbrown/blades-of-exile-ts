@@ -17643,8 +17643,8 @@ and the Great Circle's (62) can-find byte, 20 in E3 and 1 in the port, both
 1. **Set the combat knobs against the measurements above** and the user's
    video of the original: a Fireball now holds the game for its roar
    (1.45 s) after a 0.35 s flight, and monster steps dwell 0 then 75 ms
-   (all decided 2026-10-10, by play-testing). Play-test these against the
-   video before turning them further.
+   (all decided 2026-10-10, by play-testing, and accepted by the user
+   after playing them). Leave them unless a new play-test says otherwise.
    Misses and deaths are `boom_space` too (a miss's swish is its sound), so
    the hit row covers them.
 2. **The town sweep's known leftovers** (above, "The full town sweep,
