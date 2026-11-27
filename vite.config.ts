@@ -105,6 +105,8 @@ function devLibrary(): Plugin {
  * hash of their contents, and a version hashed from every file and the
  * worker's own source, so a build that changes any of them installs afresh.
  *
+ * Dotfiles are left out: the published site never serves them.
+ *
  * Must come after `embedLibrary()` and `exile3Installer()` in `plugins`: it
  * lists what their `closeBundle` hooks (synchronous, so run in order) leave.
  */
@@ -130,6 +132,10 @@ function serviceWorker(): Plugin {
           if (statSync(full).isDirectory()) { walk(full); continue; }
           const path = relative(root, full).split(sep).join('/');
           if (path === 'sw.js' || onDemand.some((re) => re.test(path))) continue;
+          // GitHub Pages serves no dotfiles (`data/dialogs/.gitignore`,
+          // `.nojekyll`), and `cache.addAll` fails whole on one 404: listing
+          // one left the published site with no worker at all.
+          if (name.startsWith('.')) continue;
           const [, id, file] = scenarioFile.exec(path) ?? [];
           if (id && file && !startupScreen.has(file)) {
             (scenarios[id] ??= { hash: '', files: [] }).files.push(file);

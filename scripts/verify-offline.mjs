@@ -12,13 +12,31 @@
 // cached still loads "offline", straight through the worker.
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 const SHOTS = process.env.SHOTS_DIR ?? '/tmp/exile-shots';
 mkdirSync(SHOTS, { recursive: true });
 const outDir = process.argv[2] ?? '/tmp/boe-site';
 const port = process.env.PORT ?? '4173';
 const url = `http://localhost:${port}/blades-of-exile-ts/`;
+
+// `vite preview` serves files the published site won't, and the worker's
+// install (`cache.addAll`) fails whole on a single 404 — so a precache entry
+// GitHub Pages can't serve passes everything below and leaves the real site
+// with no worker. That happened: `data/dialogs/.gitignore` was listed for
+// seven weeks. Pages serves no dotfiles, and under Jekyll (no `.nojekyll`)
+// nothing starting with `_` either.
+const sw = readFileSync(join(outDir, 'sw.js'), 'utf8');
+const precache = JSON.parse(/const PRECACHE = \/\*\* @type \{string\[\]\} \*\/ \((\[.*?\])\);/s.exec(sw)?.[1] ?? 'null');
+if (!Array.isArray(precache)) throw new Error(`${outDir}/sw.js: no PRECACHE list`);
+let jekyll = true;
+try { readFileSync(join(outDir, '.nojekyll')); jekyll = false; } catch { /* Pages runs Jekyll */ }
+const unservable = precache.filter((p) => p.split('/').some((seg) => seg.startsWith('.') || (jekyll && seg.startsWith('_'))));
+if (unservable.length > 0) {
+  console.error(`FAIL: the worker precaches files GitHub Pages won't serve: ${unservable.join(', ')}`);
+  process.exit(1);
+}
 
 const server = spawn('npx', ['vite', 'preview', '--base', '/blades-of-exile-ts/', '--outDir', outDir,
   '--port', port, '--strictPort'], { stdio: ['ignore', 'pipe', 'inherit'], detached: true });
