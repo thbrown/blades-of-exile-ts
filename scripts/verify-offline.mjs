@@ -3,8 +3,8 @@
 // (src/platform/serviceWorker.js) keep it; then **stops the server** and
 // checks the startup screen comes back with every card, that scenario starts
 // again (and by a `?scenario=` link), and one never played does not. Then
-// Exile III, which has a route of its own: never played, already converted,
-// and converted by an older build. Then a deploy soon after a visit, and a
+// Exile III, which has a route of its own: never played (it says so), already
+// converted, and converted by an older build. Then a deploy soon after a visit, and a
 // connection that is up but carries nothing. The dev server has no worker, so this needs a build:
 //   npx vite build --outDir /tmp/boe-site
 //   node scripts/verify-offline.mjs /tmp/boe-site      # serves it on :4173
@@ -133,6 +133,8 @@ check(await page.evaluate(async () => {
 const cached = await cacheNames();
 console.log('CACHES:', cached.join(', '));
 check(!cached.some((n) => /^boe-scenario-(?!valleydy-)/.test(n)), 'a scenario never played was cached');
+check(!await page.evaluate(async () => (await (await caches.open('boe-runtime-1')).keys()).some((r) => r.url.endsWith('.EXE'))),
+  'the Exile III installer was cached without Exile III being played');
 
 // 2. Offline: the startup screen, every card, and Valley again.
 await stopServer();
@@ -176,9 +178,9 @@ await page.locator('.startup .startup-choice', { hasText: 'A Small Rebellion' })
 await page.waitForFunction(() => /isn't saved for offline play/.test(document.getElementById('status')?.textContent ?? ''),
   null, { timeout: 30000 }).catch(() => failures.push('offline: an unplayed card did not say it is not saved'));
 
-// 4. Exile III offline, never played: the installer was kept in the
-// background, so it converts here. Then by the copy that leaves, with the
-// installer gone; then by that copy when another build made it.
+// 4. Exile III. Never played online, it isn't there offline and says so.
+// Played once, it starts offline from the converted copy alone, with the
+// installer gone, and still does when another build made that copy.
 const exile3 = async (what) => {
   await page.goto(`${url}?scenario=exile3`);
   await page.waitForFunction(() => window.__session || /Error|isn't saved/.test(document.getElementById('status')?.textContent ?? ''),
@@ -196,33 +198,30 @@ const dropInstaller = async () => {
   await page.evaluate(() => caches.delete('boe-runtime-1'));
   await clearHttpCache();
 };
-const scenarioRow = (change) => page.evaluate((how) => new Promise((res, rej) => {
+const ageConversion = () => page.evaluate(() => new Promise((res, rej) => {
   const open = indexedDB.open('exile-js-scenarios');
   open.onerror = () => rej(open.error);
   open.onsuccess = () => {
     const tx = open.result.transaction('scenarios', 'readwrite');
     const store = tx.objectStore('scenarios');
-    if (how === 'delete') store.delete('exile3');
-    else {
-      const get = store.get('exile3');
-      get.onsuccess = () => store.put({ ...get.result, fileName: 'exile3-older.boes' });
-    }
+    const get = store.get('exile3');
+    get.onsuccess = () => store.put({ ...get.result, fileName: 'exile3-older.boes' });
     tx.oncomplete = () => { open.result.close(); res(); };
     tx.onerror = () => rej(tx.error);
   };
-}), change);
-check((await exile3('offline, never played')).started, 'offline: Exile III, never played, did not start');
+}));
+const never = await exile3('offline, never played');
+await page.screenshot({ path: `${SHOTS}/offline-04-exile3-unplayed.png` });
+check(!never.started && never.statusSeen && /isn't saved for offline play/.test(never.status ?? ''),
+  'offline: Exile III, never played, did not say it is not saved');
+await startServer();
+check((await exile3('online')).started, 'online: Exile III did not start');
+await stopServer();
 await dropInstaller();
 check((await exile3('offline, converted')).started, 'offline: Exile III, already converted, did not start');
 await page.goto(url);
-await scenarioRow('age');
+await ageConversion();
 check((await exile3('offline, an older conversion')).started, 'offline: an older build\'s Exile III did not start');
-await page.goto(url);
-await scenarioRow('delete');
-const none = await exile3('offline, nothing kept');
-await page.screenshot({ path: `${SHOTS}/offline-04-exile3-nothing-kept.png` });
-check(!none.started && none.statusSeen && /isn't saved for offline play/.test(none.status ?? ''),
-  'offline: Exile III with nothing kept did not say so');
 
 // 5. A deploy within ten minutes of a visit: the HTTP cache still holds the
 // old build's page when the new worker takes over. Offline has to be the new

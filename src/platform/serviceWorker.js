@@ -19,8 +19,7 @@
  *   Exile III isn't among them: the browser converts it from the installer
  *   and keeps it in IndexedDB (src/platform/exile3.ts).
  * - **Cached when first fetched**: the library's previews and the Exile III
- *   installer, which the page fetches in the background once the worker is
- *   running (pwa.ts), so Exile III can be converted offline too. The library's scenario zips are not: an installed scenario is
+ *   installer (so Exile III, like the others, only once it's played). The library's scenario zips are not: an installed scenario is
  *   already kept whole in IndexedDB, so a second copy here would only cost
  *   the player space.
  * - **Pages are network-first**, so an online player always gets the latest

@@ -23,7 +23,7 @@ const VERSION = typeof __EXILE3_VERSION__ === 'string' ? __EXILE3_VERSION__ : 'd
 const FILE_NAME = `exile3-${VERSION}.boes`;
 
 /** Spiderweb's installer, as the site serves it. */
-export const EXILE3_INSTALLER_URL = `${import.meta.env.BASE_URL}exile3/EXL3INST.EXE`;
+const EXILE3_INSTALLER_URL = `${import.meta.env.BASE_URL}exile3/EXL3INST.EXE`;
 
 /** How long the installer may take to start arriving when an older conversion would do. */
 const INSTALLER_WAIT_MS = 8000;
