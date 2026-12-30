@@ -12,6 +12,7 @@
  */
 
 import type { ScenarioPackage } from '../fileio/scenarioPackage';
+import { ScenarioNotOfflineError } from '../fileio/source';
 import { getInstalledScenario, installScenario, scenarioStoreAvailable } from './scenarioStore';
 
 export const EXILE3_ID = 'exile3';
@@ -20,6 +21,12 @@ export const EXILE3_ID = 'exile3';
 declare const __EXILE3_VERSION__: string;
 const VERSION = typeof __EXILE3_VERSION__ === 'string' ? __EXILE3_VERSION__ : 'dev';
 const FILE_NAME = `exile3-${VERSION}.boes`;
+
+/** Spiderweb's installer, as the site serves it. */
+export const EXILE3_INSTALLER_URL = `${import.meta.env.BASE_URL}exile3/EXL3INST.EXE`;
+
+/** How long the installer may take to start arriving when an older conversion would do. */
+const INSTALLER_WAIT_MS = 8000;
 
 /** The installer's SHA-256 (`tools/e3convert/unpack.ts` has the same). */
 const INSTALLER_SHA256 = '1a03ede845ba69cb3fffe75bdfd0c9525a6f2004769d6754ff12fb5e9101e71c';
@@ -59,8 +66,13 @@ export const EXILE3_PICTURES = ['e3logo', 'e3start'];
  */
 export const EXILE3_STRING_OVERRIDES = ['help'];
 
-/** Whether this site serves a converted copy as plain files (the dev server does). */
+/**
+ * Whether this site serves a converted copy as plain files (the dev server
+ * does). A build never does (vite.config.ts), so there it doesn't ask: on a
+ * connection that carries nothing the question alone would hang.
+ */
 export async function exile3Served(): Promise<boolean> {
+  if (import.meta.env.PROD) return false;
   try {
     const res = await fetch(`${import.meta.env.BASE_URL}scenarios/${EXILE3_ID}/scenario.xml`);
     if (!res.ok) return false;
@@ -94,20 +106,47 @@ function convert(installer: ArrayBuffer, onProgress: (done: number) => void): Pr
 }
 
 /**
+ * The installer's bytes. Out of reach (offline, and the service worker hasn't
+ * kept it), a `ScenarioNotOfflineError`. `waitMs` limits how long the reply
+ * may take to begin; the download itself may take as long as it needs.
+ */
+async function fetchInstaller(waitMs?: number): Promise<ArrayBuffer> {
+  const abort = new AbortController();
+  const timer = waitMs === undefined ? undefined : setTimeout(() => { abort.abort(); }, waitMs);
+  let res: Response;
+  try {
+    res = await fetch(EXILE3_INSTALLER_URL, { signal: abort.signal });
+  } catch {
+    throw new ScenarioNotOfflineError();
+  } finally {
+    clearTimeout(timer);
+  }
+  if (res.headers.has('X-BoE-Not-Offline')) throw new ScenarioNotOfflineError();
+  if (!res.ok) throw new Error(`could not fetch the Exile III installer (${res.status})`);
+  return res.arrayBuffer();
+}
+
+/**
  * Exile III as an installed package, converting it first if the browser has
- * no current copy. `onProgress` hears what is happening and how far along
+ * no current copy. If it has an older build's and the installer can't be
+ * had, that one serves: `VERSION` changes with any change under `src/`, so
+ * almost every deploy makes the kept copy "old", and refusing it would take
+ * the game away from a player who is offline. `onProgress` hears what is happening and how far along
  * (0..1). Without a scenario store (a private window) the package is made
  * each time and not kept.
  */
 export async function prepareExile3(onProgress: (what: string, done: number) => void): Promise<ScenarioPackage> {
-  if (scenarioStoreAvailable()) {
-    const have = await getInstalledScenario(EXILE3_ID).catch(() => null);
-    if (have && have.fileName === FILE_NAME) return have;
-  }
+  const have = scenarioStoreAvailable() ? await getInstalledScenario(EXILE3_ID).catch(() => null) : null;
+  if (have && have.fileName === FILE_NAME) return have;
   onProgress('Fetching Exile III from Spiderweb’s installer…', 0);
-  const res = await fetch(`${import.meta.env.BASE_URL}exile3/EXL3INST.EXE`);
-  if (!res.ok) throw new Error(`could not fetch the Exile III installer (${res.status})`);
-  const installer = await res.arrayBuffer();
+  let installer: ArrayBuffer;
+  try {
+    installer = await fetchInstaller(have ? INSTALLER_WAIT_MS : undefined);
+  } catch (e) {
+    if (!have) throw e;
+    console.warn('Playing an older conversion of Exile III; the installer could not be fetched:', e);
+    return have;
+  }
   if (hex(await crypto.subtle.digest('SHA-256', installer)) !== INSTALLER_SHA256) {
     throw new Error('the Exile III installer is not the expected file');
   }
