@@ -2,8 +2,10 @@
 // bundled scenario, which is what makes the service worker
 // (src/platform/serviceWorker.js) keep it; then **stops the server** and
 // checks the startup screen comes back with every card, that scenario starts
-// again (and by a `?scenario=` link), and one never played does not. The
-// dev server has no worker, so this needs a build:
+// again (and by a `?scenario=` link), and one never played does not. Then
+// Exile III, which has a route of its own: never played (it says so), already
+// converted, and converted by an older build. Then a deploy soon after a visit, and a
+// connection that is up but carries nothing. The dev server has no worker, so this needs a build:
 //   npx vite build --outDir /tmp/boe-site
 //   node scripts/verify-offline.mjs /tmp/boe-site      # serves it on :4173
 //
@@ -11,9 +13,12 @@
 // page off but not the worker's own fetches, so with it a scenario never
 // cached still loads "offline", straight through the worker.
 import { chromium } from 'playwright';
-import { spawn } from 'node:child_process';
-import { mkdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import {
+  cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync,
+} from 'node:fs';
+import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
+import { extname, join, normalize } from 'node:path';
 
 const SHOTS = process.env.SHOTS_DIR ?? '/tmp/exile-shots';
 mkdirSync(SHOTS, { recursive: true });
@@ -21,10 +26,9 @@ const outDir = process.argv[2] ?? '/tmp/boe-site';
 const port = process.env.PORT ?? '4173';
 const url = `http://localhost:${port}/blades-of-exile-ts/`;
 
-// `vite preview` serves files the published site won't, and the worker's
+// The published site won't serve every file in a build, and the worker's
 // install (`cache.addAll`) fails whole on a single 404 — so a precache entry
-// GitHub Pages can't serve passes everything below and leaves the real site
-// with no worker. That happened: `data/dialogs/.gitignore` was listed for
+// GitHub Pages can't serve leaves the real site with no worker. That happened: `data/dialogs/.gitignore` was listed for
 // seven weeks. Pages serves no dotfiles, and under Jekyll (no `.nojekyll`)
 // nothing starting with `_` either.
 const sw = readFileSync(join(outDir, 'sw.js'), 'utf8');
@@ -38,14 +42,30 @@ if (unservable.length > 0) {
   process.exit(1);
 }
 
-const server = spawn('npx', ['vite', 'preview', '--base', '/blades-of-exile-ts/', '--outDir', outDir,
-  '--port', port, '--strictPort'], { stdio: ['ignore', 'pipe', 'inherit'], detached: true });
-await new Promise((res, rej) => {
-  server.stdout.on('data', (d) => { if (String(d).includes(`:${port}`)) res(); });
-  server.on('exit', (code) => rej(new Error(`vite preview exited (${code})`)));
+// Served the way GitHub Pages does: every file reusable for ten minutes, no
+// dotfiles. `site` is what's published, so a test can deploy another build;
+// with `stalled`, connections open and nothing ever comes back.
+const TYPES = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
+  '.png': 'image/png', '.gif': 'image/gif', '.xml': 'application/xml', '.webmanifest': 'application/manifest+json',
+};
+const BASE = '/blades-of-exile-ts/';
+let site = outDir;
+let stalled = false;
+const server = createServer((req, res) => {
+  if (stalled) return;
+  const path = decodeURIComponent(req.url.split('?')[0]);
+  const rel = normalize(path.slice(BASE.length) || 'index.html');
+  const file = join(site, rel);
+  const ok = path.startsWith(BASE) && !rel.split('/').some((seg) => seg.startsWith('.'))
+    && existsSync(file) && statSync(file).isFile();
+  if (!ok) { res.writeHead(404).end(); return; }
+  res.writeHead(200, { 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream', 'Cache-Control': 'max-age=600' });
+  res.end(readFileSync(file));
 });
-const stopServer = () => { try { process.kill(-server.pid); } catch { /* already gone */ } };
-process.on('exit', stopServer);
+const startServer = () => new Promise((res, rej) => { server.once('error', rej).listen(Number(port), res); });
+const stopServer = () => new Promise((res) => { server.close(res); server.closeAllConnections(); });
+await startServer();
 
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const context = await browser.newContext({ viewport: { width: 1280, height: 960 } });
@@ -55,12 +75,10 @@ page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
 page.on('console', (m) => { if (m.type() === 'error') errors.push(`console: ${m.text()}`); });
 page.on('requestfailed', (r) => errors.push(`request failed: ${r.url()} (${r.failure()?.errorText})`));
 // Chromium logs a 404 without saying which URL, so 404s are judged by their
-// responses instead: offline, only two kinds are expected. A library preview
+// responses instead: offline, only one kind is expected. A library preview
 // is kept only once shown, and the startup screen shows each lazily, so those
-// never scrolled to come back 404 (the card drops them); and Exile III's
-// `scenario.xml` is a 404 on the published site online too (it isn't
-// shipped; the card is fixed).
-const EXPECTED_404 = [/\/library\/previews\//, /\/scenarios\/exile3\/scenario\.xml$/];
+// never scrolled to come back 404 (the card drops them).
+const EXPECTED_404 = [/\/library\/previews\//];
 let notFound = [];
 page.on('response', (r) => { if (r.status() === 404) notFound.push(r.url()); });
 const realErrors = () => [
@@ -104,17 +122,22 @@ await page.evaluate(async () => {
 const online = await newGame('Valley of Dying Things');
 check(online.inTown, 'online: the new Valley game did not start in its town');
 // The rest of Valley downloads after the files the game asked for first.
-await page.waitForFunction(async () => {
-  const name = (await caches.keys()).find((n) => n.startsWith('boe-scenario-valleydy-'));
-  return name !== undefined && (await (await caches.open(name)).keys()).length > 50;
-}, null, { timeout: 30000 });
+check(await page.evaluate(async () => {
+  for (let i = 0; i < 150; i++) {
+    const name = (await caches.keys()).find((n) => n.startsWith('boe-scenario-valleydy-'));
+    if (name !== undefined && (await (await caches.open(name)).keys()).length > 50) return true;
+    await new Promise((r) => { setTimeout(r, 200); });
+  }
+  return false;
+}), 'online: Valley was not kept');
 const cached = await cacheNames();
 console.log('CACHES:', cached.join(', '));
 check(!cached.some((n) => /^boe-scenario-(?!valleydy-)/.test(n)), 'a scenario never played was cached');
+check(!await page.evaluate(async () => (await (await caches.open('boe-runtime-1')).keys()).some((r) => r.url.endsWith('.EXE'))),
+  'the Exile III installer was cached without Exile III being played');
 
 // 2. Offline: the startup screen, every card, and Valley again.
-stopServer();
-await new Promise((res) => server.on('exit', res));
+await stopServer();
 errors = [];
 notFound = [];
 await page.goto(url);
@@ -155,9 +178,104 @@ await page.locator('.startup .startup-choice', { hasText: 'A Small Rebellion' })
 await page.waitForFunction(() => /isn't saved for offline play/.test(document.getElementById('status')?.textContent ?? ''),
   null, { timeout: 30000 }).catch(() => failures.push('offline: an unplayed card did not say it is not saved'));
 
+// 4. Exile III. Never played online, it isn't there offline and says so.
+// Played once, it starts offline from the converted copy alone, with the
+// installer gone, and still does when another build made that copy.
+const exile3 = async (what) => {
+  await page.goto(`${url}?scenario=exile3`);
+  await page.waitForFunction(() => window.__session || /Error|isn't saved/.test(document.getElementById('status')?.textContent ?? ''),
+    null, { timeout: 90000 }).catch(() => {});
+  const got = await page.evaluate(() => ({
+    started: window.__session !== undefined, status: document.getElementById('status')?.textContent,
+    statusSeen: document.getElementById('status')?.checkVisibility() === true,
+  }));
+  console.log(`EXILE III, ${what}:`, JSON.stringify(got));
+  return got;
+};
+// The HTTP cache as well, which would otherwise stand in for the network.
+const clearHttpCache = async () => (await context.newCDPSession(page)).send('Network.clearBrowserCache');
+const dropInstaller = async () => {
+  await page.evaluate(() => caches.delete('boe-runtime-1'));
+  await clearHttpCache();
+};
+const ageConversion = () => page.evaluate(() => new Promise((res, rej) => {
+  const open = indexedDB.open('exile-js-scenarios');
+  open.onerror = () => rej(open.error);
+  open.onsuccess = () => {
+    const tx = open.result.transaction('scenarios', 'readwrite');
+    const store = tx.objectStore('scenarios');
+    const get = store.get('exile3');
+    get.onsuccess = () => store.put({ ...get.result, fileName: 'exile3-older.boes' });
+    tx.oncomplete = () => { open.result.close(); res(); };
+    tx.onerror = () => rej(tx.error);
+  };
+}));
+const never = await exile3('offline, never played');
+await page.screenshot({ path: `${SHOTS}/offline-04-exile3-unplayed.png` });
+check(!never.started && never.statusSeen && /isn't saved for offline play/.test(never.status ?? ''),
+  'offline: Exile III, never played, did not say it is not saved');
+await startServer();
+check((await exile3('online')).started, 'online: Exile III did not start');
+await stopServer();
+await dropInstaller();
+check((await exile3('offline, converted')).started, 'offline: Exile III, already converted, did not start');
+await page.goto(url);
+await ageConversion();
+check((await exile3('offline, an older conversion')).started, 'offline: an older build\'s Exile III did not start');
+
+// 5. A deploy within ten minutes of a visit: the HTTP cache still holds the
+// old build's page when the new worker takes over. Offline has to be the new
+// build, whole.
+await startServer();
+await page.goto(url);
+await page.waitForSelector('.startup .startup-choice', { timeout: 30000 });
+const next = mkdtempSync(join(tmpdir(), 'boe-next-'));
+cpSync(outDir, next, { recursive: true });
+const main = readdirSync(join(next, 'assets')).find((f) => /^main-.*\.js$/.test(f));
+renameSync(join(next, 'assets', main), join(next, 'assets', 'main-NEXT.js'));
+const rename = (file) => writeFileSync(file, readFileSync(file, 'utf8').replaceAll(main, 'main-NEXT.js'));
+rename(join(next, 'index.html'));
+for (const f of readdirSync(join(next, 'assets')).filter((n) => n.endsWith('.js'))) rename(join(next, 'assets', f));
+writeFileSync(join(next, 'sw.js'), readFileSync(join(next, 'sw.js'), 'utf8')
+  .replaceAll(main, 'main-NEXT.js').replace(/const VERSION = '\w+'/, "const VERSION = 'next'"));
+site = next;
+// Polled inside the page: `waitForFunction` takes an async predicate's promise
+// for a yes. The old build's cache goes when the new worker takes over.
+const updated = await page.evaluate(async () => {
+  await (await navigator.serviceWorker.getRegistration()).update();
+  for (let i = 0; i < 150; i++) {
+    const names = (await caches.keys()).filter((n) => n.startsWith('boe-precache-'));
+    if (names.length === 1 && names[0] === 'boe-precache-next') return true;
+    await new Promise((r) => { setTimeout(r, 200); });
+  }
+  return false;
+});
+check(updated, 'the new build\'s worker did not take over');
+await page.goto(url);
+await page.waitForSelector('.startup .startup-choice', { timeout: 30000 });
+await stopServer();
+await clearHttpCache();
+await page.goto(url);
+const redeployed = await page.waitForSelector('.startup .startup-choice', { timeout: 15000 }).then(() => true, () => false);
+const script = await page.evaluate(() => document.querySelector('script[type=module]')?.src);
+console.log('AFTER A DEPLOY, OFFLINE:', redeployed, script);
+check(redeployed && /main-NEXT/.test(script ?? ''), 'offline after a deploy: the startup screen did not come up as the new build');
+
+// 6. A connection that carries nothing: the cached page, after a short wait.
+await startServer();
+stalled = true;
+const began = Date.now();
+const up = await page.goto(url, { timeout: 20000, waitUntil: 'commit' }) // previews never shown stay pending
+  .then(() => page.waitForSelector('.startup .startup-choice', { timeout: 20000 })).then(() => true, () => false);
+console.log('STALLED NETWORK:', up, `${Date.now() - began} ms`);
+check(up, 'stalled network: the startup screen did not come up');
+await stopServer();
+rmSync(next, { recursive: true, force: true });
+
 await browser.close();
 if (failures.length) {
   console.log('FAIL offline:\n  ' + failures.join('\n  '));
   process.exit(1);
 }
-console.log('OK offline: a scenario played online plays offline, by the startup screen and by link; one never played is not cached');
+console.log('OK offline: a scenario played online plays offline, by the startup screen and by link; one never played is not cached; '
+  + 'Exile III, a fresh deploy and a stalled network are survived too');

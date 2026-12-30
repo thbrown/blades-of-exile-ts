@@ -323,6 +323,9 @@ function startupEntry(scen: InstalledScenario): StartupScenario {
 /** The bundled scenarios' cards, read from their headers. */
 async function bundledHeaders(): Promise<StartupScenario[]> {
   return Promise.all(BUNDLED_SCENARIOS.map(async (id) => {
+    // Never in a build (platform/exile3.ts): asking would only hold the
+    // screen up on a connection that carries nothing.
+    if (id === EXILE3_ID && import.meta.env.PROD) return EXILE3_CARD;
     try {
       const url = `${import.meta.env.BASE_URL}scenarios/${id}/scenario.xml`;
       const hdr = readScenarioFromXml(await parseXmlDoc(await (await fetch(url)).text(), url));
@@ -4169,18 +4172,15 @@ async function main(): Promise<void> {
 main().catch((err) => {
   hideLoadingUi();
   const status = document.getElementById('status')!;
-  if (err instanceof ScenarioNotOfflineError) {
-    // Something the player can act on, not a fault: say so where it's seen
-    // (not under an empty canvas), with the way back to the other scenarios.
-    // `playing`/`starting` hide the status line (index.html).
-    document.body.classList.remove('playing', 'starting');
-    document.getElementById('canvas-wrap')?.classList.add('hidden');
-    const back = document.createElement('a');
-    back.href = import.meta.env.BASE_URL;
-    back.textContent = 'Back to the scenarios';
-    status.replaceChildren(`${err.message} `, back);
-    return;
-  }
-  status.textContent = `Error: ${err}`;
-  console.error(err);
+  // Say so where it's seen (not under an empty canvas), with the way back to
+  // the other scenarios. `playing`/`starting` hide the status line (index.html).
+  document.body.classList.remove('playing', 'starting');
+  document.getElementById('canvas-wrap')?.classList.add('hidden');
+  const back = document.createElement('a');
+  back.href = import.meta.env.BASE_URL;
+  back.textContent = 'Back to the scenarios';
+  // Offline without the scenario is something the player can act on, not a fault.
+  const offline = err instanceof ScenarioNotOfflineError;
+  status.replaceChildren(offline ? `${err.message} ` : `Error: ${err} `, back);
+  if (!offline) console.error(err);
 });

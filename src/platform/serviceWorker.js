@@ -19,12 +19,15 @@
  *   Exile III isn't among them: the browser converts it from the installer
  *   and keeps it in IndexedDB (src/platform/exile3.ts).
  * - **Cached when first fetched**: the library's previews and the Exile III
- *   installer. The library's scenario zips are not: an installed scenario is
+ *   installer (so Exile III, like the others, only once it's played). The library's scenario zips are not: an installed scenario is
  *   already kept whole in IndexedDB, so a second copy here would only cost
  *   the player space.
  * - **Pages are network-first**, so an online player always gets the latest
- *   build; offline, any page under the site falls back to its cached copy
- *   (the query string — `?scenario=`, `?seed=` — is ignored for that).
+ *   build; offline, or when the network hasn't answered in `NETWORK_WAIT_MS`,
+ *   any page under the site falls back to its precached copy (the query
+ *   string — `?scenario=`, `?seed=` — is ignored for that). A page fetched
+ *   from the network is never put in the cache: it may be another build's,
+ *   and would name scripts this build's cache doesn't hold.
  */
 
 const VERSION = '__SW_VERSION__';
@@ -45,6 +48,9 @@ const toUrl = (path) => new URL(path, scope).href;
 
 /** Same-origin paths fetched on demand and then kept. */
 const RUNTIME_CACHED = [/^library\/previews\//, /^exile3\/EXL3INST\.EXE$/];
+const INSTALLER = /^exile3\/EXL3INST\.EXE$/;
+/** How long a network-first request waits before its cached copy will do. */
+const NETWORK_WAIT_MS = 3000;
 /** Fetched fresh when online, served from the cache when not. */
 const NETWORK_FIRST = [/^library\/catalog\.json$/];
 const SCENARIO_FILE = /^scenarios\/([^/]+)\/(.+)$/;
@@ -88,11 +94,13 @@ self.addEventListener('fetch', (event) => {
   const path = url.pathname.slice(scope.pathname.length);
 
   if (req.mode === 'navigate') {
-    event.respondWith(networkFirst(req, PRECACHE_NAME, { ignoreSearch: true }));
+    event.respondWith(page(req));
   } else if (NETWORK_FIRST.some((re) => re.test(path))) {
-    event.respondWith(networkFirst(req, PRECACHE_NAME, {}));
+    event.respondWith(catalog(event, req));
   } else if (RUNTIME_CACHED.some((re) => re.test(path))) {
-    event.respondWith(cacheFirst(req, RUNTIME_NAME));
+    event.respondWith(cacheFirst(req, RUNTIME_NAME, () => (INSTALLER.test(path)
+      ? notOffline('exile3')
+      : new Response(null, { status: 404, statusText: 'Not saved for offline play' }))));
   } else if (SCENARIO_FILE.test(path) && !PRECACHE.includes(path)) {
     const [, id, file] = /** @type {RegExpExecArray} */ (SCENARIO_FILE.exec(path));
     event.respondWith(scenarioFile(event, req, id, file));
@@ -113,10 +121,10 @@ async function precached(req) {
 
 /**
  * The cached copy, else the network — keeping what comes back. Offline with
- * no copy (a library preview never shown online), a 404: the startup card
- * drops a preview that doesn't load, and a 404 is what this is to the page.
+ * no copy, `missing()`: for a library preview never shown online, a 404 (the
+ * startup card drops a preview that doesn't load).
  */
-async function cacheFirst(req, cacheName) {
+async function cacheFirst(req, cacheName, missing) {
   const cache = await caches.open(cacheName);
   const hit = await cache.match(req, { ignoreVary: true });
   if (hit) return hit;
@@ -124,29 +132,52 @@ async function cacheFirst(req, cacheName) {
   try {
     resp = await fetch(req);
   } catch {
-    return new Response(null, { status: 404, statusText: 'Not saved for offline play' });
+    return missing();
   }
   if (resp.ok) await cache.put(req, resp.clone());
   return resp;
 }
 
 /**
- * The network, refreshing the cached copy; offline, the cached copy. A page
- * whose own path was never cached (`/blades-of-exile-ts/?scenario=x` is
- * cached as `index.html`) falls back to the game's page.
+ * `network`'s response; if it fails, or takes longer than `NETWORK_WAIT_MS`
+ * (a connection that is up but carries nothing never fails by itself), the
+ * `cached` one. With nothing cached, the network's, however long it takes.
  */
-async function networkFirst(req, cacheName, matchOptions) {
-  const cache = await caches.open(cacheName);
+async function networkOr(network, cached) {
+  let timer;
+  const late = new Promise((res) => { timer = setTimeout(res, NETWORK_WAIT_MS); });
   try {
-    const resp = await fetch(req);
-    if (resp.ok && new URL(req.url).search === '') await cache.put(req, resp.clone());
-    return resp;
-  } catch (err) {
-    const hit = (await cache.match(req, { ...matchOptions, ignoreVary: true }))
-      ?? (req.mode === 'navigate' ? await cache.match(toUrl('index.html')) : undefined);
-    if (hit) return hit;
-    throw err;
+    const resp = await Promise.race([network, late]);
+    if (resp) return resp;
+  } catch { /* offline */ } finally {
+    clearTimeout(timer);
   }
+  return (await cached()) ?? network;
+}
+
+/**
+ * A page: the network's, else this build's precached one. One whose own path
+ * isn't a file (`/blades-of-exile-ts/`) falls back to the game's page.
+ *
+ * `no-cache`: GitHub Pages lets a page be reused for ten minutes, so soon
+ * after a deploy the HTTP cache still answers with the old build's, whose
+ * scripts are gone from the site.
+ */
+function page(req) {
+  return networkOr(fetch(req, { cache: 'no-cache' }), async () => {
+    const cache = await caches.open(PRECACHE_NAME);
+    return (await cache.match(req, { ignoreSearch: true, ignoreVary: true })) ?? cache.match(toUrl('index.html'));
+  });
+}
+
+/** The library's catalog: the network's, refreshing the cached copy, else that copy. */
+function catalog(event, req) {
+  const network = fetch(req);
+  event.waitUntil(network.then(async (resp) => {
+    if (resp.ok) await (await caches.open(PRECACHE_NAME)).put(req, resp.clone());
+  }).catch(() => { /* offline: the copy stays as it is */ }));
+  return networkOr(network.then((resp) => resp.clone()), async () => (
+    (await caches.open(PRECACHE_NAME)).match(req, { ignoreVary: true })));
 }
 
 /**
@@ -180,9 +211,14 @@ async function scenarioFile(event, req, id, file) {
   }
   // Offline and never played: a 503 the loader recognises by its header
   // (`ScenarioNotOfflineError`, src/fileio/source.ts), so it can say why.
-  return fetch(req).catch(() => new Response(null, {
+  return fetch(req).catch(() => notOffline(id));
+}
+
+/** The reply for scenario `id`'s files when offline without them. */
+function notOffline(id) {
+  return new Response(null, {
     status: 503, statusText: 'Not saved for offline play', headers: { 'X-BoE-Not-Offline': id },
-  }));
+  });
 }
 
 /** Per scenario, its files' downloads in flight: one fetch each, shared. */
