@@ -16677,6 +16677,17 @@ ENCOUNTER flake, below), `verify-saves`, `verify-party`.
       A save made after the gate was cut keeps the old behaviour: the event
       isn't added to it.
 
+### Boats go under Exile III's bridges (2027-01-02)
+
+A boat couldn't pass a bridge, so the party couldn't row under the Keep of
+Tinraya to the rune-covered door, and **the game couldn't be finished**. E3
+asks "go under, or land?" (dialog 1086) at terrains 72 and 73, outdoors
+(`1010:7597`) and in town (`1010:815e`); the converter had them as plain
+ground. They are `bridge`s now (`E3_BRIDGES`), which the engine already asks
+about. The quest test had passed because `canReach(…, { boat: true })` takes
+open ground as passable; a new test rows the river move by move. Found by the
+headless play-through on day 217.
+
 ### Play-test notes, ninth round (2026-10-06)
 
 The user's list, and what each turned out to be. Tests for the rules are in
