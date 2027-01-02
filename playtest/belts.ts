@@ -15,7 +15,8 @@ export function beltPlan(g: PlayerAgent, goal: (x: number, y: number) => boolean
   const a = g as any; const town = g.town; const rec = town.record; const n = rec.maxDim; const secret = a.session.secretDoorTerrains() as Set<number>;
   const ty = (x: number, y: number) => a.univ.terrainType(rec.terrain[x]![y]!);
   const door = (x: number, y: number) => { const t = ty(x, y); return t.special === TerSpec.CHANGE_WHEN_STEP_ON || t.special === TerSpec.UNLOCKABLE || secret.has(rec.terrain[x]![y]!); };
-  const open = (x: number, y: number) => x >= 0 && y >= 0 && x < n && y < n && !o.shut?.(x, y) && (door(x, y) || !a.session.townIsBlocked({ x, y }))
+  const ways = new Set(rec.specialLocs.filter((l) => l.spec >= 0 && a.wayThrough(rec, l.spec)).map((l) => l.y * n + l.x));
+  const open = (x: number, y: number) => ways.has(y * n + x) || x >= 0 && y >= 0 && x < n && y < n && !o.shut?.(x, y) && (door(x, y) || !a.session.townIsBlocked({ x, y }))
     && (o.lava || ty(x, y).special !== TerSpec.DAMAGING) && !town.hasField(x, y, FieldType.BARRIER_FORCE) && !town.hasField(x, y, FieldType.BARRIER_FIRE);
   const foes = new Set(town.monsters.filter((m) => m.isAlive && !m.isFriendly && (m as any).active === 2).map((m) => m.curLoc.y * n + m.curLoc.x));
   const asleep = new Set(town.monsters.filter((m) => m.isAlive && !m.isFriendly && (m as any).active !== 2).map((m) => m.curLoc.y * n + m.curLoc.x));

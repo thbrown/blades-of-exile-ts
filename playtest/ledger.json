@@ -4179,5 +4179,56 @@
   },
   "deaths": [],
   "note": "[day 222] outdoors (69,61) gold 6862 food 33"
+ },
+ {
+  "name": "228-factory",
+  "from": "227-third",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "a0c57ffce82f",
+  "day": 223,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 32,
+   "spells": 43,
+   "kills": 7
+  },
+  "deaths": [],
+  "note": "[day 223] town 63 New Factory (4,5) gold 6862 food 9"
+ },
+ {
+  "name": "229-buttons",
+  "from": "228-factory",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "11dca269c387",
+  "day": 225,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 0,
+   "spells": 1,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 225] town 63 New Factory (38,46) gold 6862 food 0"
+ },
+ {
+  "name": "230-through",
+  "from": "229-buttons",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "8b468b4675a7",
+  "day": 225,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 0,
+   "spells": 14,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 225] outdoors (85,29) gold 6862 food 0"
  }
 ]

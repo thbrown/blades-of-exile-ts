@@ -1,0 +1,7 @@
+import { PlayerAgent, Spell, Skill, Status } from '../player'; void Spell; void Skill;
+export default { from: '227-third', async run(g: PlayerAgent) {
+g.quiet=true; g.strict=true; const at=()=>g.townNum+JSON.stringify(g.at); 
+const P=g as any; const bands=()=>P.party.outC.filter((o:any)=>o.exists&&!/^(0,0,14)/.test(o.whatMonst.monst.join())).map((o:any)=>{ const c=P.party.outdoorCorner; return { x:c.x*48+o.mLoc.x, y:c.y*48+o.mLoc.y }; }); const near=()=>bands().map((b:any)=>Math.max(Math.abs(b.x-g.at.x),Math.abs(b.y-g.at.y))).sort((a:number,b:number)=>a-b)[0]??99;
+const ride=async(X:number,Y:number)=>{ for (let k=0;k<400&&(g.at.x!==X||g.at.y!==Y);k++) { if (g.inFight) { await g.fight(); continue; } if (g.fitness()<0.7&&near()>8) { await g.camp(); } const B=bands(); let ok=false; for (const r of [4,3,2,0]) { g.forbid=(x:number,y:number)=>g.outdoors&&B.some((b:any)=>Math.max(Math.abs(b.x-x),Math.abs(b.y-y))<r&&Math.max(Math.abs(b.x-g.at.x),Math.abs(b.y-g.at.y))<14); const a=at(); await g.go(X,Y,{near:0,max:near()<12?2:6} as any).catch((e:any)=>{ if (/killed|lost/.test(String(e))) throw e; }); if (at()!==a) { ok=true; break; } } if (!ok) await g.keys('E1').catch(()=>0); } g.forbid=null as any; if (g.at.x!==X||g.at.y!==Y) g.fail('ride lost '+at()); };
+for (let k=0;k<4&&g.at.y>60;k++) await g.keys(['N1','NW1'][k%2]!); await g.camp(); if (g.fitness()<0.9) await g.camp(); g.say('camped '+at()+g.status()); await ride(79,31); g.say('factory door '+at()+g.status()); await g.keys('E1'); if (g.outdoors) await g.toTown(63); g.say('in '+at()+g.foes());
+} };
