@@ -637,6 +637,13 @@ export class GameSession {
     if (this.specials) this.specials.endScenario = false;
     const town = this.univ.town;
     if (town !== null) {
+      // **`reloaded-town` = `exile3`**, a scenario's flag: the town the party
+      // saved in keeps its name, so that it is remembered on leaving. Exile
+      // III's save holds `c_town`, `which_town` and all; OBoE's leaves it out,
+      // and everyone killed there is back (`CurTown.monstWhichTown`).
+      if (this.univ.scenario.featureFlags['reloaded-town'] === 'exile3') {
+        town.monstWhichTown = this.univ.party.townNum;
+      }
       this.mode = GameMode.TOWN;
       this.center = { ...this.univ.party.townLoc };
       this.updateExplored(this.univ.party.townLoc);
