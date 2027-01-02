@@ -16666,6 +16666,17 @@ ENCOUNTER flake, below), `verify-saves`, `verify-party`.
   once four other towns are visited. Added to E3-CHECK-IN-ORIGINAL #29; the
   user will try `Q29.SAV`.
 
+### The gate's plot event (2027-01-01)
+
+- [x] **Solberg and 'X' never came to Fort Emergence after the Tower fell.**
+      Found by the headless play-through: Anaximander says they're in the fort,
+      and nobody is there. Cutting Linda's gate stores the day in
+      `key_times[4]` (`1078:2345`-`234f`), which four creatures wait for:
+      speakers 30, 31 and 35 in the fort, and 44 in the Portal Fortress. The
+      converter set events 0-3 only. Test: `e3quests.test.ts`, "Grah-Hoth".
+      A save made after the gate was cut keeps the old behaviour: the event
+      isn't added to it.
+
 ### Play-test notes, ninth round (2026-10-06)
 
 The user's list, and what each turned out to be. Tests for the rules are in

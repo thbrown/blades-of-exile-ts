@@ -3909,9 +3909,12 @@ describe.skipIf(!dir)('Exile 3 main quests', () => {
       await q.walk(12, 11);
       expect(q.flag(DEMON_PLOT), q.tail()).toBe(3);
       expect(q.townNum, q.tail()).toBe(40);
+      // The day is kept as event 4 (E3's count), which brings Solberg and 'X' to the fort.
+      expect(q.party.keyTimes.get(e3Event(4))).toBe(160);
 
       // Reported: Anaximander's thanks, and Levy's reward.
       await q.enter(21, { x: 10, y: 10 });
+      for (const who of [30, 31]) expect(q.creatures(who).filter((m) => m.isAlive).length, `speaker ${who} in the fort`).toBe(1);
       from = q.log.length;
       await q.step(...spot(21, 1));
       expect(q.flag(DEMON_PLOT), q.tail()).toBe(4);
