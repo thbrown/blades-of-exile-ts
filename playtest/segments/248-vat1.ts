@@ -1,0 +1,10 @@
+import { PlayerAgent, Spell, Skill, Status } from '../player'; void Spell; void Skill;
+export default { from: '247-down14', async run(g: PlayerAgent) {
+const A=g as any; g.quiet=true; g.strict=true; const at=()=>g.townNum+JSON.stringify(g.at); const dead=(w:string)=>{ if (g.party.pcs.some(p=>p.mainStatus!==1)) g.fail('dead '+w+' #'+g.full.length); }; const home={...g.at}; for (let i=0;i<6;i++) g.answer(/Pull|Yes|Turn|Push/);
+const rest=async(n=400)=>{ for (let k=0;k<n&&g.party.pcs.slice(3).some(p=>p.curSp<p.maxSp*0.95);k++) { if (g.inFight||g.hostiles(9).length) { await g.fight(); dead('rest'); } else { await A.hand.wait(); await A.settle(); } if (g.party.pcs.some(p=>p.curHealth<p.maxHealth*0.5)) await g.heal(0.7); } await g.heal(0.97); await g.cure(); for (let k=0;k<60&&g.party.pcs[5]!.curSp<85;k++) { await A.hand.wait(); await A.settle(); if (g.hostiles(9).length) await g.fight(); } dead('rested'); };
+await rest(); g.say('rested day '+g.day+g.status());
+for (const id of [22,23]) { const s=g.spot(id); const f=0x304+id-20; const fl=()=>g.party.getSdf ? 0 : 0; void fl; void f; let done=false; const n0=g.full.length;
+ for (let k=0;k<10&&!done;k++) { for (const [x,y] of [[s.x,s.y],[s.x,s.y+1],[s.x,s.y-1],[s.x+1,s.y],[s.x-1,s.y]]) { if (!g.townPath({x:x!,y:y!},{})&&!(g.at.x===x&&g.at.y===y)) continue; await g.go(x!,y!).catch((e:any)=>{ if (/killed|lost/.test(String(e))) throw e; }); dead('lever '+id); await g.heal(0.75); if (g.at.x===x&&g.at.y===y) { done=true; if (x!==s.x||y!==s.y) { const d=[[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1]].findIndex(([a,b])=>a===s.x-x!&&b===s.y-y!); await A.hand.move(d); await A.settle(); if (!/lever|channel|goo/i.test(g.full.slice(n0).join(' '))) { await g.look(s.x,s.y); } } } break; } }
+ g.say('lever '+id+' '+done+at()+' | '+g.full.slice(n0).filter(l=>/lever|channel|goo|\?/i.test(l)).slice(-3).join(' | ').slice(0,300)); if (!done) g.fail('lever '+id); }
+await g.go(home.x,home.y); await rest(); g.say('home '+at()+' day '+g.day+g.status()); dead('end');
+} };
