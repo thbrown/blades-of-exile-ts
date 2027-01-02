@@ -1,0 +1,4 @@
+import { PlayerAgent, Spell, Skill } from '../player'; void Spell; void Skill;
+export default { from: '19-shayder', async run(g: PlayerAgent) {
+g.quiet=true; g.ignore=/Shade/; await g.sweep({skip:/Shade/}); await g.sellTo('Grunders'); await g.leave(); g.ignore=null; await g.toTown(48); g.say(g.foes()); await g.talk(177,'spider'); await g.talk(175,'friendly'); await g.leave(); g.answer(/attack|help/i); await g.go(57,297); g.clearAnswers(); await g.alert(); g.say('sdf '+g.sdf(0,0)); await g.toTown(48); g.quiet=false; await g.talk(177,'spider').catch(()=>{}); await g.talk(175,'friendly'); await g.leave(); await g.toTown(92); g.quiet=true; g.say(g.who()); await g.goSpot(11).catch(e=>g.say(String(e))); g.say('factory known: '+g.scen.towns[26]!.canFind); if (!g.scen.towns[26]!.canFind) g.fail('no map');
+} };

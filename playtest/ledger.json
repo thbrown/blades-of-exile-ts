@@ -1,0 +1,1447 @@
+[
+ {
+  "name": "01-fort",
+  "from": null,
+  "seed": 1,
+  "attempts": 1,
+  "sha": "c152af462b3e",
+  "day": 1,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 292,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 1] town 21 Fort Emergence (22,43) gold 240 food 133"
+ },
+ {
+  "name": "02-goblins",
+  "from": "01-fort",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "42948246b1e7",
+  "day": 2,
+  "stats": {
+   "fights": 15,
+   "rounds": 0,
+   "steps": 740,
+   "spells": 46,
+   "kills": 44
+  },
+  "deaths": [],
+  "note": "[day 2] town 44 Goblin Lair (27,42) gold 636 food 113"
+ },
+ {
+  "name": "03-towntrip",
+  "from": "02-goblins",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "35332eaa5ffe",
+  "day": 3,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 344,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 3] outdoors (362,409) gold 359 food 101"
+ },
+ {
+  "name": "04-bandits",
+  "from": "03-towntrip",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "13a66d88a2a9",
+  "day": 6,
+  "stats": {
+   "fights": 18,
+   "rounds": 0,
+   "steps": 1095,
+   "spells": 138,
+   "kills": 86
+  },
+  "deaths": [],
+  "note": "[day 6] town 42 New Cotra (14,23) gold 652 food 44"
+ },
+ {
+  "name": "05-krizsan",
+  "from": "04-bandits",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "103e825e0f3f",
+  "day": 6,
+  "stats": {
+   "fights": 3,
+   "rounds": 0,
+   "steps": 395,
+   "spells": 6,
+   "kills": 5
+  },
+  "deaths": [],
+  "note": "[day 6] town 0 Krizsan (25,20) gold 556 food 80"
+ },
+ {
+  "name": "06-unicorns",
+  "from": "05-krizsan",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "c978d95c12bc",
+  "day": 7,
+  "stats": {
+   "fights": 9,
+   "rounds": 0,
+   "steps": 624,
+   "spells": 23,
+   "kills": 31
+  },
+  "deaths": [],
+  "note": "[day 7] town 21 Fort Emergence (23,46) gold 378 food 79"
+ },
+ {
+  "name": "07-agate",
+  "from": "06-unicorns",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "3901d60d0fc9",
+  "day": 8,
+  "stats": {
+   "fights": 13,
+   "rounds": 0,
+   "steps": 257,
+   "spells": 53,
+   "kills": 46
+  },
+  "deaths": [],
+  "note": "[day 8] town 46 Agate Tower (6,22) gold 811 food 67"
+ },
+ {
+  "name": "08-agate-up",
+  "from": "07-agate",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "8e3592a850f9",
+  "day": 8,
+  "stats": {
+   "fights": 4,
+   "rounds": 0,
+   "steps": 470,
+   "spells": 37,
+   "kills": 22
+  },
+  "deaths": [],
+  "note": "[day 8] town 21 Fort Emergence (23,46) gold 229 food 57"
+ },
+ {
+  "name": "09-jordan",
+  "from": "08-agate-up",
+  "seed": 11,
+  "attempts": 11,
+  "sha": "ac247fd086c9",
+  "day": 9,
+  "stats": {
+   "fights": 13,
+   "rounds": 0,
+   "steps": 624,
+   "spells": 73,
+   "kills": 56
+  },
+  "deaths": [],
+  "note": "[day 9] town 46 Agate Tower (17,30) gold 484 food 39"
+ },
+ {
+  "name": "10-home",
+  "from": "09-jordan",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "63863e579316",
+  "day": 10,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 327,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 10] town 21 Fort Emergence (23,46) gold 292 food 35"
+ },
+ {
+  "name": "11-slimepit1",
+  "from": "10-home",
+  "seed": 3,
+  "attempts": 3,
+  "sha": "39d807769cff",
+  "day": 13,
+  "stats": {
+   "fights": 43,
+   "rounds": 0,
+   "steps": 2938,
+   "spells": 158,
+   "kills": 120
+  },
+  "deaths": [],
+  "note": "[day 13] town 21 Fort Emergence (23,46) gold 0 food 62"
+ },
+ {
+  "name": "12-pools",
+  "from": "11-slimepit1",
+  "seed": 4,
+  "attempts": 4,
+  "sha": "51e2d5656773",
+  "day": 14,
+  "stats": {
+   "fights": 14,
+   "rounds": 0,
+   "steps": 966,
+   "spells": 81,
+   "kills": 34
+  },
+  "deaths": [],
+  "note": "[day 14] town 23 Slime Pit (L2) (16,22) gold 0 food 32"
+ },
+ {
+  "name": "13-alien",
+  "from": "12-pools",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "37d0bdb43bd9",
+  "day": 14,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 30,
+   "spells": 24,
+   "kills": 5
+  },
+  "deaths": [],
+  "note": "[day 14] town 23 Slime Pit (L2) (30,2) gold 0 food 32"
+ },
+ {
+  "name": "14-slimes-done",
+  "from": "13-alien",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "67fd80295afd",
+  "day": 14,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 686,
+   "spells": 4,
+   "kills": 4
+  },
+  "deaths": [],
+  "note": "[day 14] town 21 Fort Emergence (23,46) gold 1013 food 108"
+ },
+ {
+  "name": "15-magi",
+  "from": "14-slimes-done",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "ce9eba661030",
+  "day": 15,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 638,
+   "spells": 2,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 15] town 40 Portal Fortress (5,41) gold 1008 food 96"
+ },
+ {
+  "name": "16-train",
+  "from": "15-magi",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "e2cc7400bb87",
+  "day": 15,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 244,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 15] town 21 Fort Emergence (23,46) gold 748 food 98"
+ },
+ {
+  "name": "17-hoard",
+  "from": "16-train",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "cba02a89a8a2",
+  "day": 16,
+  "stats": {
+   "fights": 8,
+   "rounds": 0,
+   "steps": 498,
+   "spells": 30,
+   "kills": 63
+  },
+  "deaths": [],
+  "note": "[day 16] town 138 Golddale (32,9) gold 3389 food 144"
+ },
+ {
+  "name": "18-sharimik",
+  "from": "17-hoard",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "8e22c7e7558c",
+  "day": 17,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 228,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 17] town 8 Sharimik (48,50) gold 1071 food 138"
+ },
+ {
+  "name": "h01",
+  "from": "18-sharimik",
+  "seed": 11,
+  "attempts": 11,
+  "sha": "8f3b5baec3e6",
+  "day": 20,
+  "stats": {
+   "fights": 6,
+   "rounds": 0,
+   "steps": 620,
+   "spells": 117,
+   "kills": 61
+  },
+  "deaths": [],
+  "note": "[day 20] town 8 Sharimik (40,23) gold 841 food 97"
+ },
+ {
+  "name": "h02",
+  "from": "h01",
+  "seed": 2,
+  "attempts": 2,
+  "sha": "5ad0fe48ce83",
+  "day": 24,
+  "stats": {
+   "fights": 4,
+   "rounds": 0,
+   "steps": 1147,
+   "spells": 128,
+   "kills": 55
+  },
+  "deaths": [],
+  "note": "[day 24] town 8 Sharimik (40,23) gold 591 food 78"
+ },
+ {
+  "name": "h03",
+  "from": "h02",
+  "seed": 4,
+  "attempts": 4,
+  "sha": "72b93f04020a",
+  "day": 26,
+  "stats": {
+   "fights": 5,
+   "rounds": 0,
+   "steps": 568,
+   "spells": 87,
+   "kills": 90
+  },
+  "deaths": [],
+  "note": "[day 26] town 8 Sharimik (40,23) gold 397 food 85"
+ },
+ {
+  "name": "h04",
+  "from": "h03",
+  "seed": 2,
+  "attempts": 2,
+  "sha": "544fa510980f",
+  "day": 29,
+  "stats": {
+   "fights": 4,
+   "rounds": 0,
+   "steps": 711,
+   "spells": 68,
+   "kills": 68
+  },
+  "deaths": [],
+  "note": "[day 29] town 8 Sharimik (40,23) gold 839 food 79"
+ },
+ {
+  "name": "h05",
+  "from": "h04",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "f4e433efb1e5",
+  "day": 32,
+  "stats": {
+   "fights": 2,
+   "rounds": 0,
+   "steps": 1141,
+   "spells": 24,
+   "kills": 21
+  },
+  "deaths": [],
+  "note": "[day 32] town 8 Sharimik (40,23) gold 1084 food 80"
+ },
+ {
+  "name": "19-shayder",
+  "from": "h05",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "c278e74ea372",
+  "day": 33,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 263,
+   "spells": 1,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 33] town 4 Shayder (52,47) gold 264 food 124"
+ },
+ {
+  "name": "20-spiders",
+  "from": "19-shayder",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "09b88b997a8a",
+  "day": 33,
+  "stats": {
+   "fights": 2,
+   "rounds": 0,
+   "steps": 498,
+   "spells": 15,
+   "kills": 33
+  },
+  "deaths": [],
+  "note": "[day 33] town 92 Happy, Friendly Roaches (7,5) gold 264 food 112"
+ },
+ {
+  "name": "21-egg",
+  "from": "20-spiders",
+  "seed": 3,
+  "attempts": 3,
+  "sha": "e502637c8d93",
+  "day": 34,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 364,
+   "spells": 1,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 34] town 131 Kuper (24,41) gold 79 food 106"
+ },
+ {
+  "name": "22-factory1",
+  "from": "21-egg",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "008e17319c13",
+  "day": 36,
+  "stats": {
+   "fights": 17,
+   "rounds": 0,
+   "steps": 844,
+   "spells": 116,
+   "kills": 58
+  },
+  "deaths": [],
+  "note": "[day 36] town 26 Filth Factory (5,3) gold 138 food 74"
+ },
+ {
+  "name": "23-retrain",
+  "from": "22-factory1",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "480279657dd3",
+  "day": 37,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 383,
+   "spells": 2,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 37] outdoors (13,314) gold 0 food 62"
+ },
+ {
+  "name": "24-gate",
+  "from": "23-retrain",
+  "seed": 2,
+  "attempts": 2,
+  "sha": "e569323ec69e",
+  "day": 38,
+  "stats": {
+   "fights": 4,
+   "rounds": 0,
+   "steps": 158,
+   "spells": 78,
+   "kills": 15
+  },
+  "deaths": [],
+  "note": "[day 38] town 26 Filth Factory (51,12) gold 0 food 38"
+ },
+ {
+  "name": "25-control",
+  "from": "24-gate",
+  "seed": 24,
+  "attempts": 24,
+  "sha": "91df317d4219",
+  "day": 38,
+  "stats": {
+   "fights": 4,
+   "rounds": 0,
+   "steps": 100,
+   "spells": 24,
+   "kills": 17
+  },
+  "deaths": [],
+  "note": "[day 38] town 27 Filth Factory (L2) (55,13) gold 0 food 37"
+ },
+ {
+  "name": "26-portals",
+  "from": "25-control",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "1f7221b494ac",
+  "day": 39,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 62,
+   "spells": 1,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 39] town 27 Filth Factory (L2) (3,3) gold 0 food 25"
+ },
+ {
+  "name": "27-heart",
+  "from": "26-portals",
+  "seed": 1,
+  "attempts": 2,
+  "sha": "bd12e4cc84a0",
+  "day": 40,
+  "stats": {
+   "fights": 8,
+   "rounds": 0,
+   "steps": 237,
+   "spells": 31,
+   "kills": 18
+  },
+  "deaths": [],
+  "note": "[day 40] outdoors (31,278) gold 0 food 7"
+ },
+ {
+  "name": "28-bernathy",
+  "from": "27-heart",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "ac301696300f",
+  "day": 40,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 215,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 40] town 129 Bavner (20,30) gold 1 food 49"
+ },
+ {
+  "name": "29-fare",
+  "from": "28-bernathy",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "811ce0ba409d",
+  "day": 40,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 167,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 40] town 4 Shayder (44,38) gold 932 food 103"
+ },
+ {
+  "name": "30-report2",
+  "from": "29-fare",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "77b80e351df9",
+  "day": 41,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 1137,
+   "spells": 4,
+   "kills": 10
+  },
+  "deaths": [],
+  "note": "[day 41] town 21 Fort Emergence (34,59) gold 652 food 87"
+ },
+ {
+  "name": "31-hermit",
+  "from": "30-report2",
+  "seed": 2,
+  "attempts": 2,
+  "sha": "d0b1ab4f8dc9",
+  "day": 42,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 518,
+   "spells": 1,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 42] town 100 Adobe Hut (18,19) gold 568 food 133"
+ },
+ {
+  "name": "32-altar1",
+  "from": "31-hermit",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "102feb2150ce",
+  "day": 44,
+  "stats": {
+   "fights": 4,
+   "rounds": 0,
+   "steps": 338,
+   "spells": 36,
+   "kills": 34
+  },
+  "deaths": [],
+  "note": "[day 44] town 101 Troglo Temple (L2) (18,13) gold 1872 food 115"
+ },
+ {
+  "name": "33-horde",
+  "from": "32-altar1",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "42224353d1ef",
+  "day": 44,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 27,
+   "spells": 33,
+   "kills": 8
+  },
+  "deaths": [],
+  "note": "[day 44] town 101 Troglo Temple (L2) (9,9) gold 2082 food 121"
+ },
+ {
+  "name": "34-altar2",
+  "from": "33-horde",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "ce2a71670f39",
+  "day": 45,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 68,
+   "spells": 3,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 45] town 101 Troglo Temple (L2) (5,9) gold 2082 food 109"
+ },
+ {
+  "name": "35-out",
+  "from": "34-altar2",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "e0506d1110b1",
+  "day": 45,
+  "stats": {
+   "fights": 8,
+   "rounds": 0,
+   "steps": 56,
+   "spells": 72,
+   "kills": 57
+  },
+  "deaths": [],
+  "note": "[day 45] outdoors (260,310) gold 2869 food 96"
+ },
+ {
+  "name": "36-sharimik",
+  "from": "35-out",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "62d23caa31e1",
+  "day": 46,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 261,
+   "spells": 17,
+   "kills": 6
+  },
+  "deaths": [],
+  "note": "[day 46] town 8 Sharimik (52,42) gold 2914 food 72"
+ },
+ {
+  "name": "37-pass",
+  "from": "36-sharimik",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "f1f066549fbf",
+  "day": 46,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 228,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 46] town 8 Sharimik (34,40) gold 716 food 222"
+ },
+ {
+  "name": "h06",
+  "from": "37-pass",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "54359d90fcab",
+  "day": 49,
+  "stats": {
+   "fights": 6,
+   "rounds": 0,
+   "steps": 921,
+   "spells": 78,
+   "kills": 85
+  },
+  "deaths": [],
+  "note": "[day 49] town 8 Sharimik (34,40) gold 1836 food 171"
+ },
+ {
+  "name": "h07",
+  "from": "h06",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "be3d217250ca",
+  "day": 54,
+  "stats": {
+   "fights": 2,
+   "rounds": 0,
+   "steps": 1315,
+   "spells": 33,
+   "kills": 12
+  },
+  "deaths": [],
+  "note": "[day 54] town 8 Sharimik (40,23) gold 1905 food 237"
+ },
+ {
+  "name": "h08",
+  "from": "h07",
+  "seed": 2,
+  "attempts": 2,
+  "sha": "bf5401bb56b8",
+  "day": 56,
+  "stats": {
+   "fights": 6,
+   "rounds": 0,
+   "steps": 707,
+   "spells": 73,
+   "kills": 113
+  },
+  "deaths": [],
+  "note": "[day 56] town 8 Sharimik (34,40) gold 2898 food 215"
+ },
+ {
+  "name": "h09",
+  "from": "h08",
+  "seed": 2,
+  "attempts": 2,
+  "sha": "a6731dc49532",
+  "day": 59,
+  "stats": {
+   "fights": 5,
+   "rounds": 0,
+   "steps": 743,
+   "spells": 69,
+   "kills": 83
+  },
+  "deaths": [],
+  "note": "[day 59] town 8 Sharimik (34,40) gold 4094 food 144"
+ },
+ {
+  "name": "h10",
+  "from": "h09",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "484aae85ada5",
+  "day": 63,
+  "stats": {
+   "fights": 4,
+   "rounds": 0,
+   "steps": 1315,
+   "spells": 48,
+   "kills": 50
+  },
+  "deaths": [],
+  "note": "[day 63] town 8 Sharimik (40,23) gold 4675 food 251"
+ },
+ {
+  "name": "h11",
+  "from": "h10",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "7b7b6d869765",
+  "day": 66,
+  "stats": {
+   "fights": 5,
+   "rounds": 0,
+   "steps": 769,
+   "spells": 109,
+   "kills": 105
+  },
+  "deaths": [],
+  "note": "[day 66] town 8 Sharimik (34,40) gold 5684 food 229"
+ },
+ {
+  "name": "h12",
+  "from": "h11",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "4f0f958ebda5",
+  "day": 68,
+  "stats": {
+   "fights": 5,
+   "rounds": 0,
+   "steps": 1047,
+   "spells": 68,
+   "kills": 97
+  },
+  "deaths": [],
+  "note": "[day 68] town 8 Sharimik (34,40) gold 6567 food 187"
+ },
+ {
+  "name": "h13",
+  "from": "h12",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "c0572beb42ad",
+  "day": 71,
+  "stats": {
+   "fights": 5,
+   "rounds": 0,
+   "steps": 774,
+   "spells": 71,
+   "kills": 78
+  },
+  "deaths": [],
+  "note": "[day 71] town 8 Sharimik (34,40) gold 7343 food 153"
+ },
+ {
+  "name": "h14",
+  "from": "h13",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "10d61414b487",
+  "day": 73,
+  "stats": {
+   "fights": 5,
+   "rounds": 0,
+   "steps": 405,
+   "spells": 91,
+   "kills": 104
+  },
+  "deaths": [],
+  "note": "[day 73] town 8 Sharimik (34,40) gold 8600 food 165"
+ },
+ {
+  "name": "h15",
+  "from": "h14",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "3730cfcb6e96",
+  "day": 76,
+  "stats": {
+   "fights": 5,
+   "rounds": 0,
+   "steps": 494,
+   "spells": 84,
+   "kills": 60
+  },
+  "deaths": [],
+  "note": "[day 76] town 8 Sharimik (34,40) gold 9149 food 132"
+ },
+ {
+  "name": "h16",
+  "from": "h15",
+  "seed": 2,
+  "attempts": 2,
+  "sha": "e7d0c90e72ca",
+  "day": 80,
+  "stats": {
+   "fights": 5,
+   "rounds": 0,
+   "steps": 915,
+   "spells": 131,
+   "kills": 103
+  },
+  "deaths": [],
+  "note": "[day 80] town 8 Sharimik (40,23) gold 9850 food 304"
+ },
+ {
+  "name": "h17",
+  "from": "h16",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "9968258627ec",
+  "day": 83,
+  "stats": {
+   "fights": 5,
+   "rounds": 0,
+   "steps": 916,
+   "spells": 139,
+   "kills": 91
+  },
+  "deaths": [],
+  "note": "[day 83] town 8 Sharimik (34,40) gold 10831 food 237"
+ },
+ {
+  "name": "h18",
+  "from": "h17",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "7e0603e8b21d",
+  "day": 87,
+  "stats": {
+   "fights": 6,
+   "rounds": 0,
+   "steps": 683,
+   "spells": 167,
+   "kills": 88
+  },
+  "deaths": [],
+  "note": "[day 87] town 8 Sharimik (34,40) gold 12025 food 185"
+ },
+ {
+  "name": "h19",
+  "from": "h18",
+  "seed": 4,
+  "attempts": 4,
+  "sha": "9099e67cd282",
+  "day": 89,
+  "stats": {
+   "fights": 5,
+   "rounds": 0,
+   "steps": 368,
+   "spells": 94,
+   "kills": 83
+  },
+  "deaths": [],
+  "note": "[day 89] town 8 Sharimik (34,40) gold 13682 food 181"
+ },
+ {
+  "name": "h20",
+  "from": "h19",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "8dcae22c90cf",
+  "day": 94,
+  "stats": {
+   "fights": 6,
+   "rounds": 0,
+   "steps": 717,
+   "spells": 223,
+   "kills": 143
+  },
+  "deaths": [],
+  "note": "[day 94] town 8 Sharimik (40,23) gold 14879 food 188"
+ },
+ {
+  "name": "41-gear",
+  "from": "h20",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "39a8d338b0bc",
+  "day": 94,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 152,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 94] town 8 Sharimik (25,23) gold 12516 food 188"
+ },
+ {
+  "name": "42-plate",
+  "from": "41-gear",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "dbc0c2be8635",
+  "day": 94,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 87,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 94] town 8 Sharimik (49,20) gold 10633 food 188"
+ },
+ {
+  "name": "43-plate2",
+  "from": "42-plate",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "7fa7b7d5db90",
+  "day": 94,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 35,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 94] town 8 Sharimik (14,42) gold 8709 food 188"
+ },
+ {
+  "name": "44-kill",
+  "from": "43-plate2",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "ea8c309878bd",
+  "day": 95,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 189,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 95] town 151 Dellston (15,18) gold 4309 food 176"
+ },
+ {
+  "name": "h21",
+  "from": "44-kill",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "144794bc949b",
+  "day": 99,
+  "stats": {
+   "fights": 4,
+   "rounds": 0,
+   "steps": 1430,
+   "spells": 57,
+   "kills": 31
+  },
+  "deaths": [],
+  "note": "[day 99] town 8 Sharimik (40,23) gold 4170 food 255"
+ },
+ {
+  "name": "h22",
+  "from": "h21",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "7831c5ec1032",
+  "day": 104,
+  "stats": {
+   "fights": 4,
+   "rounds": 0,
+   "steps": 1335,
+   "spells": 70,
+   "kills": 61
+  },
+  "deaths": [],
+  "note": "[day 104] town 8 Sharimik (34,40) gold 4544 food 152"
+ },
+ {
+  "name": "h23",
+  "from": "h22",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "cb8113bcf4b4",
+  "day": 108,
+  "stats": {
+   "fights": 5,
+   "rounds": 0,
+   "steps": 1184,
+   "spells": 120,
+   "kills": 83
+  },
+  "deaths": [],
+  "note": "[day 108] town 8 Sharimik (40,23) gold 5202 food 253"
+ },
+ {
+  "name": "h24",
+  "from": "h23",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "0ae344192a28",
+  "day": 110,
+  "stats": {
+   "fights": 5,
+   "rounds": 0,
+   "steps": 843,
+   "spells": 64,
+   "kills": 111
+  },
+  "deaths": [],
+  "note": "[day 110] town 8 Sharimik (34,40) gold 5957 food 241"
+ },
+ {
+  "name": "h25",
+  "from": "h24",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "01c3ad2c1cf0",
+  "day": 113,
+  "stats": {
+   "fights": 5,
+   "rounds": 0,
+   "steps": 499,
+   "spells": 81,
+   "kills": 78
+  },
+  "deaths": [],
+  "note": "[day 113] town 8 Sharimik (34,40) gold 6699 food 169"
+ },
+ {
+  "name": "45-castle",
+  "from": "h25",
+  "seed": 3,
+  "attempts": 3,
+  "sha": "42078808b39b",
+  "day": 113,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 137,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 113] town 29 Under Castle Troglo (48,51) gold 6699 food 169"
+ },
+ {
+  "name": "46-under",
+  "from": "45-castle",
+  "seed": 2,
+  "attempts": 2,
+  "sha": "f28aa2f047c1",
+  "day": 119,
+  "stats": {
+   "fights": 25,
+   "rounds": 0,
+   "steps": 1486,
+   "spells": 393,
+   "kills": 144
+  },
+  "deaths": [],
+  "note": "[day 119] town 29 Under Castle Troglo (48,51) gold 7857 food 77"
+ },
+ {
+  "name": "47-elhioc",
+  "from": "46-under",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "70c73ab9a546",
+  "day": 119,
+  "stats": {
+   "fights": 3,
+   "rounds": 0,
+   "steps": 124,
+   "spells": 24,
+   "kills": 5
+  },
+  "deaths": [],
+  "note": "[day 119] town 29 Under Castle Troglo (6,9) gold 8030 food 77"
+ },
+ {
+  "name": "48-scroll",
+  "from": "47-elhioc",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "0ab82d4bc9d5",
+  "day": 120,
+  "stats": {
+   "fights": 2,
+   "rounds": 0,
+   "steps": 149,
+   "spells": 11,
+   "kills": 3
+  },
+  "deaths": [],
+  "note": "[day 120] outdoors (228,292) gold 8041 food 65"
+ },
+ {
+  "name": "49-tome",
+  "from": "48-scroll",
+  "seed": 2,
+  "attempts": 2,
+  "sha": "15447b26b248",
+  "day": 121,
+  "stats": {
+   "fights": 2,
+   "rounds": 0,
+   "steps": 356,
+   "spells": 98,
+   "kills": 21
+  },
+  "deaths": [],
+  "note": "[day 121] town 9 Sharimik (40,23) gold 7884 food 341"
+ },
+ {
+  "name": "50-lorelei",
+  "from": "49-tome",
+  "seed": 2,
+  "attempts": 2,
+  "sha": "4e30a77280c7",
+  "day": 121,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 173,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 121] town 12 Lorelei (37,32) gold 7784 food 335"
+ },
+ {
+  "name": "51-gcaves",
+  "from": "50-lorelei",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "d0127982b500",
+  "day": 122,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 98,
+   "spells": 24,
+   "kills": 55
+  },
+  "deaths": [],
+  "note": "[day 122] town 30 Caves of the Giants (59,32) gold 8166 food 328"
+ },
+ {
+  "name": "52-giants",
+  "from": "51-gcaves",
+  "seed": 10,
+  "attempts": 11,
+  "sha": "9dd1399d47fa",
+  "day": 130,
+  "stats": {
+   "fights": 24,
+   "rounds": 0,
+   "steps": 1291,
+   "spells": 288,
+   "kills": 113
+  },
+  "deaths": [],
+  "note": "[day 130] town 30 Caves of the Giants (59,32) gold 9625 food 199"
+ },
+ {
+  "name": "53-freed",
+  "from": "52-giants",
+  "seed": 2,
+  "attempts": 2,
+  "sha": "2e383aeb9c71",
+  "day": 130,
+  "stats": {
+   "fights": 3,
+   "rounds": 0,
+   "steps": 722,
+   "spells": 15,
+   "kills": 11
+  },
+  "deaths": [],
+  "note": "[day 130] town 30 Caves of the Giants (2,12) gold 10761 food 193"
+ },
+ {
+  "name": "54-paid",
+  "from": "53-freed",
+  "seed": 2,
+  "attempts": 2,
+  "sha": "0ab2f0bced21",
+  "day": 131,
+  "stats": {
+   "fights": 5,
+   "rounds": 0,
+   "steps": 283,
+   "spells": 101,
+   "kills": 32
+  },
+  "deaths": [],
+  "note": "[day 131] town 12 Lorelei (44,41) gold 13423 food 169"
+ },
+ {
+  "name": "55-fort",
+  "from": "54-paid",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "639773194e56",
+  "day": 133,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 341,
+   "spells": 66,
+   "kills": 29
+  },
+  "deaths": [],
+  "note": "[day 133] town 21 Fort Emergence (50,43) gold 13474 food 138"
+ },
+ {
+  "name": "56-boat",
+  "from": "55-fort",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "bb4f95ff9baf",
+  "day": 133,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 167,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 133] town 42 New Cotra (34,23) gold 12974 food 132"
+ },
+ {
+  "name": "57-blessing",
+  "from": "56-boat",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "321766da66b8",
+  "day": 133,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 46,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 133] town 41 Ghikra (11,21) gold 12974 food 132"
+ },
+ {
+  "name": "58-fort",
+  "from": "57-blessing",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "5d75e91352b8",
+  "day": 133,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 205,
+   "spells": 3,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 133] town 21 Fort Emergence (23,46) gold 12849 food 134"
+ },
+ {
+  "name": "59-dellston",
+  "from": "58-fort",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "1eff409b4ca3",
+  "day": 134,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 369,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 134] town 151 Dellston (31,10) gold 11649 food 116"
+ },
+ {
+  "name": "60-giants",
+  "from": "59-dellston",
+  "seed": 2,
+  "attempts": 2,
+  "sha": "407d27ca2c1d",
+  "day": 138,
+  "stats": {
+   "fights": 16,
+   "rounds": 0,
+   "steps": 668,
+   "spells": 167,
+   "kills": 74
+  },
+  "deaths": [],
+  "note": "[day 138] town 30 Caves of the Giants (51,32) gold 12618 food 38"
+ },
+ {
+  "name": "61-lower",
+  "from": "60-giants",
+  "seed": 10,
+  "attempts": 10,
+  "sha": "7f06ae8b9790",
+  "day": 140,
+  "stats": {
+   "fights": 6,
+   "rounds": 0,
+   "steps": 219,
+   "spells": 201,
+   "kills": 28
+  },
+  "deaths": [],
+  "note": "[day 140] town 31 Lower Caves of the Giants (16,28) gold 12903 food 4"
+ },
+ {
+  "name": "62-runes",
+  "from": "61-lower",
+  "seed": 2,
+  "attempts": 3,
+  "sha": "f334d1c4ce39",
+  "day": 140,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 146,
+   "spells": 6,
+   "kills": 8
+  },
+  "deaths": [],
+  "note": "[day 140] town 31 Lower Caves of the Giants (50,23) gold 12979 food 0"
+ },
+ {
+  "name": "63-supplies",
+  "from": "62-runes",
+  "seed": 2,
+  "attempts": 2,
+  "sha": "756be6337600",
+  "day": 142,
+  "stats": {
+   "fights": 4,
+   "rounds": 0,
+   "steps": 384,
+   "spells": 87,
+   "kills": 41
+  },
+  "deaths": [],
+  "note": "[day 142] town 9 Sharimik (34,40) gold 14673 food 276"
+ }
+]

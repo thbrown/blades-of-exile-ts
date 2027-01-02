@@ -1,0 +1,6 @@
+import { PlayerAgent, Spell, Skill } from '../player'; void Spell; void Skill;
+export default { from: 'h20', async run(g: PlayerAgent) {
+g.quiet=false; await g.leave(); await g.drop(/^Cursed/); await g.toTown(8); await g.hail('Ehrenfeld'); await g.ask('purc'); for (const pc of [0,1]) { await g.buy('Iron Plate',pc,1); await g.buy('Steel Gauntlets',pc,1); } await g.buy('Iron Greathelm',1,1); await g.buy('Steel Studded Armor',2,1); await g.buy('Steel Gauntlets',2,1); await g.buy('Iron Greathelm',2,1); for (const pc of [3,4,5]) { await g.buy('Steel-Toed Boots',pc,1);} await g.buy('Steel Gauntlets',5,1); await g.buy('Iron Greathelm',5,1); await g.buy('Iron Shield',0,1); g.bye(); await g.outfit();
+await g.hail('Isaac'); await g.ask('miss'); for (const pc of [0,1,2]) { await g.buy('Lemonwood Bow',pc,1); await g.buy('Iron Arrows',pc,1);} g.bye(); await g.outfit();
+await g.hail('Spragins'); await g.ask('spel'); for (const pc of [3,4]) for (const n of ['Major Haste','Shockstorm']) await g.buy(n,pc,1); g.bye(); await g.hail('Grassi'); await g.ask('purc'); for(const pc of [0,1,3]) await g.buy('Medium Healing Potion',pc,2); g.bye(); await g.sellTo('Grove'); g.say(g.pack()); g.say(JSON.stringify([12,151,47,24,16].map(n=>[n,g.entrances(n)])));
+} };

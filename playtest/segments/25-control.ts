@@ -1,0 +1,4 @@
+import { PlayerAgent, Spell, Skill } from '../player'; void Spell; void Skill;
+export default { from: '24-gate', async run(g: PlayerAgent) {
+g.quiet=true; g.noExit.add(26); await g.sit(0.95,20); g.pickPc(3); await g.goSpot(17,/yes|enter|squeeze|go/i); g.say('split '+g.party.isSplit()+JSON.stringify(g.at)); await g.go(52,21); await g.sit(0.95,10); await g.go(53,21); await g.begin(); await g.combatCast(39); for (let i=0;i<4&&g.inFight&&g.ap()<8;i++) await g.stand(); await g.combatStep(54,22); await g.fight(); await g.sit(0.95,20); for (let i=0;i<8;i++) { g.unblock(); if (await g.maybe(()=>g.go(48,20))) break; await g.sit(0.95,20); } g.number(2,0); await g.goSpot(14); await g.goSpot(18,/yes/i); g.say('split '+g.party.isSplit()); await g.goSpot(21,/climb|yes|descend|go/i); if (g.townNum!==27) g.fail('not down: '+g.townNum); g.noExit.add(27); g.say(g.status());
+} };

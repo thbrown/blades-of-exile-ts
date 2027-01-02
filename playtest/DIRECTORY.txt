@@ -1,0 +1,338 @@
+0 Krizsan | Fellows p77 | BUY_INFO "fore/futu" | 2,0,0,0
+0 Krizsan | Fellows p77 | SHOP "purc/char" | adj3 Lucky Charms: Luck Charm(10)
+0 Krizsan | Fellows p77 | IDENTIFY "iden/xxxx" | 10,0,0,0
+0 Krizsan | McElroy p78 | BUY_INFO "best/drin" | 2,0,0,0
+0 Krizsan | McElroy p78 | INN "comm/room" | 3,1,26,11
+0 Krizsan | Terry p83 | SHOP "town/heal" | adj2 Healing: Heal Damage(50), Cure Poison(30), Cure Disease(80), Cure Paralysis(100), Cure Dumbfounding(100), Uncurse Items(250), Cure Stoned Character(500), Raise Dead(1000), Resurrection(3000)
+0 Krizsan | Herron p84 | SHOP "food/sale" | adj2 Herron's Herring: Crude Rations(24)
+0 Krizsan | Jinx p85 | SHOP "purc/weap" | adj3 Jinx's Weaponry: Stone Knife(2), Stone Short Sword(5), Stone Club(2), Stone Mace(5), Stone Axe(6), Stone Spear(10), Bronze Knife(16), Bronze Short Sword(20), Bronze Club(12), Bronze Mace(22), Bronze Axe(30), Bronze Spear(40), Bronze Hammer(30), Bronze Rapier(30), Bronze Broadsword(50), Bronze Flail(45), Bronze Bardiche(200), Bronze Halberd(450), Bronze Greatsword(400), Bronze Great Mace(375)
+0 Krizsan | Jinx p85 | SELL_ITEMS "sell/xxxx" | 0,0,0,0
+0 Krizsan | Benedict p87 | SHOP "purc/xxxx" | adj3 Benedict's Armor: Leather Gloves(10), Boots(10), Leather Baldric(4), Leather Armor(10), Crude Buckler(2), Bronze Buckler(15), Crude Shield(8), Leather Helm(3), Leather Greathelm(12), Bronze Studded Armor(30), Bronze Chain Mail(75)
+0 Krizsan | Kessle p88 | BUY_INFO "beer/xxxx" | 5,0,0,0
+0 Krizsan | Kessle p88 | BUY_INFO "wine/xxxx" | 10,0,0,0
+0 Krizsan | Kessle p88 | INN "room/luxu" | 15,5,49,55
+0 Krizsan | Strange Wizard p90 | BUY_TOWN_LOC "loca/ring" | 2500,70,0,0
+0 Krizsan | Valoda p93 | JOB_BANK "purc/miss" | 0,0,0,0
+0 Krizsan | Vlad p216 | SHOP "purc/torc" | adj3 Vlad's Lights: Torches(2), Lamp(8)
+2 Krizsan | Gardner p91 | SHOP "heal/serv" | adj0 Healing: Heal Damage(50), Cure Poison(30), Cure Disease(80), Cure Paralysis(100), Cure Dumbfounding(100), Uncurse Items(250), Cure Stoned Character(500), Raise Dead(1000), Resurrection(3000)
+3 Krizsan | Jinx p86 | SHOP "purc/weap" | adj3 Jinx's Weaponry: Stone Knife(2), Stone Short Sword(5), Stone Club(2), Stone Mace(5), Stone Axe(6), Stone Spear(10), Bronze Knife(16), Bronze Short Sword(20), Bronze Club(12), Bronze Mace(22), Bronze Axe(30), Bronze Spear(40), Bronze Hammer(30), Bronze Rapier(30), Bronze Broadsword(50), Bronze Flail(45), Bronze Bardiche(200), Bronze Halberd(450), Bronze Greatsword(400), Bronze Great Mace(375)
+3 Krizsan | Jinx p86 | SELL_ITEMS "sell/xxxx" | 0,0,0,0
+3 Krizsan | Kilborn p113 | BUY_INFO "phil/xxxx" | 1,0,0,0
+3 Krizsan | Kilborn p113 | BUY_INFO "serv/xxxx" | 5,0,0,0
+3 Krizsan | Kilborn p113 | SHOP "spel/purc" | adj2 Kilborn's Spells: Light Heal All(250), Cure Paralysis(400), Manna(300), Forcefield(350), Restore Mind(300), Smite(400)
+4 Shayder | Ahonar p144 | SHOP "purc/pray" | adj2 Ahonar's Prayers: Cure All Poison(100), Curse All(150), Dispel Undead(75), Remove Curse(400), Sticks to Snakes(200), Martyr's Shield(100), Cleanse(80), Firewalk(250)
+4 Shayder | Grunders p146 | JOB_BANK "jobs/disp" | 1,0,0,0
+4 Shayder | Grunders p146 | SELL_ITEMS "sell/xxxx" | 0,0,0,0
+4 Shayder | Sara p147 | IDENTIFY "dabb/iden" | 20,0,0,0
+4 Shayder | Sara p147 | SHOP "purc/spel" | adj2 Sara's Spells: Poison(150), Ice Bolt(200), Slow Group(150), Wall of Ice(200)
+4 Shayder | Rippel p149 | SHOP "purc/food" | adj3 Rippel's Rations: Steak(20), Gourmet Rations(40), Travelling Rations(32), Cured Meat(20)
+4 Shayder | Begbie p150 | SHOP "purc/weap" | adj3 Begbie's Weaponry: Bronze Axe(30), Bronze Spear(40), Bronze Hammer(30), Bronze Rapier(30), Bronze Broadsword(50), Bronze Flail(45), Bronze Bardiche(200), Bronze Halberd(450), Bronze Greatsword(400), Bronze Great Mace(375), Iron Knife(35), Iron Short Sword(50), Iron Mace(70), Iron Axe(80), Iron Spear(140), Iron Hammer(80), Iron Rapier(80), Iron Broadsword(200), Iron Flail(200), Iron Bardiche(600), Iron Halberd(1000), Iron Greatsword(900), Iron Great Mace(850)
+4 Shayder | Begbie p150 | SELL_WEAPONS "sell/xxxx" | 0,0,0,0
+4 Shayder | Renton p151 | SHOP "purc/armo" | adj2 Renton's Armor: Bronze Chain Mail(75), Bronze Breastplate(150), Bronze Gauntlets(25), Iron Buckler(40), Bronze Shield(40), Bronze Helm(20), Iron Helm(40), Crude Large Shield(20), Bronze Plate(350), Iron Studded Armor(100), Iron Chain Mail(250)
+4 Shayder | Mickie p152 | INN "luxu/suit" | 10,3,25,35
+4 Shayder | Mickie p152 | BUY_INFO "purc/ambe" | 6,0,0,0
+4 Shayder | Mickie p152 | BUY_INFO "stro/stuf" | 10,0,0,0
+4 Shayder | Mickie p152 | BUY_INFO "secr/xxxx" | 20,0,0,0
+4 Shayder | Jed p155 | SHOP "shay/heal" | adj1 Healing: Heal Damage(50), Cure Poison(30), Cure Disease(80), Cure Paralysis(100), Cure Dumbfounding(100), Uncurse Items(250), Cure Stoned Character(500), Raise Dead(1000), Resurrection(3000)
+4 Shayder | Arkley p156 | BUY_SPEC_ITEM "purc/maps" | 2,50,0,0
+4 Shayder | Sick Boy p159 | BUY_INFO "give/coin" | 3,0,0,0
+4 Shayder | Meena p161 | SHOP "heal/xxxx" | adj0 Healing: Heal Damage(50), Cure Poison(30), Cure Disease(80), Cure Paralysis(100), Cure Dumbfounding(100), Uncurse Items(250), Cure Stoned Character(500), Raise Dead(1000), Resurrection(3000)
+4 Shayder | Judith p163 | SHOP "heal/xxxx" | adj3 Healing: Heal Damage(50), Cure Poison(30), Cure Disease(80), Cure Paralysis(100), Cure Dumbfounding(100), Uncurse Items(250), Cure Stoned Character(500), Raise Dead(1000), Resurrection(3000)
+4 Shayder | Judith p163 | BUY_TOWN_LOC "loca/divu" | 1000,76,0,0
+4 Shayder | Spud p167 | BUY_INFO "mino/gift" | 3,0,0,0
+4 Shayder | Bohman p168 | SHOP "purc/xxxx" | adj2 Bohman's potions: Weak Curing P.(40), Weak Healing P.(60), Weak Energy P.(100), Medium Curing P.(120), Medium Healing P.(180), Weak Speed P.(50), Medium Energy P.(300), Weak Strength P.(40), Medium Strength P.(80), Strong Curing P.(350), Strong Healing P.(350)
+7 Shayder | Rippel p158 | SHOP "food/purc" | adj3 Rippel's Rations: Steak(20), Gourmet Rations(40), Travelling Rations(32), Cured Meat(20)
+8 Sharimik | Levin p234 | JOB_BANK "jobs/disp" | 2,0,0,0
+8 Sharimik | Levin p234 | BUY_SPEC_ITEM "purc/xxxx" | 3,300,0,0
+8 Sharimik | Ballard p236 | SHOP "purc/tool" | adj3 Ballard's Tools: Torches(2), Lamp(8), Weak Poison(15), Lockpicks(8), Medium Poison(50), Strong Poison(150), Fine Lockpicks(40), Killer Poison(400)
+8 Sharimik | Isaac p237 | SHOP "purc/miss" | adj2 Isaac's Missile: Darts(1), Throwing Knives(2), Arrows(1), Javelins(2), Cavewood Bow(30), Iron Darts(3), Throwing Daggers(7), Iron Arrows(20), Iron Javelins(12), Lemonwood Bow(120), Iron Arrows(20)
+8 Sharimik | Ellyn p239 | SHOP "teac/spel" | adj2 Ellyn's Spells: Bless All(400), Major Heal(400), Flamestrike(600), Mass Sanctuary(300), Summon Host(600), Shatter(350), Dispel Fields(250)
+8 Sharimik | Ellyn p239 | SHOP "skil/heal" | adj0 Healing: Heal Damage(50), Cure Poison(30), Cure Disease(80), Cure Paralysis(100), Cure Dumbfounding(100), Uncurse Items(250), Cure Stoned Character(500), Raise Dead(1000), Resurrection(3000)
+8 Sharimik | Spragins p240 | SHOP "teac/spel" | adj2 Spragin's Spells: Stealth(200), Major Haste(250), Firestorm(500), Fire Barrier(300), Summoning(350), Shockstorm(350), Spray Fields(250)
+8 Sharimik | Spragins p240 | IDENTIFY "iden/item" | 15,0,0,0
+8 Sharimik | Grassi p241 | SHOP "purc/teac" | adj2 Grassi's Alchemy: Medium Healing Potion(150), Strong Curing Potion(200)
+8 Sharimik | Grove p242 | SHOP "weap/purc" | adj2 Grove's Weaponry: Iron Knife(35), Iron Short Sword(50), Iron Mace(70), Iron Axe(80), Iron Spear(140), Iron Hammer(80), Iron Rapier(80), Iron Broadsword(200), Iron Flail(200), Iron Bardiche(600), Iron Halberd(1000), Iron Greatsword(900), Iron Great Mace(850), Steel Knife(70), Steel Short Sword(120), Steel Mace(170), Steel Axe(200), Steel Spear(340), Steel Hammer(200), Steel Rapier(200), Steel Broadsword(500)
+8 Sharimik | Grove p242 | SELL_ITEMS "sell/xxxx" | 0,0,0,0
+8 Sharimik | Grove p242 | ENCHANT "augm/xxxx" | 3,0,0,0
+8 Sharimik | Quinn p243 | INN "safe/room" | 10,4,18,46
+8 Sharimik | Quinn p243 | BUY_INFO "beer/roun" | 2,0,0,0
+8 Sharimik | Quinn p243 | BUY_INFO "fine/bour" | 12,0,0,0
+8 Sharimik | Quinn p243 | BUY_INFO "rumo/know" | 100,0,0,0
+8 Sharimik | Ginny p244 | SHOP "food/purc" | adj2 Ginny's Rations: Sandwich and Ale(12), Dried Mushrooms(20), Roast Chicken(24), Hearty Meal(10), Iron Rations(28), Odd Avian Meat(30), Steak(20)
+8 Sharimik | Ehrenfeld p245 | SHOP "purc/xxxx" | adj3 Ehrenfeld's Armor: Bronze Chain Mail(75), Bronze Breastplate(150), Bronze Gauntlets(25), Iron Buckler(40), Bronze Shield(40), Bronze Helm(20), Iron Helm(40), Crude Large Shield(20), Bronze Plate(350), Iron Studded Armor(100), Iron Chain Mail(250), Steel Buckler(200), Iron Greathelm(80), Iron Gauntlets(55), Iron Shield(100), Bronze Large Shield(100), Iron Breastplate(500), Steel-Toed Boots(50), Steel Studded Armor(200), Iron Plate(1200), Steel Gauntlets(150)
+8 Sharimik | Starcap p251 | TRAINING "trai/xxxx" | 0,0,0,0
+8 Sharimik | Kurt p252 | BUY_SDF "tick/purc" | 15,8,9,1
+12 Lorelei | Carlos p273 | SHOP "purc/reci" | adj3 Carlos the Alchemist: Medium Speed Potion(200), Graymold Salve(300), Weak Power Potion(250)
+12 Lorelei | Gertrude p274 | SHOP "purc/xxxx" | adj5 Gertrude's Armor: Iron Chain Mail(250), Steel Buckler(200), Iron Greathelm(80), Iron Gauntlets(55), Iron Shield(100), Bronze Large Shield(100), Iron Breastplate(500), Steel-Toed Boots(50), Steel Studded Armor(200), Iron Plate(1200), Steel Gauntlets(150), Steel Chain Mail(400), Steel Breastplate(800), Steel Shield(400), Steel Helm(100), Iron Large Shield(250)
+12 Lorelei | Gertrude p274 | SELL_ARMOR "sell/xxxx" | 0,0,0,0
+12 Lorelei | Carson p275 | SHOP "weap/purc" | adj3 Carson's Weapons: Iron Knife(35), Iron Short Sword(50), Iron Mace(70), Iron Axe(80), Iron Spear(140), Iron Hammer(80), Iron Rapier(80), Iron Broadsword(200), Iron Flail(200), Iron Bardiche(600), Iron Halberd(1000), Iron Greatsword(900), Iron Great Mace(850)
+12 Lorelei | Carson p275 | ENCHANT "augm/bles" | 6,0,0,0
+12 Lorelei | Yukiko p276 | TRAINING "trai/xxxx" | 0,0,0,0
+12 Lorelei | Ligaya p278 | SHOP "purc/ware" | adj3 Ligaya's Birds: Odd Avian Meat(30)
+12 Lorelei | Lyle p279 | JOB_BANK "miss/disp" | 3,0,0,0
+12 Lorelei | Lyle p279 | BUY_SPEC_ITEM "purc/xxxx" | 15,8000,0,0
+12 Lorelei | Yessenia p280 | BUY_SPEC_ITEM "purc/maps" | 4,50,0,0
+12 Lorelei | Yessenia p280 | IDENTIFY "iden/xxxx" | 15,0,0,0
+12 Lorelei | Mundt p281 | SHOP "purc/alch" | adj0 Buying Herbs: Holly(10), Comfrey Root(15), Glowing Nettle(30), Wormgrass(50), Graymold(90)
+12 Lorelei | Mundt p281 | SHOP "heal/xxxx" | adj0 Healing: Heal Damage(50), Cure Poison(30), Cure Disease(80), Cure Paralysis(100), Cure Dumbfounding(100), Uncurse Items(250), Cure Stoned Character(500), Raise Dead(1000), Resurrection(3000)
+12 Lorelei | Deborah p282 | BUY_INFO "give/coin" | 5,0,0,0
+12 Lorelei | Randall p283 | SELL_ITEMS "sell/xxxx" | 0,0,0,0
+12 Lorelei | Randall p283 | SHOP "purc/obje" | adj1 Magic Shop: Treasure (type 1), Treasure (type 1), Treasure (type 1), Treasure (type 1), Treasure (type 2), Treasure (type 2), Treasure (type 2), Treasure (type 3), Treasure (type 3), Treasure (type 4)
+12 Lorelei | Kendra p284 | SHOP "purc/xxxx" | adj2 Kendra's Gloves: Leather Gloves(10), Bronze Gauntlets(25), Iron Gauntlets(55), Steel Gauntlets(150)
+12 Lorelei | Kendra p284 | SELL_ITEMS "sell/xxxx" | 0,0,0,0
+12 Lorelei | Geoffrey p285 | BUY_SDF "perm/obta" | 3000,13,1,1
+12 Lorelei | Geoffrey p285 | BUY_INFO "conc/loot" | 500,0,0,0
+12 Lorelei | Geoffrey p285 | SHOP "tool/tool" | adj1 Guild of Thieves: Torches(2), Lamp(8), Weak Poison(15), Lockpicks(8), Medium Poison(50), Strong Poison(150), Fine Lockpicks(40), Killer Poison(400), Magic Lockpicks(90)
+12 Lorelei | Winterhouse p287 | INN "nice/room" | 4,3,31,46
+12 Lorelei | Winterhouse p287 | BUY_INFO "reci/xxxx" | 50,0,0,0
+14 Lorelei | Daltrey p299 | BUY_INFO "dona/chan" | 50,0,0,0
+16 Gale | Langley p323 | INN "luxu/room" | 20,3,49,10
+16 Gale | Langley p323 | SELL_ITEMS "sell/good" | 0,0,0,0
+16 Gale | Cole p324 | BUY_INFO "bour/xxxx" | 8,0,0,0
+16 Gale | Cole p324 | INN "room/nigh" | 5,3,44,37
+16 Gale | Alba p325 | SHOP "purc/xxxx" | adj2 Buying Skribbane: Skribbane Herb(40)
+16 Gale | Zachariah p326 | SHOP "heal/xxxx" | adj2 Healing: Heal Damage(50), Cure Poison(30), Cure Disease(80), Cure Paralysis(100), Cure Dumbfounding(100), Uncurse Items(250), Cure Stoned Character(500), Raise Dead(1000), Resurrection(3000)
+16 Gale | Zachariah p326 | SHOP "spel/xxxx" | adj2 Zachariah: Heal All(500), Revive(500), Hyperactivity(600), Destone(800), Summon Guardian(1000), Mass Charm(900), Protective Circle(400), Pestilence(600)
+16 Gale | Herb Seller p327 | BUY_SPEC_ITEM "owne/xxxx" | 19,1000,0,0
+16 Gale | Herb Seller p327 | SHOP "purc/obta" | adj1 Skribbane Herb: Skribbane Herb(40)
+16 Gale | Nantier p328 | SHOP "purc/reci" | adj0 Nantier's Recipes: Strong Poison(500), Strong Healing Potion(600)
+16 Gale | Velnas p329 | IDENTIFY "iden/xxxx" | 40,0,0,0
+16 Gale | Velnas p329 | SHOP "purc/xxxx" | adj2 Velnas Spells: Identify(1500), True Sight(200), Summon Beast(250), Conflagration(150), Wall of Force(300), Weak Summoning(400), Flame Arrows(350)
+16 Gale | Velnas p329 | SELL_ITEMS "sell/xxxx" | 0,0,0,0
+16 Gale | Kalen p330 | TRAINING "trai/know" | 0,0,0,0
+16 Gale | Stern p331 | SHOP "purc/miss" | adj2 Stern's Missiles: Darts(1), Throwing Knives(2), Arrows(1), Javelins(2), Cavewood Bow(30), Iron Darts(3), Throwing Daggers(7), Iron Arrows(20), Iron Javelins(12), Lemonwood Bow(120), Iron Arrows(20), Yew Bow(240), Arrows(1), Iron Arrows(20), Cavewood Bow(30), Lemonwood Bow(120), Yew Bow(240), Bolts(3), Crossbow(80), Iron Bolts(10), Fine Crossbow(250)
+16 Gale | Dharas p332 | SHOP "purc/armo" | adj3 Dharas: Iron Chain Mail(250), Steel Buckler(200), Iron Greathelm(80), Iron Gauntlets(55), Iron Shield(100), Bronze Large Shield(100), Iron Breastplate(500), Steel-Toed Boots(50), Steel Studded Armor(200), Iron Plate(1200), Steel Gauntlets(150), Steel Chain Mail(400), Steel Breastplate(800), Steel Shield(400), Steel Helm(100), Iron Large Shield(250), Steel Plate(2000), Steel Greathelm(250), Steel Large Shield(700)
+16 Gale | Asp p333 | SHOP "purc/weap" | adj2 Asp's Weapons: Iron Axe(80), Iron Spear(140), Iron Hammer(80), Iron Rapier(80), Iron Broadsword(200), Iron Flail(200), Iron Bardiche(600), Iron Halberd(1000), Iron Greatsword(900), Iron Great Mace(850), Steel Knife(70), Steel Short Sword(120), Steel Mace(170)
+16 Gale | Asp p333 | ENCHANT "augm/xxxx" | 2,0,0,0
+16 Gale | Gelahd p334 | BUY_INFO "give/gold" | 10,0,0,0
+16 Gale | Gelahd p334 | BUY_INFO "gole/xxxx" | 100,0,0,0
+16 Gale | Hssrrr p335 | BUY_INFO "give/coin" | 5,0,0,0
+16 Gale | Mrrurr p338 | BUY_SDF "purc/xxxx" | 100,16,8,1
+16 Gale | Mario p340 | SHOP "purc/xxxx" | adj2 Mario's Rations: Crude Rations(24)
+21 Fort Emergence | Captain Johnson p23 | BUY_SDF "sand/xxxx" | 0,42,1,1
+21 Fort Emergence | Yanmitho p26 | TRAINING "trai/xxxx" | 0,0,0,0
+21 Fort Emergence | Habecker p51 | IDENTIFY "iden/xxxx" | 10,0,0,0
+24 Tower of Magi | Brantford p44 | SHOP "purc/xxxx" | adj5 Magic Shop: Treasure (type 1), Treasure (type 1), Treasure (type 1), Treasure (type 1), Treasure (type 2), Treasure (type 2), Treasure (type 2), Treasure (type 3), Treasure (type 3), Treasure (type 4)
+24 Tower of Magi | Brantford p44 | SELL_ITEMS "sell/trin" | 0,0,0,0
+24 Tower of Magi | Vincent p120 | SHOP "purc/xxxx" | adj4 Vincent's Potions: Smoky Crystal(100), Weak Curing P.(40), Weak Healing P.(60), Weak Energy P.(100), Medium Curing P.(120), Medium Healing P.(180), Weak Speed P.(50), Medium Energy P.(300), Weak Strength P.(40), Medium Strength P.(80), Strong Curing P.(350), Strong Healing P.(350), Medium Speed P.(100)
+24 Tower of Magi | Clarisse p121 | SHOP "purc/spel" | adj2 Mother Clarisse: Heal All(500), Revive(500), Hyperactivity(600), Destone(800), Summon Guardian(1000), Mass Charm(900), Protective Circle(400), Pestilence(600)
+24 Tower of Magi | Piglet p122 | SHOP "purc/reci" | adj2 Piglet's Recipes: Weak Poison(30), Weak Speed Potion(130)
+24 Tower of Magi | Menlo p126 | BUY_INFO "frie/warn" | 25,0,0,0
+24 Tower of Magi | Menlo p126 | BUY_INFO "erik/xxxx" | 200,0,0,0
+24 Tower of Magi | Menlo p126 | BUY_INFO "drag/xxxx" | 400,0,0,0
+24 Tower of Magi | Menlo p126 | IDENTIFY "iden/item" | 20,0,0,0
+28 Castle Troglo | King Vothkaro p267 | BUY_SDF "equa/miss" | 0,28,8,5
+28 Castle Troglo | King Vothkaro p267 | BUY_SDF "answ/here" | 0,28,8,5
+34 Blackcrag Fortress | Howar p362 | SHOP "purc/xxxx" | adj6 Howar's Recipes: Resurrection Balm(700), Medium Power Potion(1000)
+34 Blackcrag Fortress | Petrie p363 | SHOP "purc/teac" | adj6 Petrie's Spells: Quickfire(5000), Major Summoning(3000), Protection(6000), Shockwave(5000)
+34 Blackcrag Fortress | Shane p364 | SHOP "purc/xxxx" | adj6 Magic Items: Brew of Lethe(500), Potion of Bliss(250), Potion of Clarity(200), Piercing Crystal(100), Shielding Crystal(200), Crystal Wand(100), Goo Bomb(100), Dust of Hiding(100), Cleansing Powder(150), Alabaster Lizard(100), Scroll: Flame(50), Scroll: Slow(50), Scroll: Poison(100), Scroll: Stealth(150), Scroll: Ice Bolt(200), Scroll: Fireball(200)
+34 Blackcrag Fortress | Winn p366 | SHOP "purc/weap" | adj6 Winn's Weapons: Steel Knife(70), Steel Short Sword(120), Steel Mace(170), Steel Axe(200), Steel Spear(340), Steel Hammer(200), Steel Rapier(200), Steel Broadsword(500), Steel Flail(500), Steel Bardiche(1500), Steel Halberd(2000), Steel Greatsword(1800), Steel Great Mace(1700)
+34 Blackcrag Fortress | Winn p366 | ENCHANT "augm/xxxx" | 4,0,0,0
+40 Portal Fortress | Walner p37 | SHOP "purc/xxxx" | adj0 Walner's Alchemy: Weak Curing Potion(50), Weak Healing Potion(75)
+40 Portal Fortress | Walner p37 | IDENTIFY "iden/xxxx" | 20,0,0,0
+40 Portal Fortress | Carol p39 | SHOP "heal/xxxx" | adj0 Healing: Heal Damage(50), Cure Poison(30), Cure Disease(80), Cure Paralysis(100), Cure Dumbfounding(100), Uncurse Items(250), Cure Stoned Character(500), Raise Dead(1000), Resurrection(3000)
+41 Ghikra | Koriba p49 | SHOP "purc/spel" | adj4 Koriba: Capture Soul(200), Simulacrum(200)
+41 Ghikra | Ohar p52 | SHOP "purc/xxxx" | adj5 Ohar's Weaponry: Iron Razordisks(10), Steel Razordisks(22), Bronze Wave Blade(50), Iron Wave Blade(200)
+41 Ghikra | Tekora-Tel p358 | SHOP "purc/xxxx" | adj2 Tekora-Tel: Cure Paralysis(400), Manna(300), Forcefield(350), Restore Mind(300), Smite(400)
+41 Ghikra | Kyhar p359 | SHOP "purc/xxxx" | adj2 Kyhar's recipes: Graymold Salve(300), Weak Power Potion(250)
+42 New Cotra | Elspeth p55 | SHOP "purc/weap" | adj3 Elspeth's Ironworks: Iron Hammer(80), Iron Rapier(80), Iron Broadsword(200), Iron Flail(200), Iron Bardiche(600), Iron Halberd(1000), Iron Greatsword(900), Iron Great Mace(850), Steel Knife(70), Steel Short Sword(120), Steel Mace(170), Steel Axe(200), Steel Spear(340)
+42 New Cotra | Elspeth p55 | SELL_ITEMS "sell/xxxx" | 0,0,0,0
+42 New Cotra | Crisper p57 | INN "room/xxxx" | 10,3,39,17
+42 New Cotra | Crisper p57 | BUY_INFO "purc/beer" | 2,0,0,0
+42 New Cotra | Miles p58 | SHOP "purc/poti" | adj2 : Weak Curing P.(40), Weak Healing P.(60), Weak Energy P.(100), Medium Curing P.(120), Medium Healing P.(180), Weak Speed P.(50), Medium Energy P.(300), Weak Strength P.(40), Medium Strength P.(80), Strong Curing P.(350)
+42 New Cotra | Hmurrr p59 | SHOP "purc/food" | adj2 Hmurr's Edibles: Crude Rations(24), Sandwich and Ale(12), Dried Mushrooms(20), Roast Chicken(24), Hearty Meal(10)
+43 New Formello | McDonald p64 | SHOP "food/purc" | adj5 McDonald's Rations: Hearty Meal(10), Iron Rations(28), Odd Avian Meat(30)
+43 New Formello | McKinley p67 | BUY_INFO "drin/xxxx" | 2,0,0,0
+43 New Formello | Dossor p73 | SHOP "purc/weap" | adj4 Dossor the Smith: Bronze Flail(45), Bronze Bardiche(200), Bronze Halberd(450), Bronze Greatsword(400), Bronze Great Mace(375), Iron Knife(35), Iron Short Sword(50), Iron Mace(70), Iron Axe(80), Iron Spear(140)
+47 Erika's Tower | Erika p133 | SHOP "purc/spel" | adj5 Erika's Spells: Major Poison(400), Group Fear(450), Kill(800), Paralyze(600)
+52 Tomb of Vahkohs | Vahkohs p230 | INN "disa/xxxx" | 0,0,40,45
+61 Guarded Tunnel | Velasquez p360 | INN "room/xxxx" | 50,3,31,19
+61 Guarded Tunnel | Velasquez p360 | SELL_ITEMS "sell/xxxx" | 0,0,0,0
+61 Guarded Tunnel | Velasquez p360 | BUY_INFO "drin/xxxx" | 25,0,0,0
+85 Distant Hut | Ernest p74 | BUY_SDF "purc/tick" | 250,85,8,1
+89 Guhkbar's Pit | Illyree p107 | BUY_SDF "char/xxxx" | 0,305,0,80
+91 Anama Temple (L2) | Danza p169 | SHOP "purc/xxxx" | adj0 Danza's Crystals: Piercing Crystal(100)
+92 Happy, Friendly Roaches | Filth Spreader p197 | BUY_TOWN_LOC "loca/xxxx" | 0,26,0,0
+95 Southpoint Lighthouse | Garnak p170 | SHOP "buyi/purc" | adj4 Garnak's Supplies: Weak Poison(15), Lockpicks(8), Medium Poison(50), Strong Poison(150), Fine Lockpicks(40), Killer Poison(400)
+95 Southpoint Lighthouse | Garnak p170 | SELL_ITEMS "sell/xxxx" | 0,0,0,0
+95 Southpoint Lighthouse | Elspeth p171 | SHOP "purc/crys" | adj5 Elspeth's Crystals: Crystal(10), Piercing Crystal(100), Shielding Crystal(200), Orb of Foul Vapors(100), Ivory Bug(200)
+100 Adobe Hut | Hermit p266 | INN "fait/soli" | 0,0,4,4
+100 Adobe Hut | Hermit p266 | INN "empi/exil" | 0,0,4,4
+100 Adobe Hut | Hermit p266 | INN "slim/cock" | 0,0,4,4
+105 Lair of Khoth | Khoth p314 | SHOP "purc/spel" | adj6 Khoth's Spells: Major Poison(400), Group Fear(450), Kill(800), Paralyze(600), Daemon(700), Antimagic Cloud(600)
+106 Remote Aerie | Zalifar p351 | SHOP "purc/xxxx" | adj2 Zalifar: Resurrection Balm(700)
+106 Remote Aerie | Zalifar p351 | BUY_TOWN_LOC "spir/info" | 0,32,0,0
+120 Delan | Provisioner p3 | SHOP "rati/sale" | adj0 Provisioner: Steak(20), Gourmet Rations(40), Travelling Rations(32)
+120 Delan | Tailor p4 | SHOP "sale/purc" | adj5 At the tailor:: Pants(2), Pants(2), Shirt(2), Shirt(2)
+120 Delan | Fletcher p5 | SHOP "sale/miss" | adj2 Missile weapons:: Darts(1), Throwing Knives(2), Arrows(1), Javelins(2), Cavewood Bow(30), Iron Darts(3), Throwing Daggers(7)
+120 Delan | Churdan p97 | INN "room/xxxx" | 5,3,14,31
+120 Delan | Churdan p97 | BUY_INFO "purc/drin" | 2,0,0,0
+121 Delis | Merry p2 | SHOP "tool/purc" | adj5 Merry's Supplies: Weak Curing P.(40), Weak Healing P.(60), Weak Energy P.(100), Medium Curing P.(120), Medium Healing P.(180), Weak Speed P.(50), Medium Energy P.(300)
+121 Delis | Merry p2 | SELL_ITEMS "sell/supp" | 0,0,0,0
+121 Delis | Carroll p99 | INN "capt/room" | 5,3,16,14
+121 Delis | Carroll p99 | BUY_INFO "grog/purc" | 3,0,0,0
+121 Delis | Carroll p99 | BUY_INFO "secr/xxxx" | 10,0,0,0
+121 Delis | Glydden p100 | SHOP "heal/cost" | adj5 Healing: Heal Damage(50), Cure Poison(30), Cure Disease(80), Cure Paralysis(100), Cure Dumbfounding(100), Uncurse Items(250), Cure Stoned Character(500), Raise Dead(1000), Resurrection(3000)
+121 Delis | Provisioner p408 | SHOP "rati/sale" | adj0 Provisioner: Exotic Meats(20)
+122 Pergies | Ilsa p101 | INN "room/xxxx" | 10,4,9,5
+122 Pergies | Ilsa p101 | BUY_INFO "beer/xxxx" | 2,0,0,0
+122 Pergies | Paulo p102 | SHOP "purc/know" | adj3 Paulo's Rituals: Minor Manna(180), Summon Spirit(200), Move Mountains(300)
+122 Pergies | Merry p401 | SHOP "tool/purc" | adj5 Merry's Supplies: Torches(2), Lamp(8), Weak Poison(15), Lockpicks(8), Medium Poison(50), Strong Poison(150)
+122 Pergies | Merry p401 | SELL_ITEMS "sell/supp" | 0,0,0,0
+123 Inn of Blades | Claw p134 | INN "room/open" | 10,4,24,16
+123 Inn of Blades | Claw p134 | BUY_INFO "brew/beer" | 5,0,0,0
+124 Silvar | Kelda p112 | BUY_INFO "wine/xxxx" | 1,0,0,0
+124 Silvar | Kelda p112 | INN "room/xxxx" | 3,4,40,11
+124 Silvar | Merry p402 | SHOP "tool/purc" | adj5 Merry's Supplies: Scroll: Flame(50), Scroll: Slow(50), Scroll: Poison(100), Scroll: Stealth(150), Scroll: Ice Bolt(200)
+124 Silvar | Merry p402 | SELL_ITEMS "sell/supp" | 0,0,0,0
+124 Silvar | Provisioner p409 | SHOP "rati/sale" | adj0 Provisioner: Crude Rations(24), Sandwich and Ale(12), Dried Mushrooms(20), Roast Chicken(24), Hearty Meal(10)
+124 Silvar | Fletcher p418 | SHOP "sale/miss" | adj2 Missile weapons:: Javelins(2), Cavewood Bow(30), Iron Darts(3), Throwing Daggers(7), Iron Arrows(20)
+126 Farport | Orselena p137 | INN "cozy/room" | 5,4,13,16
+126 Farport | Mrrhrr p138 | ENCHANT "purc/augm" | 0,0,0,0
+126 Farport | Mrrhrr p138 | SELL_ITEMS "sell/xxxx" | 0,0,0,0
+126 Farport | Nell p139 | IDENTIFY "iden/xxxx" | 10,0,0,0
+126 Farport | Nell p139 | SHOP "purc/scro" | adj4 Nell's Scrolls: Scroll: Flame(50), Scroll: Slow(50), Scroll: Poison(100), Scroll: Stealth(150), Scroll: Ice Bolt(200), Scroll: Fireball(200)
+126 Farport | Vok p140 | BUY_SDF "port/town" | 10,126,8,1
+126 Farport | Vok p140 | BUY_SDF "shar/xxxx" | 10,126,9,1
+126 Farport | Provisioner p410 | SHOP "rati/sale" | adj0 Provisioner: Crude Rations(24)
+127 Port Townsend | Weaponsmith p0 | SHOP "purc/weap" | adj5 Fine Weaponry: Stone Knife(2), Stone Short Sword(5), Stone Club(2), Stone Mace(5), Stone Axe(6), Stone Spear(10), Bronze Knife(16), Bronze Short Sword(20), Bronze Club(12), Bronze Mace(22), Bronze Axe(30)
+127 Port Townsend | Weaponsmith p0 | SELL_WEAPONS "sell/xxxx" | 0,0,0,0
+127 Port Townsend | Martha p143 | BUY_SDF "purc/xxxx" | 10,127,9,1
+128 Marish | Innkeeper p16 | BUY_INFO "drin/beer" | 1,0,0,0
+128 Marish | Innkeeper p16 | INN "room/xxxx" | 5,3,20,31
+128 Marish | Udell p310 | SELL_ITEMS "sell/xxxx" | 0,0,0,0
+128 Marish | Udell p310 | SHOP "purc/xxxx" | adj4 Magic Shop: Treasure (type 1), Treasure (type 1), Treasure (type 1), Treasure (type 1), Treasure (type 2), Treasure (type 2), Treasure (type 2), Treasure (type 3), Treasure (type 3), Treasure (type 4)
+129 Bavner | Voorn p174 | TRAINING "trai/back" | 0,0,0,0
+130 Hectar | Tailor p417 | SHOP "sale/purc" | adj5 At the tailor:: Boots(10), Steel-Toed Boots(50)
+130 Hectar | Fletcher p419 | SHOP "sale/miss" | adj2 Missile weapons:: Darts(1), Throwing Knives(2), Arrows(1), Javelins(2), Cavewood Bow(30), Iron Darts(3), Throwing Daggers(7), Iron Arrows(20), Iron Javelins(12), Lemonwood Bow(120), Iron Arrows(20)
+131 Kuper | Olga p187 | BUY_SDF "purc/tick" | 30,131,8,1
+132 Fenris Port | Johanna p190 | INN "fine/room" | 10,4,32,40
+132 Fenris Port | Johanna p190 | BUY_INFO "exce/whis" | 5,0,0,0
+132 Fenris Port | Johanna p190 | BUY_INFO "quic/cash" | 25,0,0,0
+132 Fenris Port | Johanna p190 | BUY_INFO "anam/xxxx" | 20,0,0,0
+132 Fenris Port | Kurtz p191 | SHOP "purc/reci" | adj4 Kurtz's Recipes: Weak Speed Potion(130), Medium Poison(100)
+132 Fenris Port | Kurtz p191 | SELL_ITEMS "sell/xxxx" | 0,0,0,0
+132 Fenris Port | Kurtz p191 | IDENTIFY "iden/item" | 8,0,0,0
+132 Fenris Port | Kurtz p191 | BUY_INFO "fres/ingr" | 100,0,0,0
+132 Fenris Port | Volb p193 | BUY_INFO "purc/tick" | 10,0,0,0
+132 Fenris Port | Weaponsmith p390 | SHOP "purc/weap" | adj5 Fine Weaponry: Steel Broadsword(500), Steel Flail(500), Steel Bardiche(1500), Steel Halberd(2000), Steel Greatsword(1800), Steel Great Mace(1700)
+132 Fenris Port | Weaponsmith p390 | SELL_WEAPONS "sell/xxxx" | 0,0,0,0
+133 Softport | Armorsmith p1 | SHOP "purc/armo" | adj5 Buying armor:: Leather Gloves(10), Boots(10), Leather Baldric(4), Leather Armor(10), Crude Buckler(2), Bronze Buckler(15), Crude Shield(8), Leather Helm(3), Leather Greathelm(12), Bronze Studded Armor(30), Bronze Chain Mail(75), Bronze Breastplate(150), Bronze Gauntlets(25), Iron Buckler(40), Bronze Shield(40), Bronze Helm(20)
+133 Softport | Armorsmith p1 | SELL_ARMOR "sell/exce" | 0,0,0,0
+133 Softport | Terry p256 | BUY_SDF "tick/purc" | 10,133,9,1
+133 Softport | Terry p256 | BUY_INFO "litt/info" | 5,0,0,0
+133 Softport | Terry p256 | BUY_INFO "secr/xxxx" | 100,0,0,0
+133 Softport | Nydia p257 | SHOP "heal/xxxx" | adj4 Healing: Heal Damage(50), Cure Poison(30), Cure Disease(80), Cure Paralysis(100), Cure Dumbfounding(100), Uncurse Items(250), Cure Stoned Character(500), Raise Dead(1000), Resurrection(3000)
+133 Softport | Fletcher p420 | SHOP "sale/miss" | adj2 Missile weapons:: Arrows(1), Iron Arrows(20), Cavewood Bow(30), Lemonwood Bow(120), Yew Bow(240), Bolts(3), Crossbow(80), Iron Bolts(10)
+133 Softport | Innkeeper p424 | BUY_INFO "drin/beer" | 1,0,0,0
+133 Softport | Innkeeper p424 | INN "room/xxxx" | 5,3,33,34
+137 Gidrik | Zamora p253 | SHOP "purc/xxxx" | adj3 Zamora's Potions: Weak Curing P.(40), Weak Healing P.(60), Weak Energy P.(100), Medium Curing P.(120), Medium Healing P.(180), Weak Speed P.(50), Medium Energy P.(300), Weak Strength P.(40), Medium Strength P.(80), Strong Curing P.(350), Strong Healing P.(350)
+137 Gidrik | Weaponsmith p391 | SHOP "purc/weap" | adj5 Fine Weaponry: Stone Knife(2), Stone Short Sword(5), Stone Club(2), Stone Mace(5), Stone Axe(6), Stone Spear(10), Bronze Knife(16), Bronze Short Sword(20), Bronze Club(12), Bronze Mace(22), Bronze Axe(30), Bronze Spear(40), Bronze Hammer(30), Bronze Rapier(30), Bronze Broadsword(50), Bronze Flail(45), Bronze Bardiche(200), Bronze Halberd(450), Bronze Greatsword(400), Bronze Great Mace(375), Iron Knife(35)
+137 Gidrik | Weaponsmith p391 | SELL_WEAPONS "sell/xxxx" | 0,0,0,0
+137 Gidrik | Armorsmith p395 | SHOP "purc/armo" | adj5 Buying armor:: Leather Baldric(4), Leather Armor(10), Bronze Studded Armor(30), Bronze Chain Mail(75), Bronze Breastplate(150), Bronze Plate(350), Iron Studded Armor(100), Iron Chain Mail(250), Iron Breastplate(500), Iron Plate(1200), Steel Studded Armor(200)
+137 Gidrik | Armorsmith p395 | SELL_ARMOR "sell/exce" | 0,0,0,0
+137 Gidrik | Innkeeper p425 | BUY_INFO "drin/beer" | 1,0,0,0
+137 Gidrik | Innkeeper p425 | INN "room/xxxx" | 5,3,17,19
+138 Golddale | Londo p209 | TRAINING "trai/skil" | 0,0,0,0
+138 Golddale | Ivanova p211 | IDENTIFY "iden/xxxx" | 10,0,0,0
+138 Golddale | Ivanova p211 | SELL_ITEMS "sell/xxxx" | 0,0,0,0
+138 Golddale | G'Kar p212 | INN "fine/room" | 15,5,34,20
+138 Golddale | Weaponsmith p392 | SHOP "purc/weap" | adj5 Fine Weaponry: Iron Bardiche(600), Iron Halberd(1000), Iron Greatsword(900), Iron Great Mace(850), Steel Knife(70), Steel Short Sword(120), Steel Mace(170), Steel Axe(200), Steel Spear(340), Steel Hammer(200), Steel Rapier(200), Steel Broadsword(500), Steel Flail(500)
+138 Golddale | Weaponsmith p392 | SELL_WEAPONS "sell/xxxx" | 0,0,0,0
+139 Porter's Retreat | Elise p203 | BUY_INFO "roun/beer" | 3,0,0,0
+139 Porter's Retreat | Elise p203 | INN "dece/room" | 5,3,26,21
+139 Porter's Retreat | Kendrick p204 | BUY_SPEC_ITEM "purc/xxxx" | 3,50,0,0
+140 Bolton | Voster p207 | SHOP "purc/weap" | adj3 Voster's Weaponry: Bronze Short Sword(20), Bronze Club(12), Bronze Mace(22), Bronze Axe(30), Bronze Spear(40), Bronze Hammer(30), Bronze Rapier(30), Bronze Broadsword(50), Bronze Flail(45), Bronze Bardiche(200), Bronze Halberd(450)
+140 Bolton | Voster p207 | ENCHANT "augm/xxxx" | 1,0,0,0
+140 Bolton | Oppenheimer p208 | IDENTIFY "iden/xxxx" | 15,0,0,0
+140 Bolton | Oppenheimer p208 | SELL_ITEMS "sell/xxxx" | 0,0,0,0
+140 Bolton | Armorsmith p396 | SHOP "purc/armo" | adj5 Buying armor:: Leather Helm(3), Leather Greathelm(12), Leather Gloves(10), Boots(10), Steel-Toed Boots(50)
+140 Bolton | Armorsmith p396 | SELL_ARMOR "sell/exce" | 0,0,0,0
+140 Bolton | Provisioner p411 | SHOP "rati/sale" | adj0 Provisioner: Cured Meat(20), Roast Beast(32), Hamburger(12), Excellent Rations(40), Exotic Meats(20)
+140 Bolton | Innkeeper p426 | BUY_INFO "drin/beer" | 1,0,0,0
+140 Bolton | Innkeeper p426 | INN "room/xxxx" | 5,3,12,8
+141 Libras | Vincent p213 | INN "room/nigh" | 8,3,13,20
+141 Libras | Vincent p213 | BUY_INFO "karn/whis" | 12,0,0,0
+141 Libras | Vincent p213 | BUY_SDF "purc/xxxx" | 15,141,1,1
+141 Libras | Dot p214 | SHOP "purc/alch" | adj3 Dot's Herbs: Glowing Nettle(30), Wormgrass(50)
+141 Libras | Mervin p215 | SHOP "purc/good" | adj1 Trade Goods: Clothes and Goods(20)
+141 Libras | Merry p403 | SHOP "tool/purc" | adj5 Merry's Supplies: Lamp(8), Weak Poison(15), Lockpicks(8), Medium Poison(50), Strong Poison(150), Fine Lockpicks(40)
+141 Libras | Merry p403 | SELL_ITEMS "sell/supp" | 0,0,0,0
+141 Libras | Fletcher p421 | SHOP "sale/miss" | adj2 Missile weapons:: Iron Arrows(20), Yew Bow(240), Arrows(1), Iron Arrows(20), Cavewood Bow(30), Lemonwood Bow(120), Yew Bow(240), Bolts(3), Crossbow(80), Iron Bolts(10)
+142 Lost Isle | Harmon p217 | SHOP "ingr/purc" | adj2 Harmon's Herbs: Graymold(90)
+143 Storm Port | Dana p220 | SHOP "purc/bund" | adj1 Supplies for Squiggus: Clothes and Goods(20)
+143 Storm Port | Valentino p221 | SELL_ITEMS "sell/xxxx" | 0,0,0,0
+143 Storm Port | Valentino p221 | SHOP "purc/othe" | adj1 Magic Shop: Treasure (type 1), Treasure (type 1), Treasure (type 1), Treasure (type 1), Treasure (type 2), Treasure (type 2), Treasure (type 2), Treasure (type 3), Treasure (type 3), Treasure (type 4)
+143 Storm Port | Laika p225 | BUY_SDF "purc/tick" | 12,143,9,1
+143 Storm Port | Laika p225 | BUY_INFO "gold/caus" | 1,0,0,0
+143 Storm Port | Armorsmith p397 | SHOP "purc/armo" | adj5 Buying armor:: Leather Gloves(10), Boots(10), Leather Baldric(4), Leather Armor(10), Crude Buckler(2), Bronze Buckler(15), Crude Shield(8), Leather Helm(3), Leather Greathelm(12), Bronze Studded Armor(30), Bronze Chain Mail(75), Bronze Breastplate(150), Bronze Gauntlets(25), Iron Buckler(40), Bronze Shield(40), Bronze Helm(20), Iron Helm(40), Crude Large Shield(20), Bronze Plate(350), Iron Studded Armor(100), Iron Chain Mail(250)
+143 Storm Port | Armorsmith p397 | SELL_ARMOR "sell/exce" | 0,0,0,0
+143 Storm Port | Provisioner p412 | SHOP "rati/sale" | adj0 Provisioner: Crude Rations(24), Sandwich and Ale(12), Dried Mushrooms(20), Roast Chicken(24)
+144 Gorst | Anzovin p224 | SHOP "purc/xxxx" | adj3 Anzovin's Herbs: Ember Flowers(120)
+146 Aminro | Barber p258 | INN "room/xxxx" | 5,2,9,30
+147 Angel's Rest | Adrianne p261 | INN "best/room" | 8,4,8,11
+147 Angel's Rest | Adrianne p261 | BUY_INFO "mead/roun" | 10,0,0,0
+147 Angel's Rest | Adrianne p261 | BUY_INFO "fres/gobl" | 5,0,0,0
+147 Angel's Rest | Weaponsmith p393 | SHOP "purc/weap" | adj5 Fine Weaponry: Iron Knife(35), Iron Short Sword(50), Iron Mace(70), Iron Axe(80), Iron Spear(140), Iron Hammer(80), Iron Rapier(80), Iron Broadsword(200), Iron Flail(200), Iron Bardiche(600), Iron Halberd(1000), Iron Greatsword(900), Iron Great Mace(850)
+147 Angel's Rest | Weaponsmith p393 | SELL_WEAPONS "sell/xxxx" | 0,0,0,0
+147 Angel's Rest | Armorsmith p398 | SHOP "purc/armo" | adj5 Buying armor:: Leather Helm(3), Bronze Helm(20), Bronze Greathelm(40), Iron Greathelm(80), Iron Helm(40), Steel Helm(100), Steel Greathelm(250), Leather Gloves(10), Bronze Gauntlets(25), Iron Gauntlets(55)
+147 Angel's Rest | Armorsmith p398 | SELL_ARMOR "sell/exce" | 0,0,0,0
+147 Angel's Rest | Merry p404 | SHOP "tool/purc" | adj5 Merry's Supplies: Ruby(350), Sapphire(250), Diamond(700), Emerald(400)
+147 Angel's Rest | Merry p404 | SELL_ITEMS "sell/supp" | 0,0,0,0
+148 Lennus | Laverne p262 | INN "room/nigh" | 5,3,16,7
+149 Squiggus | Shirley p264 | SHOP "purc/herb" | adj0 Rare Herbs: Exotic Herbs(50)
+149 Squiggus | Voltok p265 | SHOP "purc/xxxx" | adj0 Voltok's Crystals: Smoky Crystal(100)
+149 Squiggus | Provisioner p413 | SHOP "rati/sale" | adj0 Provisioner: Dried Mushrooms(20), Roast Chicken(24), Hearty Meal(10)
+150 Bengaro | Foxfire p291 | BUY_INFO "coin/xxxx" | 1,0,0,0
+150 Bengaro | Foxfire p291 | BUY_SPEC_ITEM "give/paym" | 16,500,0,0
+150 Bengaro | Kirchner p295 | SHOP "trav/heal" | adj1 Healing: Heal Damage(50), Cure Poison(30), Cure Disease(80), Cure Paralysis(100), Cure Dumbfounding(100), Uncurse Items(250), Cure Stoned Character(500), Raise Dead(1000), Resurrection(3000)
+150 Bengaro | Alonzo p296 | SHOP "purc/caus" | adj0 Alonzo's Potions: Strong Curing P.(350), Strong Healing P.(350), Medium Speed P.(100), Medium Strength P.(80), Strong Energy P.(600), Strong Strength P.(160)
+150 Bengaro | Weaponsmith p394 | SHOP "purc/weap" | adj5 Fine Weaponry: Iron Halberd(1000), Iron Greatsword(900), Iron Great Mace(850), Steel Knife(70), Steel Short Sword(120), Steel Mace(170), Steel Axe(200), Steel Spear(340), Steel Hammer(200), Steel Rapier(200), Steel Broadsword(500), Steel Flail(500)
+150 Bengaro | Weaponsmith p394 | SELL_WEAPONS "sell/xxxx" | 0,0,0,0
+150 Bengaro | Merry p405 | SHOP "tool/purc" | adj5 Merry's Supplies: Scroll: Flame(50), Scroll: Slow(50), Scroll: Poison(100), Scroll: Stealth(150), Scroll: Ice Bolt(200), Scroll: Fireball(200), Scroll: Major Haste(700), Scroll: Firestorm(300), Scroll: Charm(250), Scroll: Magic Res.(300)
+150 Bengaro | Merry p405 | SELL_ITEMS "sell/supp" | 0,0,0,0
+151 Dellston | Macitar p297 | SHOP "purc/spel" | adj5 Macitar's Spells: Kill(800), Paralyze(600)
+151 Dellston | Rita p300 | INN "clea/room" | 4,4,36,28
+151 Dellston | Rita p300 | BUY_INFO "good/coff" | 1,0,0,0
+151 Dellston | Armorsmith p399 | SHOP "purc/armo" | adj5 Buying armor:: Bronze Helm(20), Iron Helm(40), Crude Large Shield(20), Bronze Plate(350), Iron Studded Armor(100), Iron Chain Mail(250), Steel Buckler(200), Iron Greathelm(80), Iron Gauntlets(55), Iron Shield(100), Bronze Large Shield(100), Iron Breastplate(500), Steel-Toed Boots(50), Steel Studded Armor(200), Iron Plate(1200), Steel Gauntlets(150), Steel Chain Mail(400), Steel Breastplate(800)
+151 Dellston | Armorsmith p399 | SELL_ARMOR "sell/exce" | 0,0,0,0
+152 Poulsbo | Provisioner p414 | SHOP "rati/sale" | adj0 Provisioner: Crude Rations(24), Sandwich and Ale(12), Dried Mushrooms(20)
+152 Poulsbo | Innkeeper p427 | BUY_INFO "drin/beer" | 1,0,0,0
+152 Poulsbo | Innkeeper p427 | INN "room/xxxx" | 5,3,15,8
+154 Malloc | Mrrrr p293 | TRAINING "trai/purc" | 0,0,0,0
+154 Malloc | Merry p406 | SHOP "tool/purc" | adj5 Merry's Supplies: Torches(2), Lamp(8), Weak Poison(15), Lockpicks(8), Medium Poison(50), Strong Poison(150), Fine Lockpicks(40)
+154 Malloc | Merry p406 | SELL_ITEMS "sell/supp" | 0,0,0,0
+154 Malloc | Innkeeper p428 | BUY_INFO "drin/beer" | 1,0,0,0
+154 Malloc | Innkeeper p428 | INN "room/xxxx" | 5,3,6,6
+156 Dorngas | Raye p303 | IDENTIFY "iden/xxxx" | 50,0,0,0
+156 Dorngas | Radewitz p304 | INN "room/rate" | 3,5,35,14
+156 Dorngas | Radewitz p304 | BUY_SPEC_ITEM "purc/xxxx" | 9,1,0,0
+156 Dorngas | Provisioner p415 | SHOP "rati/sale" | adj0 Provisioner: Dried Mushrooms(20), Roast Chicken(24)
+156 Dorngas | Fletcher p422 | SHOP "sale/miss" | adj2 Missile weapons:: Arrows(1), Iron Arrows(20), Cavewood Bow(30), Lemonwood Bow(120), Yew Bow(240), Bolts(3), Crossbow(80), Iron Bolts(10), Fine Crossbow(250)
+157 Calloc | Rabellino p305 | INN "luxu/room" | 12,3,18,14
+157 Calloc | Rabellino p305 | BUY_INFO "deli/stea" | 5,0,0,0
+157 Calloc | Black p306 | SHOP "purc/spel" | adj5 Black's Magic: Major Poison(400), Group Fear(450)
+158 Wainscotting | Abruzzo p308 | INN "room/xxxx" | 20,2,12,31
+158 Wainscotting | Abruzzo p308 | BUY_INFO "booz/xxxx" | 20,0,0,0
+159 Bremerton | Merry p407 | SHOP "tool/purc" | adj5 Merry's Supplies: Torches(2), Lamp(8), Weak Poison(15), Lockpicks(8), Medium Poison(50), Strong Poison(150), Fine Lockpicks(40), Killer Poison(400), Magic Lockpicks(90)
+159 Bremerton | Merry p407 | SELL_ITEMS "sell/supp" | 0,0,0,0
+159 Bremerton | Innkeeper p429 | BUY_INFO "drin/beer" | 1,0,0,0
+159 Bremerton | Innkeeper p429 | INN "room/xxxx" | 5,3,34,18
+160 Spineridge | Vairlas p344 | BUY_INFO "purc/xxxx" | 50,0,0,0
+160 Spineridge | McClain p349 | INN "litt/bunk" | 2,2,7,14
+160 Spineridge | McClain p349 | SHOP "purc/rati" | adj5 Inn Rations: Steak(20), Gourmet Rations(40), Travelling Rations(32), Cured Meat(20), Roast Beast(32), Hamburger(12), Excellent Rations(40), Exotic Meats(20)
+160 Spineridge | Alzon p350 | JOB_BANK "jobs/disp" | 4,0,0,0
+160 Spineridge | Alzon p350 | SELL_ITEMS "good/sell" | 0,0,0,0
+160 Spineridge | Fletcher p423 | SHOP "sale/miss" | adj2 Missile weapons:: Arrows(1), Iron Arrows(20), Cavewood Bow(30), Lemonwood Bow(120), Yew Bow(240), Bolts(3)
+161 Mernia | Sydow p346 | SHOP "heal/xxxx" | adj2 Healing: Heal Damage(50), Cure Poison(30), Cure Disease(80), Cure Paralysis(100), Cure Dumbfounding(100), Uncurse Items(250), Cure Stoned Character(500), Raise Dead(1000), Resurrection(3000)
+161 Mernia | Armorsmith p400 | SHOP "purc/armo" | adj5 Buying armor:: Leather Baldric(4), Leather Armor(10), Bronze Studded Armor(30), Bronze Chain Mail(75), Bronze Breastplate(150), Bronze Plate(350), Iron Studded Armor(100), Iron Chain Mail(250), Iron Breastplate(500), Iron Plate(1200), Steel Studded Armor(200), Steel Chain Mail(400)
+161 Mernia | Armorsmith p400 | SELL_ARMOR "sell/exce" | 0,0,0,0
+162 Greendale | McElton p348 | SHOP "purc/xxxx" | adj0 McElton's items: Piercing Crystal(100), Shielding Crystal(200), Crystal Wand(100), Goo Bomb(100), Dust of Hiding(100), Cleansing Powder(150)
+163 Tevrono | Ozmo p354 | BUY_SPEC_ITEM "purc/xxxx" | 5,50,0,0
+163 Tevrono | Tenuta p355 | SHOP "purc/stoc" | adj6 Tenuta's Blades: Iron Axe(80), Iron Spear(140), Iron Hammer(80), Iron Rapier(80), Iron Broadsword(200), Iron Flail(200), Iron Bardiche(600), Iron Halberd(1000), Iron Greatsword(900), Iron Great Mace(850), Steel Knife(70), Steel Short Sword(120), Steel Mace(170), Steel Axe(200), Steel Spear(340), Steel Hammer(200), Steel Rapier(200), Steel Broadsword(500), Steel Flail(500), Steel Bardiche(1500), Steel Halberd(2000), Steel Greatsword(1800), Steel Great Mace(1700)
+163 Tevrono | Tenuta p355 | ENCHANT "augm/xxxx" | 4,0,0,0
+171 Moon | Cerulian p356 | IDENTIFY "item/iden" | 25,0,0,0
+171 Moon | Lumok p357 | INN "free/room" | 10,3,19,35
+171 Moon | Lumok p357 | BUY_INFO "beer/xxxx" | 5,0,0,0
+171 Moon | Lumok p357 | BUY_INFO "bour/xxxx" | 15,0,0,0
+171 Moon | Provisioner p416 | SHOP "rati/sale" | adj0 Provisioner: Roast Chicken(24), Hearty Meal(10), Iron Rations(28)
