@@ -17639,6 +17639,14 @@ silent where E3's terrain refusal prints); the damage-done statistic (29);
 and the Great Circle's (62) can-find byte, 20 in E3 and 1 in the port, both
 "visible".
 
+### Saves dropped creatures waiting to be brought in (2027-01-01)
+
+- [x] Found by a headless playthrough of Exile III: after a save and load, the
+  Troglo Temple's altar called no hordlings. `saveIo.ts` wrote only living
+  creatures, and `bringIn` checks the live creature's encounter code, so a
+  load left it nobody to wake. They go on `DORMANT` pages now, for the current
+  town and the remembered four. DIVERGENCES §66; `test/saveIo.test.ts`.
+
 **Next session starts here (2026-10-10):**
 
 1. **Set the combat knobs against the measurements above** and the user's
