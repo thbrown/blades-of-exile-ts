@@ -408,7 +408,7 @@ export function assignCreature(
   c.maxHealth = c.mon.health;
   c.health = c.maxHealth;
   c.ap = 0;
-  c.mp = c.maxMp = (template.mu > 0 || template.cl > 0) ? 12 * template.level : 0;
+  c.mp = c.maxMp = (template.mu > 0 || template.cl > 0) ? (template.spPerLevel ?? 12) * template.level : 0;
   c.mMorale = 10 * template.level;
   if (template.level > 20) c.mMorale += 10 * (template.level - 20);
   c.morale = c.mMorale;
