@@ -4842,5 +4842,39 @@
   },
   "deaths": [],
   "note": "[day 252] town 64 Keep of Rentar-Ihrno (L2) (18,6) gold 14956 food 0"
+ },
+ {
+  "name": "266-out",
+  "from": "265-vat4",
+  "seed": 3,
+  "attempts": 3,
+  "sha": "9718f43ae199",
+  "day": 252,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 0,
+   "spells": 8,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 252] outdoors (425,85) gold 14956 food 0"
+ },
+ {
+  "name": "267-rentar",
+  "from": "266-out",
+  "seed": 14,
+  "attempts": 14,
+  "sha": "WON",
+  "day": 252,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 1,
+   "spells": 4,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 252] town 38 Keep of Rentar-Ihrno (42,33) gold 14956 food 0"
  }
 ]
