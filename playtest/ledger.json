@@ -4553,5 +4553,56 @@
   },
   "deaths": [],
   "note": "[day 242] town 64 Keep of Rentar-Ihrno (L2) (42,46) gold 13444 food 0"
+ },
+ {
+  "name": "250-lever27",
+  "from": "249-down17",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "1dfffbb7e1e8",
+  "day": 243,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 0,
+   "spells": 7,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 243] town 38 Keep of Rentar-Ihrno (62,59) gold 13444 food 0"
+ },
+ {
+  "name": "251-bolts",
+  "from": "250-lever27",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "93ae10e407f5",
+  "day": 243,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 0,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 243] town 38 Keep of Rentar-Ihrno (62,59) gold 13444 food 0"
+ },
+ {
+  "name": "252-rak1",
+  "from": "251-bolts",
+  "seed": 6,
+  "attempts": 6,
+  "sha": "fcf864587825",
+  "day": 244,
+  "stats": {
+   "fights": 2,
+   "rounds": 0,
+   "steps": 0,
+   "spells": 8,
+   "kills": 8
+  },
+  "deaths": [],
+  "note": "[day 244] town 38 Keep of Rentar-Ihrno (62,59) gold 13525 food 0"
  }
 ]
