@@ -1513,23 +1513,6 @@
   "note": "[day 143] town 72 Remote Cave (43,5) gold 12114 food 246"
  },
  {
-  "name": "68-lair",
-  "from": "67-remote",
-  "seed": 1,
-  "attempts": 1,
-  "sha": "5adc176b23de",
-  "day": 143,
-  "stats": {
-   "fights": 0,
-   "rounds": 0,
-   "steps": 187,
-   "spells": 3,
-   "kills": 0
-  },
-  "deaths": [],
-  "note": "[day 143] town 73 Rakshasa Lair (18,36) gold 12114 food 246"
- },
- {
   "name": "69-out",
   "from": "67-remote",
   "seed": 1,
@@ -1630,74 +1613,6 @@
   },
   "deaths": [],
   "note": "[day 145] town 150 Bengaro (17,16) gold 4582 food 310"
- },
- {
-  "name": "75-pit",
-  "from": "74-foxfire",
-  "seed": 4,
-  "attempts": 8,
-  "sha": "1dd3f42bcc29",
-  "day": 146,
-  "stats": {
-   "fights": 1,
-   "rounds": 0,
-   "steps": 208,
-   "spells": 48,
-   "kills": 8
-  },
-  "deaths": [],
-  "note": "[day 146] town 76 Pit of the Wyrm (4,24) gold 7172 food 295"
- },
- {
-  "name": "76-mutants",
-  "from": "75-pit",
-  "seed": 5,
-  "attempts": 5,
-  "sha": "38c460c32a59",
-  "day": 149,
-  "stats": {
-   "fights": 4,
-   "rounds": 0,
-   "steps": 259,
-   "spells": 158,
-   "kills": 29
-  },
-  "deaths": [],
-  "note": "[day 149] town 76 Pit of the Wyrm (27,33) gold 8418 food 241"
- },
- {
-  "name": "77-pit2",
-  "from": "76-mutants",
-  "seed": 1,
-  "attempts": 1,
-  "sha": "e5607e46d29a",
-  "day": 150,
-  "stats": {
-   "fights": 4,
-   "rounds": 0,
-   "steps": 143,
-   "spells": 18,
-   "kills": 9
-  },
-  "deaths": [],
-  "note": "[day 150] town 77 Pit of the Wyrm (L2) (5,45) gold 8418 food 217"
- },
- {
-  "name": "78-west",
-  "from": "77-pit2",
-  "seed": 1,
-  "attempts": 1,
-  "sha": "362b89bc366f",
-  "day": 152,
-  "stats": {
-   "fights": 3,
-   "rounds": 0,
-   "steps": 48,
-   "spells": 68,
-   "kills": 11
-  },
-  "deaths": [],
-  "note": "[day 152] town 77 Pit of the Wyrm (L2) (5,45) gold 8418 food 169"
  },
  {
   "name": "75-gale",
@@ -2344,5 +2259,294 @@
   },
   "deaths": [],
   "note": "[day 162] town 21 Fort Emergence (53,23) gold 4120 food 89"
+ },
+ {
+  "name": "114-shield",
+  "from": "113-report",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "d0237e61e020",
+  "day": 162,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 126,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 162] town 21 Fort Emergence (41,23) gold 4110 food 83"
+ },
+ {
+  "name": "115-kneece",
+  "from": "114-shield",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "745393b724cc",
+  "day": 163,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 263,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 163] town 135 Kneece (25,5) gold 4065 food 77"
+ },
+ {
+  "name": "116-lair",
+  "from": "115-kneece",
+  "seed": 3,
+  "attempts": 3,
+  "sha": "605e4d344ec5",
+  "day": 163,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 89,
+   "spells": 24,
+   "kills": 6
+  },
+  "deaths": [],
+  "note": "[day 163] town 74 Lair of Drakos (20,17) gold 4065 food 77"
+ },
+ {
+  "name": "117-efreets",
+  "from": "116-lair",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "3f859e062c8c",
+  "day": 164,
+  "stats": {
+   "fights": 2,
+   "rounds": 0,
+   "steps": 4,
+   "spells": 3,
+   "kills": 1
+  },
+  "deaths": [],
+  "note": "[day 164] town 74 Lair of Drakos (28,15) gold 4269 food 65"
+ },
+ {
+  "name": "118-floor",
+  "from": "117-efreets",
+  "seed": 14,
+  "attempts": 14,
+  "sha": "1d3851c737d1",
+  "day": 164,
+  "stats": {
+   "fights": 2,
+   "rounds": 0,
+   "steps": 42,
+   "spells": 32,
+   "kills": 10
+  },
+  "deaths": [],
+  "note": "[day 164] town 74 Lair of Drakos (22,24) gold 4415 food 65"
+ },
+ {
+  "name": "119-down",
+  "from": "118-floor",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "552382f96db7",
+  "day": 165,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 12,
+   "spells": 53,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 165] town 75 Lair of Drakos (L2) (42,2) gold 4415 food 41"
+ },
+ {
+  "name": "120-brink",
+  "from": "119-down",
+  "seed": 4,
+  "attempts": 4,
+  "sha": "b23d50eb9761",
+  "day": 165,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 96,
+   "spells": 8,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 165] town 75 Lair of Drakos (L2) (14,25) gold 4415 food 41"
+ },
+ {
+  "name": "121-lords",
+  "from": "120-brink",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "26d739a6e544",
+  "day": 165,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 0,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 165] town 75 Lair of Drakos (L2) (14,11) gold 4415 food 41"
+ },
+ {
+  "name": "122-freeze",
+  "from": "121-lords",
+  "seed": 14,
+  "attempts": 16,
+  "sha": "d06017a4f55a",
+  "day": 165,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 0,
+   "spells": 6,
+   "kills": 2
+  },
+  "deaths": [],
+  "note": "[day 165] town 75 Lair of Drakos (L2) (15,14) gold 4415 food 41"
+ },
+ {
+  "name": "123-slay",
+  "from": "122-freeze",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "6af8a2cecc0d",
+  "day": 165,
+  "stats": {
+   "fights": 2,
+   "rounds": 0,
+   "steps": 14,
+   "spells": 1,
+   "kills": 2
+  },
+  "deaths": [],
+  "note": "[day 165] town 75 Lair of Drakos (L2) (15,6) gold 4601 food 41"
+ },
+ {
+  "name": "124-plate",
+  "from": "123-slay",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "0707a2838699",
+  "day": 165,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 11,
+   "spells": 4,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 165] town 75 Lair of Drakos (L2) (6,2) gold 4699 food 41"
+ },
+ {
+  "name": "125-away",
+  "from": "124-plate",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "87ac9a7d2d6d",
+  "day": 165,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 124,
+   "spells": 11,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 165] outdoors (124,312) gold 4699 food 35"
+ },
+ {
+  "name": "126-farport",
+  "from": "125-away",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "c6ef3a9894b9",
+  "day": 166,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 230,
+   "spells": 2,
+   "kills": 3
+  },
+  "deaths": [],
+  "note": "[day 166] town 126 Farport (13,16) gold 5522 food 159"
+ },
+ {
+  "name": "127-dorngas",
+  "from": "126-farport",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "8cb00ba106bb",
+  "day": 166,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 347,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 166] town 156 Dorngas (29,12) gold 4887 food 153"
+ },
+ {
+  "name": "128-remote",
+  "from": "127-dorngas",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "51c55891da8d",
+  "day": 166,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 175,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 166] town 72 Remote Cave (43,5) gold 4887 food 147"
+ },
+ {
+  "name": "129-lair",
+  "from": "128-remote",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "1080736a4834",
+  "day": 166,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 187,
+   "spells": 5,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 166] town 73 Rakshasa Lair (18,36) gold 4887 food 147"
+ },
+ {
+  "name": "130-wait",
+  "from": "129-lair",
+  "seed": 1,
+  "attempts": 2,
+  "sha": "a0b346dd7436",
+  "day": 167,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 0,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 167] town 73 Rakshasa Lair (18,36) gold 4887 food 141"
  }
 ]

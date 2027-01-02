@@ -1,0 +1,4 @@
+import { PlayerAgent, Spell, Skill, Status } from '../player'; void Spell; void Skill;
+export default { from: '118-floor', async run(g: PlayerAgent) {
+g.quiet=true; g.strict=true; g.noExit.add(74); g.noExit.add(75); for (let k=0;k<6&&g.fitness()<0.93;k++) { await g.sit(0.95,40); await g.heal(0.8); await g.cure(); } g.say(g.status()+g.foes()); if (g.fitness()<0.85) g.fail('unrested'); g.answer(/climb|yes|down/i); await g.go(27,25); if (g.townNum!==75) { await g.keys('N1').catch(()=>0); } g.clearAnswers(); g.say(g.townNum+JSON.stringify(g.at)); if (g.townNum!==75) g.fail('not down'); g.say(g.foes()); g.say(g.town.monsters.filter(m=>m.isAlive).map(m=>m.getName()+'@'+m.curLoc.x+','+m.curLoc.y).join(' ')); g.say('route '+g.townPath({x:14,y:25},{})?.length+' body '+g.townPath({x:6,y:2},{})?.length+' lava '+g.townPath({x:6,y:2},{lava:true} as any)?.length);
+} };

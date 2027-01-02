@@ -1,0 +1,4 @@
+import { PlayerAgent, Spell, Skill, Status } from '../player'; void Spell; void Skill;
+export default { from: '124-plate', async run(g: PlayerAgent) {
+g.quiet=true; g.strict=true; g.leaveFrozen=true; g.wary=0.35; g.patience=9000; g.noExit.add(74); g.noExit.add(75); const at=()=>JSON.stringify(g.at); await g.heal(0.9); await g.go(4,4); for (const d of ['S','S','S','SE']) await g.step(d); g.say(at()+g.status()); if (g.at.y<8) { await g.go(7,9,{lava:true} as any); } await g.heal(0.8); g.answer(/climb|yes|up/i); await g.sneak(42,2,{near2:1}); await g.keys('N1'); if (g.townNum===75) { await g.keys('N1'); } g.clearAnswers(); if (g.townNum!==74) g.fail('not up '+at()); g.say(at()+g.status()); await g.sneak(28,21,{near2:1}); g.answer(/yes/i); await g.keys('N1'); g.clearAnswers(); g.say(at()); if (g.at.y>6) g.fail('no teleport'); g.noExit.delete(74); await g.leave(); g.say('out '+at()+g.status());
+} };

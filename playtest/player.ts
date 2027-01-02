@@ -971,6 +971,14 @@ export class PlayerAgent {
   private restedTo: number | null = null;
   noExit = new Set<number>();
   /** Stand still a turn. */
+  /** Cast Dispel Barrier at (x, y) until it gives. */
+  async dispel(x: number, y: number, tries = 40): Promise<void> {
+    const up = () => [FieldType.BARRIER_FORCE, FieldType.BARRIER_FIRE, FieldType.BARRIER_CAGE].some((f) => this.town.hasField(x, y, f));
+    for (let n = 0; n < tries && up(); n++) { const by = [3, 4].find((c) => this.party.pcs[c]!.mainStatus === MainStatus.ALIVE && this.party.pcs[c]!.curSp >= 6); if (by === undefined) { await this.hand.wait(); await this.settle(); await this.alert(); } else await this.cast(by, Spell.DISPEL_BARRIER, { x, y }); }
+    if (up()) this.fail(`the barrier at (${x},${y}) holds`);
+  }
+  /** One move, without stopping to fight whatever is about. */
+  async step(d: string): Promise<void> { const q = DIRS.find((v) => Direction[v[2]] === d); if (!q) this.fail(`no direction ${d}`); await this.hand.move(q[2]); await this.settle(); }
   /** One long wait in town (the W key), standing up to whatever comes. */
   async wait(): Promise<void> { await this.hand.wait(); await this.settle(); await this.alert(); }
   /** Let one turn go by, whatever is about. */
@@ -1171,6 +1179,10 @@ export class PlayerAgent {
   quaff = 0;
   /** With the Ring of Endless Magery in hand: cast freely, and fill up from it after a fight. */
   rich = false;
+  /** Strike at once: no blessing first. */
+  noBless = false;
+  /** Against casters: fight from inside an antimagic field, where no spell can be aimed at us. */
+  shield = false;
   /** Save the casters' strength until at least this many foes are close (or somebody is badly hurt). */
   thrift = 0;
   /** Give the stretch up as soon as anybody dies, rather than find out at its end. */
@@ -1185,6 +1197,20 @@ export class PlayerAgent {
     const can = (sp: Spell) => pcCanCastSpell(s, pc, sp) && pc.ap >= 1;
     const sees = (m: Creature) => s.canSeeLight(me, m.curLoc) < 5;
     const adj = vis.filter((m) => this.adjacent(me, m));
+    if (this.shield && vis.some((m) => m.mon.mu > 0 || m.mon.cl > 0)) {
+      const inField = (l: Location) => this.town.hasField(l.x, l.y, FieldType.FIELD_ANTIMAGIC); const us = this.party.pcs.filter((p) => p.mainStatus === MainStatus.ALIVE); const covered = us.filter((p) => inField(p.combatPos)).length;
+      if (!inField(me) && covered < Math.ceil(us.length * 0.67) && can(Spell.ANTIMAGIC)) {
+        let best = { v: 0, at: me }; for (let x = me.x - 4; x <= me.x + 4; x++) for (let y = me.y - 4; y <= me.y + 4; y++) { const c = { x, y }; if (!this.town.isOnMap(x, y) || inField(c) || s.canSeeLight(me, c) >= 5 || s.sightObscurity(x, y) >= 5) continue; const v = us.filter((p) => dist(p.combatPos, c) <= 2).length - 0.01 * dist(c, me); if (v > best.v) best = { v, at: c }; }
+        if (best.v >= 2) return this.combatCast(Spell.ANTIMAGIC, [best.at]);
+      }
+      // Inside it, let them come: shoot, strike what is next to us, and otherwise stand.
+      if (covered >= 2 && !adj.length) {
+        const bow = pc.items.some((it, i) => pc.equip[i] && (it.variety === ItemType.BOW || it.variety === ItemType.CROSSBOW)) && pc.items.some((it, i) => pc.equip[i] && (it.variety === ItemType.ARROW || it.variety === ItemType.BOLTS));
+        if (bow && pc.ap >= 3) { const t = vis.filter((m) => sees(m) && dist(me, m.curLoc) <= 11).sort((a, b) => a.health - b.health)[0]; if (t && this.hand.handleMissile()) { await this.hand.fireMissileAt(t.curLoc); return; } }
+        if (!inField(me)) { const spot = us.find((p) => p !== pc && inField(p.combatPos)); if (spot && dist(me, spot.combatPos) > 1 && await this.stepToward(spot.combatPos, 1)) return; }
+        if (!this.casts(pc) || inField(me)) { await this.hand.parry(); return; }
+      }
+    }
     // Healing comes first.
     const low = this.party.pcs.map((p, i) => ({ p, i })).filter((v) => v.p.mainStatus === MainStatus.ALIVE && v.p.curHealth < v.p.maxHealth * 0.45).sort((a, b) => a.p.curHealth / a.p.maxHealth - b.p.curHealth / b.p.maxHealth);
     if (pc.skill(Skill.PRIEST_SPELLS) >= 3 && low.length) {
@@ -1196,11 +1222,11 @@ export class PlayerAgent {
       let i = pc.items.findIndex((it) => it.variety && /Ring of Magery/.test(it.fullName) && it.charges > 0); if (i < 0) i = pc.items.findIndex((it) => it.variety === ItemType.POTION && /energy/i.test(it.fullName)); if (i >= 0) { const what = pc.items[i]!.fullName; await this.hand.useItem(this.univ.curPc, i); await this.hand.afterPartyTurn(); this.say(`  ${pc.name} uses ${what}`); return; }
     }
     // Haste and blessings in a real fight.
-    if (dng > 0.22 && can(Spell.BLESS_MAJOR) && !(this.thrift > 0 && vis.filter((m) => !this.frozen(m)).length < this.thrift)) {
+    if (!this.noBless && dng > 0.22 && can(Spell.BLESS_MAJOR) && !(this.thrift > 0 && vis.filter((m) => !this.frozen(m)).length < this.thrift)) {
       const plain = this.party.pcs.filter((p) => p.mainStatus === MainStatus.ALIVE && ((p.status[Status.BLESS_CURSE] ?? 0) <= 1 || (p.status[Status.HASTE_SLOW] ?? 0) <= 0)).length;
       if (plain >= 3) return this.combatCast(Spell.BLESS_MAJOR);
     }
-    if (dng > 0.4) {
+    if (!this.noBless && dng > 0.4) {
       const hasted = this.party.pcs.filter((p) => p.mainStatus === MainStatus.ALIVE && (p.status[Status.HASTE_SLOW] ?? 0) <= 0).length;
       const unblessed = this.party.pcs.filter((p) => p.mainStatus === MainStatus.ALIVE && (p.status[Status.BLESS_CURSE] ?? 0) <= 0).length;
       const most = Math.max(1, Math.ceil(this.party.pcs.filter((p) => p.mainStatus === MainStatus.ALIVE).length * 0.6));

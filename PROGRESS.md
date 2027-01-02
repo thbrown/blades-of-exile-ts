@@ -16666,6 +16666,15 @@ ENCOUNTER flake, below), `verify-saves`, `verify-party`.
   once four other towns are visited. Added to E3-CHECK-IN-ORIGINAL #29; the
   user will try `Q29.SAV`.
 
+### The headless play-through, days 142 to 166 (2027-01-01)
+
+`playtest/` (README there) played on with the merged engine: the Ring of
+Endless Magery, the Fury Crossbow, the Knowledge Brew's recipe, Pachtar's
+Plate, and Grah-Hoth's gate. No new engine bug. All 60 stretches after
+`63-supplies` replay identically (`run.ts replay 127-dorngas --since
+63-supplies`, two minutes), which makes them a regression test. Left: the
+Black Halberd, the Concealed Tunnel, the golems and the endgame.
+
 ### Play-test notes, ninth round (2026-10-06)
 
 The user's list, and what each turned out to be. Tests for the rules are in

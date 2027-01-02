@@ -28,14 +28,40 @@ once was already fixed on 2026-10-10 (`castSpellOnSpace`).
 - Monster health goes up at 130 total party levels (`difficultyAdjust`).
 - The Caves of the Giants refill after a camp outside.
 
-## 5. Played
+- Horses halve a journey: the whole of Valorim, north to south, takes a day. An
+  inn costs 5 gold and restores everyone; a camp costs a day.
+- Creatures start above their lasting health and settle to about half of that
+  while the party waits in the same town.
+- **Freeze, then kill.** Frozen creatures stay frozen for 1,000 turns. That took
+  four Efreets (450 health) and two Drake Lords (1,500) without a scratch.
+- Nobody can aim magic at a target that stands in an antimagic field.
+- Keep the casters' strength for crowds (`thrift`): the way out of the
+  Monastery went from over 200 failed tries to a success on the third.
+
+## 5. Worth a look, not proven wrong
+
+- Rakshasas (armour 20) take almost nothing from skill-20 fighters or from the
+  Fury Crossbow with iron bolts. The code's armour sum agrees; the balance may surprise.
+
+No new port bug turned up between day 142 and day 167.
+
+## 6. Played
 
 - Slimes and roaches: ended, reported and rewarded.
 - Troglodytes: both altars, Vothkaro, Elhioc, the scroll, the Dispel Barrier tome.
 - Giants: upper caves, trophies, prisoners, Bruskrud's pay, and the lower
   caves' key and runes, which put the Concealed Tunnel on the map.
+- **Grah-Hoth** (day 160): the overrun Tower, the Blessed Athame, the gate cut, the reward.
+- **Ring of Endless Magery**: both floors of the Tower of Zkal, the closing
+  walls, Zkal. All 40 charges are used.
+- **Fury Crossbow**: the Pit of the Wyrm, the charged floor, and out.
+- **Knowledge Brew**: the isles, the Monastery, the recipe, and the monks'
+  ambush after it. Not brewed: that needs Alchemy 19.
+- **Pachtar's Plate**: both levels of the Lair of Drakos, and out.
 
-## 6. Not played
+## 7. Not finished
 
-The Concealed Tunnel, the Barrier Cavern, the golems, Grah-Hoth (day 160), the
-endgame and the optional dungeons.
+- **Black Halberd**: the Remote Cave is solved and the library crossed unseen,
+  but a Rakshasa fills the one-wide hall at (24,19). Only Wound hurts it, and
+  only Michael can cast that. Next: two Priest Spells levels for the two mages.
+- The Concealed Tunnel, the Barrier Cavern, the golems and the endgame.

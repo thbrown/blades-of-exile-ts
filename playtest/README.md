@@ -34,9 +34,11 @@ A segment is a file exporting `{ from: '<save>', async run(g) { ... } }`.
 
 ## Where the game stands
 
-The chain ends at `63-supplies`: day 142 in Sharimik, with the Concealed Tunnel
-on the map. See `findings/FINDINGS.md`.
+The main chain ends at `127-dorngas`: day 166, with four of the five artifact
+quests done and Grah-Hoth beaten. `128-remote` to `130-wait` go on from there
+to the Rakshasa Lair's door. See `findings/FINDINGS.md`.
 
-The tapes were recorded before creatures waiting to be brought in were saved
-(PR #10). With that fix, saves hold more and some altars fight back, so `replay`
-will report differences; check out this branch's own base to replay it exactly.
+Stretches up to `63-supplies` were recorded before PR #10, and replay exactly
+only on this branch's own base. The later ones replay on the merged engine:
+
+    npx vite-node playtest/run.ts replay 127-dorngas --since 63-supplies

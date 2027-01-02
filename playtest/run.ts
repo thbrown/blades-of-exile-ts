@@ -3,7 +3,7 @@
  *
  *   vite-node playtest/run.ts play <segment> [--from save] [--seed n] [--tries n]
  *   vite-node playtest/run.ts probe <file|-> --from <save>    look around, save nothing
- *   vite-node playtest/run.ts replay                          the whole game again, from the recorded seeds
+ *   vite-node playtest/run.ts replay [segment] [--since segment]   the whole game again, from the recorded seeds
  *
  * A segment that throws (stuck, wiped out, lost someone it shouldn't) is
  * reloaded and tried again with the next seed, as a player reloads a save.
@@ -67,6 +67,8 @@ if (cmd === 'probe') {
   // Follow the chain back from the last segment, then play it forward.
   const chain: Entry[] = []; for (let e = ledger.find((x) => x.name === (name ?? ledger[ledger.length - 1]!.name)); e; e = ledger.find((x) => x.name === e!.from)) chain.unshift(e);
   let bad = 0; let save: Uint8Array | undefined;
+  // `--since <segment>`: take that segment's save as given, and replay what follows it.
+  const since = opt('since'); if (since) { const i = chain.findIndex((e) => e.name === since); if (i < 0) throw new Error(`no segment ${since} on the way there`); chain.splice(0, i + 1); save = readFileSync(`${saves}/${since}.save`); }
   for (const e of chain) {
     const t = JSON.parse(gunzipSync(readFileSync(`${tapes}/${e.name}.tape.gz`)).toString()) as Tape & { seed: number };
     if (scen.pristine) restoreScenarioState(scen, scen.pristine);
