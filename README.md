@@ -57,58 +57,79 @@ Thomas
 
 ---
 
-## Progress, and how to help
+## Has this actually been tested?
 
-The port runs, but **it needs play-testing**, Exile III above all. It has
-only been played through in pieces, and a lot of it has been read out of the
-old binary without anyone checking it in play. Nearly every remaining bug is
-the kind you only find by playing.
+Yes. **Exile III has been played from a new party to the ending**, and you can
+watch it. An AI (Claude) played it, not a person, so here is exactly what that
+means.
 
-### What needs testing
+- **It played by the rules.** It walked, fought, talked, shopped and cast like
+  any party, through the same engine the browser runs. No teleporting, no
+  edited characters, no flags set by hand.
+- **It save-scummed, a lot.** The game is 284 short stretches, each from one
+  save to the next. When someone died, it reloaded and tried again. About two
+  thirds of the stretches worked on the first go of the plan that got through;
+  the worst took hundreds of tries. It could also see whole maps and a few
+  hidden facts, which you can't.
+- **It can be checked.** Every move is recorded. Playing the recording back
+  gives the same saves, stretch by stretch, all the way to the end (each part on
+  the version of the code it was played on, since bugs were fixed along the way).
+- **It found five real bugs**, one of which made the game impossible to finish:
+  [#10](https://github.com/thbrown/blades-of-exile-ts/pull/10),
+  [#11](https://github.com/thbrown/blades-of-exile-ts/pull/11),
+  [#12](https://github.com/thbrown/blades-of-exile-ts/pull/12),
+  [#13](https://github.com/thbrown/blades-of-exile-ts/pull/13) and
+  [#14](https://github.com/thbrown/blades-of-exile-ts/pull/14).
 
-- **Exile III, start to finish.** Anything that plays differently from the
-  original counts: a quest that won't finish, a door that won't open, a
-  monster or shop that isn't the same, text that's wrong.
-- **The open questions in [`E3-CHECK-IN-ORIGINAL.md`](E3-CHECK-IN-ORIGINAL.md).**
-  Each one is something the port couldn't settle by reading the original's
-  code, and it says where to go, what to do and what the port does now. Each
-  question has its own saved game for the *original* Exile III (`Q01.SAV`
-  to `Q27.SAV`): a strong party with the question's story flags and items
-  set, standing next to the place to look. They're made from the original's
-  installer in `vendor/exile3/`, so they're not committed. To make them:
+### Watch it, quest by quest
 
-  ```
-  npm install
-  npm run e3            # unpacks and converts Exile III into e3data/
-  E3_CHECK_SAVES=e3data/check-saves npx vitest run test/e3checkSaves.test.ts
-  ```
+One frame per step, blow and spell. Dialog boxes aren't drawn. The links
+download an `.mp4`.
 
-  That writes the saves to `e3data/check-saves/`, with a `README.TXT` saying
-  what each one is for. Copy one over the original's `exile3.sav` (the
-  original runs under [OTVDM](https://github.com/otya128/winevdm)) and load
-  it there. The port loads the same file too (**File → Open Game… → Import a file…**),
-  so you can compare the two.
-- **The community scenarios and the three that shipped with Blades of
-  Exile.** They're less likely to break than Exile III, but they haven't been
-  played much either.
-- **The touch controls** on a phone or tablet (View menu).
+| Quest | Video | Notes |
+|---|---|---|
+| First jobs: the goblin lair, the bandits, the unicorn horn | [watch](https://github.com/thbrown/blades-of-exile-ts/releases/download/exile3-playthrough/exile3-first-jobs.mp4) |  |
+| The slime plague: the Slime Pit | [watch](https://github.com/thbrown/blades-of-exile-ts/releases/download/exile3-playthrough/exile3-slimes.mp4) |  |
+| The roach plague: the Filth Factory | [watch](https://github.com/thbrown/blades-of-exile-ts/releases/download/exile3-playthrough/exile3-roaches.mp4) |  |
+| The troglodytes: both altars, and under the castle | [watch](https://github.com/thbrown/blades-of-exile-ts/releases/download/exile3-playthrough/exile3-troglodytes.mp4) | Played before a bug fix, so the temple was missing its worst defenders ([#10](https://github.com/thbrown/blades-of-exile-ts/pull/10)). |
+| The giants: the caves, and the lower caves' runes | [watch](https://github.com/thbrown/blades-of-exile-ts/releases/download/exile3-playthrough/exile3-giants.mp4) |  |
+| Ring of Endless Magery: the Tower of Zkal | [watch](https://github.com/thbrown/blades-of-exile-ts/releases/download/exile3-playthrough/exile3-ring-of-endless-magery.mp4) |  |
+| Fury Crossbow: the Pit of the Wyrm | [watch](https://github.com/thbrown/blades-of-exile-ts/releases/download/exile3-playthrough/exile3-fury-crossbow.mp4) |  |
+| Knowledge Brew: the Monastery | [watch](https://github.com/thbrown/blades-of-exile-ts/releases/download/exile3-playthrough/exile3-knowledge-brew.mp4) | The recipe was fetched; the potion wasn't brewed. |
+| Grah-Hoth: the overrun Tower of Magi | [watch](https://github.com/thbrown/blades-of-exile-ts/releases/download/exile3-playthrough/exile3-tower-of-magi.mp4) | Found [#11](https://github.com/thbrown/blades-of-exile-ts/pull/11). |
+| Pachtar's Plate: the Lair of Drakos | [watch](https://github.com/thbrown/blades-of-exile-ts/releases/download/exile3-playthrough/exile3-pachtars-plate.mp4) |  |
+| The Concealed Tunnel and the Barrier Cavern | [watch](https://github.com/thbrown/blades-of-exile-ts/releases/download/exile3-playthrough/exile3-barrier-cavern.mp4) | About 300 tries to get out alive. |
+| The Orb of Thralni | [watch](https://github.com/thbrown/blades-of-exile-ts/releases/download/exile3-playthrough/exile3-orb-of-thralni.mp4) |  |
+| The Black Halberd | [watch](https://github.com/thbrown/blades-of-exile-ts/releases/download/exile3-playthrough/exile3-black-halberd.mp4) |  |
+| The golem plague: four spires, the Tower of Shifting Floors | [watch](https://github.com/thbrown/blades-of-exile-ts/releases/download/exile3-playthrough/exile3-golems.mp4) | About 500 tries at the Mind Crystal. |
+| The New Formello murders, Erika, the Thought Crystal | [watch](https://github.com/thbrown/blades-of-exile-ts/releases/download/exile3-playthrough/exile3-new-formello.mp4) | Found [#12](https://github.com/thbrown/blades-of-exile-ts/pull/12). |
+| The Empress's treaty | [watch](https://github.com/thbrown/blades-of-exile-ts/releases/download/exile3-playthrough/exile3-empress-treaty.mp4) |  |
+| The Keep of Tinraya, and the river under it | [watch](https://github.com/thbrown/blades-of-exile-ts/releases/download/exile3-playthrough/exile3-tinraya.mp4) | Found [#13](https://github.com/thbrown/blades-of-exile-ts/pull/13). |
+| The New Factory | [watch](https://github.com/thbrown/blades-of-exile-ts/releases/download/exile3-playthrough/exile3-new-factory.mp4) |  |
+| The Great Walls | [watch](https://github.com/thbrown/blades-of-exile-ts/releases/download/exile3-playthrough/exile3-great-walls.mp4) |  |
+| **Rentar-Ihrno, and the ending** | [watch](https://github.com/thbrown/blades-of-exile-ts/releases/download/exile3-playthrough/exile3-rentar-ihrno.mp4) | Found [#14](https://github.com/thbrown/blades-of-exile-ts/pull/14). |
 
-### Reporting what you find
+How it was done, with the recordings: [`playtest/`](https://github.com/thbrown/blades-of-exile-ts/blob/playtest-harness/playtest/README.md). What it
+found, blow by blow: [`FINDINGS.md`](https://github.com/thbrown/blades-of-exile-ts/blob/playtest-harness/playtest/findings/FINDINGS.md).
 
-The best way to help is to play, then
-[open an issue](https://github.com/thbrown/blades-of-exile-ts/issues) that
-says:
+### What hasn't been tested
 
-- what happened, and what you expected to happen;
-- where you were and what you did just before;
-- ideally, **a saved game that shows it**. For a difference from the
-  original, the most useful thing of all is an `exile3.sav` that shows the
-  difference in *both* the original Exile III and the port. **File → Export
-  as Exile III Save…** in the port writes one from where you're standing,
-  and both games can load it.
+- **The screen.** The play-through drove the rules, not the browser: buttons,
+  dialogs, sound and the **touch controls** still need people.
+- **Side content in Exile III**: most job-board errands, many side towns, a few
+  spells, and the Troglo Temple at full strength.
+- **Whether it all matches the original.** Finishing the game shows it works,
+  not that every number is the same. The open questions are in
+  [`E3-CHECK-IN-ORIGINAL.md`](E3-CHECK-IN-ORIGINAL.md).
+- **The community scenarios**, and the three that shipped with Blades of Exile,
+  haven't been played start to finish.
 
-Answers to the questions in `E3-CHECK-IN-ORIGINAL.md` are welcome as issues
-too, even "it does the same thing as the port."
+### Found something?
+
+[Open an issue](https://github.com/thbrown/blades-of-exile-ts/issues) saying
+what happened, what you expected, and where you were. A saved game that shows
+it helps most. If it differs from the original Exile III, use **File → Export
+as Exile III Save…** to write an `exile3.sav` that both games can load.
 
 ## Running it
 
