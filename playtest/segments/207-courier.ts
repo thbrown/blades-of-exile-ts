@@ -1,0 +1,4 @@
+import { PlayerAgent, Spell, Skill, Status } from '../player'; void Spell; void Skill;
+export default { from: '206-back', async run(g: PlayerAgent) {
+g.quiet=true; g.strict=true; const at=()=>g.townNum+JSON.stringify(g.at); g.noExit.delete(61); g.noExit.delete(34); await g.go(23,13); if (g.fitness()<0.6) await g.sit(0.8,6).catch(()=>0); await g.dispel(24,13); await g.leave(); g.say('out '+at()); for (let i=0;i<5;i++) g.answer(/^yes|attack/i); if (g.fitness()<0.85) await g.camp(); await g.mount(60).catch((e:any)=>g.say('m '+e)); await g.toTown(21); g.clearAnswers(); g.say('fort '+at()+' day '+g.day); await g.goSpot(1); g.say('spec '+[...g.party.specItems].join()+' day '+g.day); await g.chores({id:'Habecker',train:'Yanmitho'}); await g.talk('Elisa','rations').catch(()=>0); await g.leave('n'); g.say(at()+g.status()+g.party.pcs.map(p=>p.skillPts).join());
+} };

@@ -3635,5 +3635,243 @@
   },
   "deaths": [],
   "note": "[day 203] town 21 Fort Emergence (49,17) gold 9585 food 172"
+ },
+ {
+  "name": "196-bunker",
+  "from": "195-reward",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "cdcf99ccaece",
+  "day": 204,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 288,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 204] town 42 New Cotra (7,13) gold 9585 food 160"
+ },
+ {
+  "name": "197-formello",
+  "from": "196-bunker",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "4181f62f5140",
+  "day": 204,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 134,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 204] town 86 Murder Cave (2,27) gold 9585 food 160"
+ },
+ {
+  "name": "198-murders",
+  "from": "197-formello",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "a0c832eb10a9",
+  "day": 204,
+  "stats": {
+   "fights": 3,
+   "rounds": 0,
+   "steps": 113,
+   "spells": 112,
+   "kills": 20
+  },
+  "deaths": [],
+  "note": "[day 204] town 86 Murder Cave (25,2) gold 9585 food 154"
+ },
+ {
+  "name": "199-erika",
+  "from": "198-murders",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "264ae19f9c11",
+  "day": 205,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 249,
+   "spells": 69,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 205] town 47 Erika's Tower (24,43) gold 9585 food 130"
+ },
+ {
+  "name": "200-amulets",
+  "from": "199-erika",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "0e4395346ea6",
+  "day": 205,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 55,
+   "spells": 1,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 205] town 47 Erika's Tower (21,32) gold 9585 food 130"
+ },
+ {
+  "name": "201-crystal",
+  "from": "200-amulets",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "a0d7ed1e200a",
+  "day": 209,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 492,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 209] outdoors (68,408) gold 9585 food 60"
+ },
+ {
+  "name": "202-lorelei",
+  "from": "201-crystal",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "5ffa07f33931",
+  "day": 210,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 455,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 210] town 13 Lorelei (12,22) gold 6282 food 317"
+ },
+ {
+  "name": "203-tunnel",
+  "from": "202-lorelei",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "da74e08d36a1",
+  "day": 210,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 246,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 210] town 61 Guarded Tunnel (38,38) gold 6282 food 311"
+ },
+ {
+  "name": "204-blackcrag",
+  "from": "203-tunnel",
+  "seed": 2,
+  "attempts": 2,
+  "sha": "d1a2f85caa73",
+  "day": 210,
+  "stats": {
+   "fights": 1479,
+   "rounds": 0,
+   "steps": 120,
+   "spells": 13,
+   "kills": 5933
+  },
+  "deaths": [],
+  "note": "[day 210] town 34 Blackcrag Fortress (58,10) gold 6282 food 305"
+ },
+ {
+  "name": "205-empress",
+  "from": "204-blackcrag",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "55c3af68ffa1",
+  "day": 211,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 69,
+   "spells": 38,
+   "kills": 11
+  },
+  "deaths": [],
+  "note": "[day 211] town 34 Blackcrag Fortress (53,37) gold 6450 food 293"
+ },
+ {
+  "name": "206-back",
+  "from": "205-empress",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "b539b78a2777",
+  "day": 211,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 65,
+   "spells": 2,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 211] town 61 Guarded Tunnel (11,38) gold 6450 food 293"
+ },
+ {
+  "name": "207-courier",
+  "from": "206-back",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "5ddda304ddca",
+  "day": 213,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 748,
+   "spells": 21,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 213] outdoors (68,408) gold 6400 food 271"
+ },
+ {
+  "name": "208-return",
+  "from": "207-courier",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "c60a2d9baab6",
+  "day": 213,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 528,
+   "spells": 1,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 213] town 61 Guarded Tunnel (10,3) gold 6400 food 253"
+ },
+ {
+  "name": "209-treaty",
+  "from": "208-return",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "5c0924be7445",
+  "day": 213,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 199,
+   "spells": 3,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 213] outdoors (197,17) gold 6400 food 253"
  }
 ]

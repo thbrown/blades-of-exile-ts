@@ -1,0 +1,5 @@
+import { PlayerAgent, Spell, Skill, Status } from '../player'; void Spell; void Skill;
+export default { from: '200-amulets', async run(g: PlayerAgent) {
+g.quiet=true; g.strict=true; const at=()=>g.townNum+JSON.stringify(g.at); await g.leave(); await g.toTown(42); g.noExit.add(42); for (let k=0;k<60&&g.day<209&&g.party.food>20;k++) await g.wait(); for (let k=0;k<200&&g.day<209&&g.party.food>20;k++) await g.wait(); g.noExit.delete(42); g.say('day '+g.day+' food '+g.party.food); await g.leave(); await g.toTown(42); g.quiet=false; await g.goSpot(5); await g.talk('Ostoth','weap').catch((e:any)=>g.say('o '+e)); await g.goSpot(4).catch((e:any)=>g.say('c '+e)); g.quiet=true; const n=g.party.specItems.size; g.say('spec '+[...g.party.specItems].join()+' '+g.full.slice(-3).join('/')); if (!g.party.specItems.has(33)) void n, g.fail('no crystal, day '+g.day); if (false) g.fail('no crystal, day '+g.day);
+await g.leave(); await g.toTown(21); await g.goSpot(1).catch(()=>0); await g.chores({id:'Habecker',train:'Yanmitho'}); for (let k=0;k<4;k++) await g.talk('Elisa','rations').catch(()=>0); await g.leave('n'); g.say('food '+g.party.food+g.status());
+} };
