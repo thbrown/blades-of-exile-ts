@@ -62,8 +62,8 @@ export function putMonstInfo(
 
   dlg.setNum('lvl', mon.level);
   dlg.setNum('hp', live ? live.health : mon.health);
-  // A caster's pool is twelve per level; anything else shows nothing at all.
-  dlg.setNum('sp', live ? live.mp : (mon.mu + mon.cl ? mon.level * 12 : 0));
+  // A caster's pool is twelve per level (Exile III's differ); anything else shows nothing at all.
+  dlg.setNum('sp', live ? live.mp : (mon.mu + mon.cl ? mon.level * (mon.spPerLevel ?? 12) : 0));
   dlg.setNum('def', mon.armor);
   dlg.setNum('skill', mon.skill);
   // Morale is ten per level, and doubles again past level 20.

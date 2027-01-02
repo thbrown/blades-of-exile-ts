@@ -193,7 +193,7 @@ async function play(file: string): Promise<RunOutcome> {
   session.startNewGame();
   seedLoadedReplay(univ.rng, replay);
   applySave(start.save, univ, { oboeIdleOnLoad: true });
-  session.resumeLoadedGame();
+  session.resumeLoadedGame({ oboeMaxHealth: true });
 
   const result = await runReplay(session, replay, {
     from: start.consumed,
@@ -203,7 +203,7 @@ async function play(file: string): Promise<RunOutcome> {
       const other = scenarioDirOf(readSavePreview(save).scenarioId);
       if (other !== start.scenarioId) throw new Error(`mid-run load of another scenario: ${other}`);
       applySave(save, univ, { oboeIdleOnLoad: true });
-      session.resumeLoadedGame();
+      session.resumeLoadedGame({ oboeMaxHealth: true });
     },
   });
 

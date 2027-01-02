@@ -573,7 +573,7 @@ export class GameSession {
    * that map when the scenario is read and only `alter_space` rebuilds it, so
    * see `setUpLights`.
    */
-  resumeLoadedGame(): void {
+  resumeLoadedGame(options: { oboeMaxHealth?: boolean } = {}): void {
     // **"Saved creatures may not have had their monster attributes saved. Make
     // sure that they know what they are!"** (finish_load_party,
     // boe.fileio.cpp:73). A creature's save page carries only its `cCreature`
@@ -600,7 +600,16 @@ export class GameSession {
       // members there, so the assignment resets them too — including undoing
       // `assign`'s "an invisible monster draws as nothing", which is why a
       // reloaded invisible monster is visible again. Kept.
-      monst.maxHealth = template.health;
+      // All but the maximum health, which the save does carry. OBoE resets that
+      // too, and a strong party's monsters then bled down to the bare species'
+      // health after a save and a load. 1997 reads `c_town` whole, `m_health`
+      // included, as Exile III does; replays keep OBoE's (DIVERGENCES §67).
+      // Exile III has no difficulty adjustment, so a maximum above the species'
+      // there comes from a save made while the converter still set one.
+      const kept = this.univ.scenario.featureFlags['monster-sp'] === 'exile3'
+        ? Math.min(monst.maxHealth, template.health) : monst.maxHealth;
+      monst.maxHealth = options.oboeMaxHealth || kept <= 0 ? template.health : kept;
+      monst.mon.health = monst.maxHealth;
       monst.pictureNum = template.pictureNum;
       monst.xWidth = template.xWidth;
       monst.yWidth = template.yWidth;

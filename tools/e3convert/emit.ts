@@ -941,6 +941,7 @@ function scenarioXml(
         <traits>exile3</traits>
         <disease>exile3</disease>
         <summons>exile3</summons>
+        <monster-sp>exile3</monster-sp>
         <radiate>exile3</radiate>
         <dungeon-sound>${E3_DUNGEON_SOUND}</dungeon-sound>
         <start-sound>none</start-sound>
@@ -958,7 +959,7 @@ function scenarioXml(
         <difficulty>2</difficulty>
     </ratings>
     <flags>
-        <adjust-difficulty>true</adjust-difficulty>
+        <adjust-difficulty>false</adjust-difficulty>
         <legacy>false</legacy>
         <custom-graphics>true</custom-graphics>
     </flags>
