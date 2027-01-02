@@ -4621,5 +4621,124 @@
   },
   "deaths": [],
   "note": "[day 244] town 64 Keep of Rentar-Ihrno (L2) (45,28) gold 13645 food 0"
+ },
+ {
+  "name": "253-rak2",
+  "from": "252-rak1",
+  "seed": 2,
+  "attempts": 2,
+  "sha": "91afee15916b",
+  "day": 245,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 0,
+   "spells": 12,
+   "kills": 2
+  },
+  "deaths": [],
+  "note": "[day 245] town 38 Keep of Rentar-Ihrno (62,59) gold 13642 food 0"
+ },
+ {
+  "name": "254-rak3",
+  "from": "253-rak2",
+  "seed": 35,
+  "attempts": 35,
+  "sha": "6b57f62c88fc",
+  "day": 245,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 14,
+   "spells": 9,
+   "kills": 5
+  },
+  "deaths": [],
+  "note": "[day 245] town 38 Keep of Rentar-Ihrno (62,59) gold 13642 food 0"
+ },
+ {
+  "name": "255-lever28",
+  "from": "254-rak3",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "ec25f77e8f61",
+  "day": 245,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 0,
+   "spells": 1,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 245] town 38 Keep of Rentar-Ihrno (62,59) gold 13642 food 0"
+ },
+ {
+  "name": "256-rak4",
+  "from": "255-lever28",
+  "seed": 2,
+  "attempts": 2,
+  "sha": "e11353274d51",
+  "day": 246,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 0,
+   "spells": 30,
+   "kills": 5
+  },
+  "deaths": [],
+  "note": "[day 246] town 38 Keep of Rentar-Ihrno (62,59) gold 13876 food 0"
+ },
+ {
+  "name": "257-rak5",
+  "from": "256-rak4",
+  "seed": 2,
+  "attempts": 2,
+  "sha": "0306419c2ea2",
+  "day": 248,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 1,
+   "spells": 22,
+   "kills": 1
+  },
+  "deaths": [],
+  "note": "[day 248] town 38 Keep of Rentar-Ihrno (62,59) gold 13912 food 0"
+ },
+ {
+  "name": "258-rak6",
+  "from": "257-rak5",
+  "seed": 11,
+  "attempts": 11,
+  "sha": "b461223a0e60",
+  "day": 248,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 1,
+   "spells": 18,
+   "kills": 5
+  },
+  "deaths": [],
+  "note": "[day 248] town 38 Keep of Rentar-Ihrno (62,59) gold 13939 food 0"
+ },
+ {
+  "name": "259-rak7",
+  "from": "258-rak6",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "94342e7801ad",
+  "day": 249,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 6,
+   "spells": 19,
+   "kills": 2
+  },
+  "deaths": [],
+  "note": "[day 249] town 38 Keep of Rentar-Ihrno (62,59) gold 14020 food 0"
  }
 ]
