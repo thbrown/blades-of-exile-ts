@@ -4465,6 +4465,58 @@ describe.skipIf(!dir)('Exile 3 main quests', () => {
       expect(q.global).toEqual({ x: 71, y: 63 });
     });
 
+    it("Under Tinraya's river: the boat goes under both bridges to the rune door, or lands on one if told to", async () => {
+      const q = new QuestRunner(scen);
+      let under = true;
+      q.session.onConfirmBoatBridge = async () => under;
+      await q.enter(36);
+      await q.clearHostiles();
+      const board = async (): Promise<void> => {
+        q.place({ x: 50, y: 57 });
+        await q.go(Direction.W);
+        expect(q.party.inBoat, q.tail()).toBeGreaterThanOrEqual(0);
+      };
+      // Square by square over water and bridges: a boat doesn't move diagonally.
+      const row = async (to: Location): Promise<void> => {
+        const DIRS = [[0, -1, Direction.N], [1, 0, Direction.E], [0, 1, Direction.S], [-1, 0, Direction.W]] as const;
+        const back = new Map<string, [string, Direction]>();
+        const start = `${q.at.x},${q.at.y}`, end = `${to.x},${to.y}`;
+        const queue = [q.at];
+        while (queue.length && !back.has(end)) {
+          const p = queue.shift()!;
+          for (const [dx, dy, d] of DIRS) {
+            const n = { x: p.x + dx, y: p.y + dy }, k = `${n.x},${n.y}`;
+            if (!q.town.isOnMap(n.x, n.y) || k === start || back.has(k)) continue;
+            if (!scen.terTypes[q.town.record.terrain[n.x]![n.y]!]!.boatOver) continue;
+            back.set(k, [`${p.x},${p.y}`, d]);
+            queue.push(n);
+          }
+        }
+        const moves: Direction[] = [];
+        for (let k = end; k !== start; k = back.get(k)![0]) moves.unshift(back.get(k)![1]);
+        for (const d of moves) {
+          expect(await q.go(d), `${JSON.stringify(q.at)} ${q.tail()}`).toEqual([true]);
+          if (under) expect(q.party.inBoat, JSON.stringify(q.at)).toBeGreaterThanOrEqual(0);
+        }
+      };
+      expect([[49, 43], [52, 21]].map(([x, y]) => q.town.record.terrain[x!]![y!])).toEqual([73, 73]);
+      await board();
+      await row({ x: 30, y: 14 });
+      // Ashore, and on foot to the door.
+      await q.go(Direction.W);
+      expect(q.party.inBoat).toBe(-1);
+      const rune = spot(36, 17);
+      expect(q.canReach(q.at, { x: rune[0], y: rune[1] }), 'on foot to the door').toBe(true);
+      // Told to land, it stops at the first bridge.
+      await q.enter(36);
+      await q.clearHostiles();
+      q.party.boats.find((b) => b.whichTown === 36)!.loc = { x: 49, y: 57 };
+      await board();
+      under = false;
+      await row({ x: 49, y: 43 });
+      expect(q.party.inBoat, q.tail()).toBe(-1);
+    });
+
     it("Under Tinraya, the other ways: the panel's alarm opens everything and wakes the guards; without the Bunker's crystal, the Souls fight", async () => {
       const q = new QuestRunner(scen);
       await q.enter(36, { x: 40, y: 61 });

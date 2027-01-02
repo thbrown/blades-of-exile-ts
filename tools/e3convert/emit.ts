@@ -26,7 +26,7 @@ import { MonstAbil, MonstGen } from '../../src/data/monsterAbility';
 import { decodeBmp, type Rgba } from '../../src/fileio/legacy/bmp';
 import { PIC_CUSTOM_FULL } from '../../src/data/special';
 import { BG_RECTS, E3_PATTERN_SLOTS } from '../../src/render/tiling';
-import { E3_ABILITY_TO_LEGACY, E3_BREATH_RANGE, E3_RADIATE, E3_STASHES, E3_TERRAIN_COUNT, E3_TER_255_STANDINS, readE3HiddenEntrances, readE3HiddenTowns, readE3Crumbles, readE3ItemAbilities, readE3Unlocks, readE3Items, readE3Monsters, readE3PersonalityFaces, readE3RoadJoins, readE3Start, readE3StartItems, readE3Terrain, readE3Vehicles, vehicleNumbers, type E3StartItems, type E3TerrainType, type E3Vehicle } from './tables';
+import { E3_ABILITY_TO_LEGACY, E3_BREATH_RANGE, E3_BRIDGES, E3_RADIATE, E3_STASHES, E3_TERRAIN_COUNT, E3_TER_255_STANDINS, readE3HiddenEntrances, readE3HiddenTowns, readE3Crumbles, readE3ItemAbilities, readE3Unlocks, readE3Items, readE3Monsters, readE3PersonalityFaces, readE3RoadJoins, readE3Start, readE3StartItems, readE3Terrain, readE3Vehicles, vehicleNumbers, type E3StartItems, type E3TerrainType, type E3Vehicle } from './tables';
 import { E3_TOWN_COUNT, readE3Towns, type E3CreatureStart, type E3PresetItem, type E3Town } from './town';
 import { dialogueXml, esc, itemsXml, monstersXml, shopXml, specialItemXml } from './xmlWrite';
 import { convertE3Talk, e3Text, readE3Talk, type E3Speaker } from './talk';
@@ -337,6 +337,7 @@ function specialXml(t: E3TerrainType, id: number, hiddenAs: Map<number, number>)
   // registration key lifted (`1020:4f27`). Spiderweb has made the game free
   // to play, so the port plays it registered and leaves the lock out.
   const [type, f1, f2, f3] = !sp && id >= 217 && id <= 231 ? ['town', hiddenAs.get(id) ?? id, 0, 0]
+    : E3_BRIDGES.has(id) ? ['bridge', -1, 0, 0]
     : !sp && E3_CONTAINERS.has(id) ? ['box', -1, 0, 0]
     : !sp && t.pic === 143 ? ['bed', e3TerrainPic(230), 0, 0]
     // Lava burns: the move code's arm for terrain 75 (`10c0:15ab`) is BoE's
