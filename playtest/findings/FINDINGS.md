@@ -89,7 +89,7 @@ Each stretch was retried from its save until it came off with nobody dead.
 Most took one or two; the Barrier Cavern took hundreds.
 - **The golems** (days 190-203): Dalakros fed, Zalifar, four spires, all three
   floors of the tower, the Mind Crystal, and the reward. The Crystal took
-  about 220 tries over several plans; the winning plan took 82 from its save.
+  about 500 tries over several plans; its last batch succeeded on the 82nd.
 
 ## 7. Not finished
 
