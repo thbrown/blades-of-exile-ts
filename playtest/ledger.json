@@ -4417,5 +4417,90 @@
   },
   "deaths": [],
   "note": "[day 235] town 109 Vahnatai Home (24,15) gold 10104 food 26"
+ },
+ {
+  "name": "242-rentar",
+  "from": "241-bon",
+  "seed": 9,
+  "attempts": 9,
+  "sha": "e75e73867edf",
+  "day": 236,
+  "stats": {
+   "fights": 2,
+   "rounds": 0,
+   "steps": 108,
+   "spells": 49,
+   "kills": 64
+  },
+  "deaths": [],
+  "note": "[day 236] town 38 Keep of Rentar-Ihrno (4,32) gold 12333 food 61"
+ },
+ {
+  "name": "243-foyer",
+  "from": "242-rentar",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "6ce1e6c2a98c",
+  "day": 237,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 0,
+   "spells": 1,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 237] town 38 Keep of Rentar-Ihrno (4,32) gold 12333 food 37"
+ },
+ {
+  "name": "244-raid",
+  "from": "243-foyer",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "b79bfbc8cbf4",
+  "day": 238,
+  "stats": {
+   "fights": 4,
+   "rounds": 0,
+   "steps": 0,
+   "spells": 58,
+   "kills": 35
+  },
+  "deaths": [],
+  "note": "[day 238] outdoors (425,85) gold 13263 food 15"
+ },
+ {
+  "name": "245-raid",
+  "from": "244-raid",
+  "seed": 21,
+  "attempts": 21,
+  "sha": "c09a5158c858",
+  "day": 239,
+  "stats": {
+   "fights": 2,
+   "rounds": 0,
+   "steps": 1,
+   "spells": 11,
+   "kills": 22
+  },
+  "deaths": [],
+  "note": "[day 239] outdoors (425,85) gold 13263 food 0"
+ },
+ {
+  "name": "246-raid",
+  "from": "245-raid",
+  "seed": 2,
+  "attempts": 2,
+  "sha": "e4cb5a5fa356",
+  "day": 241,
+  "stats": {
+   "fights": 4,
+   "rounds": 0,
+   "steps": 3,
+   "spells": 57,
+   "kills": 34
+  },
+  "deaths": [],
+  "note": "[day 241] outdoors (425,85) gold 13263 food 0"
  }
 ]
