@@ -16667,12 +16667,20 @@ ENCOUNTER flake, below), `verify-saves`, `verify-party`.
   once four other towns are visited. Added to E3-CHECK-IN-ORIGINAL #29; the
   user will try `Q29.SAV`.
 
+### The headless play-through, day 203 to the end (2027-01-02)
+
+**Exile III is finished**: a new party to Rentar-Ihrno's fall on day 252, all
+six alive, 284 stretches, every tape replayed identically on the commit that
+recorded it (`playtest/README.md` has the table). Three bugs on the way: the
+tripled monster health (#12), the boat under the bridges (#13, without which
+the game can't be finished), and the town forgotten after a load (#14). What
+was skipped is in `playtest/findings/FINDINGS.md`, section 7.
+
 ### The headless play-through, days 189 to 203 (2027-01-02)
 
 The golems: Dalakros, four spires, the Tower of Shifting Floors and the Mind
-Crystal. No new converter bug. One inherited quirk worth a decision: loading a
-save resets each town monster's maximum health to its unscaled base, so a
-strong party's foes fall to a third (`playtest/findings/FINDINGS.md`, 5c).
+Crystal. The party's foes fell to a third of their health after a load; that
+turned out to be the converter tripling it first (PR #12).
 Left: the New Formello murders and the endgame.
 
 ### The headless play-through, days 166 to 189 (2027-01-01)

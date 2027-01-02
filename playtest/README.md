@@ -34,11 +34,18 @@ A segment is a file exporting `{ from: '<save>', async run(g) { ... } }`.
 
 ## Where the game stands
 
-The main chain ends at `195-reward`: day 203, with every artifact quest done,
-and Grah-Hoth, the giants' crystal and the golems' Mind Crystal destroyed. (`128-remote` to
-`130-wait` are an early scouting trip, off the chain.) See `findings/FINDINGS.md`.
+**Finished.** `267-rentar` ends the game on day 252 with all six alive. See
+`findings/FINDINGS.md` for what was played, what wasn't, and the bugs found.
+(`128-remote` to `130-wait` are an early scouting trip, off the chain.)
 
-Stretches up to `63-supplies` were recorded before PR #10, and replay exactly
-only on this branch's own base. The later ones replay on the merged engine:
+The engine was fixed along the way, so each part replays exactly on the commit
+that recorded it. Check it out, run `npm run e3`, copy in the latest
+`ledger.json`, `saves/` and `tapes/`, and:
 
-    npx vite-node playtest/run.ts replay 195-reward --since 63-supplies
+| segments | commit | command |
+|---|---|---|
+| to `63-supplies` | this branch's base | `run.ts replay 63-supplies` |
+| to `195-reward` | `17afda9` | `run.ts replay 195-reward --since 63-supplies` |
+| to `214-rest` | `9cfd6a2` | `run.ts replay 214-rest --since 195-reward` |
+| to `258-rak6` | `b69801d` | `run.ts replay 258-rak6 --since 214-rest` |
+| to the end | `d3ab7b7` | `run.ts replay 267-rentar --since 258-rak6` |
