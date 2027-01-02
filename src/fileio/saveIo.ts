@@ -390,6 +390,14 @@ export function readMonster(page: TagPage): Monster {
 
 // --- cCreature (creature.cpp:338) -------------------------------------------
 
+/**
+ * A creature some script has yet to bring in: an encounter code, and not
+ * alive. 1997 saves `c_town` whole, so these survive; OBoE writes only the
+ * living (DIVERGENCES §66). They go on `DORMANT` pages, which OBoE skips, as
+ * a `CREATURE` page would stand them up there.
+ */
+const isDormant = (c: Creature): boolean => !c.isAlive && c.specEncCode > 0;
+
 export function writeCreature(page: TagPage, c: Creature): void {
   page.add('MONSTER', c.number);
   page.add('ALERT', c.active === CreatureStatus.ALERTED);
@@ -781,16 +789,17 @@ export function writeParty(file: TagFile, party: Party, scenarioId: string): voi
     timerPage.add('TIMER', i, timer.time, timer.nodeType, timer.node);
   }
   // The four remembered towns' creatures, one page each, and only the living
-  // ones — which is the whole point of the mechanism: a slot's gaps are its
-  // dead. **`cParty::setup` is deliberately not written**: the C++ saves the
+  // ones (and the dormant: `isDormant`) — which is the whole point of the
+  // mechanism: a slot's gaps are its dead. **`cParty::setup` is deliberately not written**: the C++ saves the
   // creatures of its four remembered towns and not their fields, so a web the
   // party left in a town it isn't standing in does not survive a save.
   for (let i = 0; i < party.creatureSave.length; i++) {
     const pop = party.creatureSave[i]!;
     for (let j = 0; j < pop.monsters.length; j++) {
-      if (!pop.monsters[j]!.isAlive) continue;
+      const dormant = isDormant(pop.monsters[j]!);
+      if (!pop.monsters[j]!.isAlive && !dormant) continue;
       const creaturePage = file.add();
-      creaturePage.add('CREATURE', i, j);
+      creaturePage.add(dormant ? 'DORMANT' : 'CREATURE', i, j);
       writeCreature(creaturePage, pop.monsters[j]!);
     }
   }
@@ -1040,12 +1049,13 @@ export function readParty(file: TagFile, party: Party): void {
         party.partyEventTimers.push({ time: 0, nodeType: 0, node: -1 });
       }
       party.partyEventTimers[i] = { time: tag.int(1), nodeType: tag.int(2), node: tag.int(3, -1) };
-    } else if (page.firstKey() === 'CREATURE') {
+    } else if (page.firstKey() === 'CREATURE' || page.firstKey() === 'DORMANT') {
       // A remembered town's creature: slot, then index within that town's
       // list. Only the living were written, so the gaps have to be filled with
       // dead ones — a default `cCreature` is DEAD in the C++ where this port's
       // is IDLE, and a blank live creature would stand invisibly in the town.
-      const tag = page.first('CREATURE')!;
+      const dormant = page.firstKey() === 'DORMANT';
+      const tag = page.first(dormant ? 'DORMANT' : 'CREATURE')!;
       const slot = tag.int(0, -1);
       const which = tag.int(1, -1);
       if (slot < 0 || slot >= party.creatureSave.length || which < 0) continue;
@@ -1058,7 +1068,7 @@ export function readParty(file: TagFile, party: Party): void {
       const c = list[which]!;
       readCreature(page, c);
       c.slot = which;
-      c.active = CreatureStatus.IDLE;
+      c.active = dormant ? CreatureStatus.DEAD : CreatureStatus.IDLE;
     } else if (page.firstKey() === 'SUMMON') {
       monstI = page.first('SUMMON')!.int(0, 0);
       while (party.summons.length <= monstI) party.summons.push(defaultMonster());
@@ -1145,9 +1155,10 @@ export function writeCurTown(file: TagFile, univ: Universe, town: CurTown): void
     writeItem(itemPage, town.items[i]!);
   }
   for (let i = 0; i < town.monsters.length; i++) {
-    if (!town.monsters[i]!.isAlive) continue;
+    const dormant = isDormant(town.monsters[i]!);
+    if (!town.monsters[i]!.isAlive && !dormant) continue;
     const monstPage = file.add();
-    monstPage.add('CREATURE', i);
+    monstPage.add(dormant ? 'DORMANT' : 'CREATURE', i);
     writeCreature(monstPage, town.monsters[i]!);
   }
   // One tag per row for each of the two grids, which is how `encode(vector2d)`
@@ -1214,10 +1225,11 @@ export function readCurTown(
       if (i < 0) continue;
       while (town.items.length <= i) town.items.push(defaultItem());
       town.items[i] = readItem(page);
-    } else if (page.firstKey() === 'CREATURE') {
-      const i = page.first('CREATURE')!.int(0, -1);
+    } else if (page.firstKey() === 'CREATURE' || page.firstKey() === 'DORMANT') {
+      const dormant = page.firstKey() === 'DORMANT';
+      const i = page.first(dormant ? 'DORMANT' : 'CREATURE')!.int(0, -1);
       if (i < 0) continue;
-      // Only living creatures are written, so the slots between them have to be
+      // The dead aren't written, so the slots between the rest have to be
       // dead — a default `cCreature` is `eCreatureStatus::DEAD` (creature.hpp:24)
       // where this port's default is IDLE, and a blank live creature would
       // stand invisibly in the middle of the town.
@@ -1236,7 +1248,8 @@ export function readCurTown(
       // again. 1997 reads `c_town` whole (FILEIO.CPP:260), alert state
       // included. A player can tell, so the game keeps the alert and replays
       // keep OBoE's reset. DIVERGENCES §54.
-      if (options.oboeIdleOnLoad) c.active = CreatureStatus.IDLE;
+      if (dormant) c.active = CreatureStatus.DEAD;
+      else if (options.oboeIdleOnLoad) c.active = CreatureStatus.IDLE;
     }
   }
 }
