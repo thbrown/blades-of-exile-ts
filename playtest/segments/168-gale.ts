@@ -1,0 +1,5 @@
+import { PlayerAgent, Spell, Skill, Status } from '../player'; void Spell; void Skill;
+export default { from: '167-zalifar', async run(g: PlayerAgent) {
+g.quiet=true; g.strict=true; const A=g as any; const at=()=>JSON.stringify(g.at); const fl=()=>A.party.partyStatus[1]??0; const fly=async(...k:string[])=>{ if (g.inFight) await g.fight(); await A.hand.useSpecItem(6); await g.settle(); for (const d of k) await g.keys(d); for (let i=0;i<8&&fl()>0;i++) { await A.hand.pause(); await g.settle(); } g.say("landed "+fl()+at()+g.full.slice(-1)); if (g.inFight) await g.fight(); };
+await g.leave(); g.say('left '+at()); await g.go(318,106); await fly('W3'); if (g.at.x!==315) g.fail('flew to '+at()); g.answer(/^yes/i); await g.mount(40).catch((e:any)=>g.say('mount '+e)); await g.toTown(16); g.clearAnswers(); await g.talk('Pasi','assi').catch(()=>0); g.answer(/yes/i); await g.go(55,8).catch(()=>0); g.clearAnswers(); if (g.at.y!==14) g.fail('not in '+at()); g.quiet=false; await g.talk('Cole','room').catch((e:any)=>g.say('inn '+e)); g.say('folk '+g.town.monsters.filter(m=>m.isAlive&&m.isFriendly).map(m=>m.getName()).join()); g.say(g.status());
+} };

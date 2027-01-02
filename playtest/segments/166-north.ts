@@ -1,0 +1,6 @@
+import { PlayerAgent, Spell, Skill, Status } from '../player'; void Spell; void Skill;
+export default { from: '165-dalakros', async run(g: PlayerAgent) {
+g.quiet=true; g.strict=true; const A=g as any; const at=()=>JSON.stringify(g.at); const fl=()=>A.party.partyStatus[1]??0; const fly=async(...k:string[])=>{ if (g.inFight) await g.fight(); await A.hand.useSpecItem(6); await g.settle(); for (const d of k) await g.keys(d); for (let i=0;i<8&&fl()>0;i++) { await A.hand.pause(); await g.settle(); } g.say("landed "+fl()+at()+g.full.slice(-1)); if (g.inFight) await g.fight(); };
+g.noExit.delete(107); await g.leave(); for (let k=0;k<3&&g.party.food<60;k++) await g.cast(5,Spell.MANNA).catch((e:any)=>g.say('manna '+e)); g.say('food '+g.party.food+at()); await g.go(267,141); await fly('NE1','E4'); if (g.at.x!==272) g.fail('flew to '+at()); await g.go(274,146); await fly('S3'); if (g.at.y!==149) g.fail('flew to '+at());
+g.answer(/^yes/i); await g.mount(40).catch((e:any)=>g.say('mount '+e)); for (let k=0;k<6&&(g.at.x!==315||g.at.y!==106);k++) await g.go(315,106).catch((e:any)=>g.say('go '+String(e).slice(0,120))); g.say('foot of the aerie '+at()+g.status()); if (g.at.x!==315) g.fail('lost '+at());
+} };

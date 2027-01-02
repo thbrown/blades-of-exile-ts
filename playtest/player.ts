@@ -1096,6 +1096,8 @@ export class PlayerAgent {
         await this.hand.parry(); await this.settle(); continue;
       }
       idle = 0;
+      // Breaking off: a fight that's going badly two steps from the way out.
+      if (!arena && this.bail?.() && this.hand.endCombat()) { await this.settle(); break; }
       // Nobody can hurt anybody (a foe in sight behind a wall, say): leave off, and leave it be.
       const score = all.reduce((a, m) => a + m.health, 0) * 10000 + this.party.pcs.reduce((a, p) => a + p.curHealth, 0);
       if (score !== still.score) { still.score = score; still.acts = acts; }
@@ -1196,6 +1198,11 @@ export class PlayerAgent {
   thrift = 0;
   /** Give the stretch up as soon as anybody dies, rather than find out at its end. */
   strict = false;
+  /** In a town: leave off the fight as soon as this says so (and then get out). */
+  bail: (() => boolean) | null = null;
+  /** Kill these before anything else in sight: what summons, say. */
+  first: RegExp | null = null;
+  private prior(a: Creature, b: Creature): number { return this.first ? Number(this.first.test(b.getName())) - Number(this.first.test(a.getName())) : 0; }
   private outOfReach = new Set<Creature>();
   private hpAtStart = 1;
   private breathes(m: Creature): boolean { return [MonstAbil.DAMAGE, MonstAbil.DAMAGE2, MonstAbil.STATUS, MonstAbil.STATUS2].some((k) => { const a = m.mon.abil[k]; return !!a?.active && a.gen?.type !== MonstGen.TOUCH; }); }
@@ -1215,7 +1222,7 @@ export class PlayerAgent {
       // Inside it, let them come: shoot, strike what is next to us, and otherwise stand.
       if (covered >= 2 && !adj.length) {
         const bow = pc.items.some((it, i) => pc.equip[i] && (it.variety === ItemType.BOW || it.variety === ItemType.CROSSBOW)) && pc.items.some((it, i) => pc.equip[i] && (it.variety === ItemType.ARROW || it.variety === ItemType.BOLTS));
-        if (bow && pc.ap >= 3) { const t = vis.filter((m) => sees(m) && dist(me, m.curLoc) <= 11).sort((a, b) => a.health - b.health)[0]; if (t && this.hand.handleMissile()) { await this.hand.fireMissileAt(t.curLoc); return; } }
+        if (bow && pc.ap >= 3) { const t = vis.filter((m) => sees(m) && dist(me, m.curLoc) <= 11).sort((a, b) => this.prior(a, b) || a.health - b.health)[0]; if (t && this.hand.handleMissile()) { await this.hand.fireMissileAt(t.curLoc); return; } }
         if (!inField(me)) { const spot = us.find((p) => p !== pc && inField(p.combatPos)); if (spot && dist(me, spot.combatPos) > 1 && await this.stepToward(spot.combatPos, 1)) return; }
         if (!this.casts(pc) || inField(me)) { await this.hand.parry(); return; }
       }
@@ -1251,10 +1258,10 @@ export class PlayerAgent {
     const bow = pc.items.some((it, i) => pc.equip[i] && (it.variety === ItemType.BOW || it.variety === ItemType.CROSSBOW)) && pc.items.some((it, i) => pc.equip[i] && (it.variety === ItemType.ARROW || it.variety === ItemType.BOLTS));
     const thrown = pc.items.some((it, i) => pc.equip[i] && (it.variety === ItemType.THROWN_MISSILE || it.variety === ItemType.MISSILE_NO_AMMO));
     if ((bow || thrown) && !adj.length && pc.ap >= (bow ? 3 : 2)) {
-      const t = vis.filter((m) => sees(m) && !this.fragile(m) && dist(me, m.curLoc) <= (bow ? 11 : 7)).sort((a, b) => Number(this.magic(b)) - Number(this.magic(a)) || a.health - b.health || dist(me, a.curLoc) - dist(me, b.curLoc))[0];
+      const t = vis.filter((m) => sees(m) && !this.fragile(m) && dist(me, m.curLoc) <= (bow ? 11 : 7)).sort((a, b) => this.prior(a, b) || Number(this.magic(b)) - Number(this.magic(a)) || a.health - b.health || dist(me, a.curLoc) - dist(me, b.curLoc))[0];
       if (t && this.hand.handleMissile()) { await this.hand.fireMissileAt(t.curLoc); return; }
     }
-    if (adj.length) { const t = adj.sort((a, b) => Number(this.magic(b)) - Number(this.magic(a)) || a.health - b.health)[0]!; if (pc.ap >= 1) { await this.hand.combatMove(this.nearPart(me, t)); return; } }
+    if (adj.length) { const t = adj.sort((a, b) => this.prior(a, b) || Number(this.magic(b)) - Number(this.magic(a)) || a.health - b.health)[0]!; if (pc.ap >= 1) { await this.hand.combatMove(this.nearPart(me, t)); return; } }
     // Many or strong: let them come onto our fire rather than run into it.
     const guns = this.party.pcs.some((p) => p.mainStatus === MainStatus.ALIVE && p.curSp >= 5 && this.casts(p)) || bow;
     const nearest = Math.min(...vis.map((m) => Math.min(...this.party.pcs.filter((p) => p.mainStatus === MainStatus.ALIVE).map((p) => dist(p.combatPos, m.curLoc)))));
@@ -1262,7 +1269,8 @@ export class PlayerAgent {
     const soft = this.casts(pc) || (bow && !thrown);
     if (!soft || (dng < 0.35 && !low.some((l) => l.p === pc)) || vis.length === 0) {
       const goal = (x: number, y: number) => { const m = this.town.monsterAt({ x, y }); return !!m && m.isAlive && !m.isFriendly && vis.includes(m) && !this.fragile(m); };
-      const p = this.combatPath(me, goal); if (p?.length && p.length < 30) { await this.hand.combatMove(p[0]!); return; }
+      const want = this.first && vis.some((m) => this.first!.test(m.getName())) ? (x: number, y: number) => goal(x, y) && this.first!.test(this.town.monsterAt({ x, y })!.getName()) : null;
+      const p = (want && this.combatPath(me, want)) || this.combatPath(me, goal); if (p?.length && p.length < 30) { await this.hand.combatMove(p[0]!); return; }
     }
     // No line, nothing to reach: a caster without a view moves up, or everyone digs in.
     if (soft && !vis.some(sees)) { const t = vis.sort((a, b) => dist(me, a.curLoc) - dist(me, b.curLoc))[0]!; if (dist(me, t.curLoc) > 3 && await this.stepToward(t.curLoc, 3)) return; }

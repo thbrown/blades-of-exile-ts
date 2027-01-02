@@ -3058,5 +3058,294 @@
   },
   "deaths": [],
   "note": "[day 189] town 73 Rakshasa Lair (12,2) gold 10385 food 15"
+ },
+ {
+  "name": "164-foothills",
+  "from": "163-sharimik",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "3528c76744c5",
+  "day": 190,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 253,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 190] outdoors (267,141) gold 10381 food 413"
+ },
+ {
+  "name": "165-dalakros",
+  "from": "164-foothills",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "bfa237164551",
+  "day": 190,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 23,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 190] town 107 Drake Aerie (6,12) gold 10381 food 0"
+ },
+ {
+  "name": "166-north",
+  "from": "165-dalakros",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "d37d733bc965",
+  "day": 191,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 91,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 191] outdoors (315,106) gold 10381 food 0"
+ },
+ {
+  "name": "167-zalifar",
+  "from": "166-north",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "ad656f5fdd3d",
+  "day": 191,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 19,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 191] town 106 Remote Aerie (18,20) gold 10381 food 0"
+ },
+ {
+  "name": "168-gale",
+  "from": "167-zalifar",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "d0cc614d62ae",
+  "day": 191,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 139,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 191] town 17 Gale (44,37) gold 10376 food 0"
+ },
+ {
+  "name": "169-fort",
+  "from": "168-gale",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "c3b53c231c21",
+  "day": 191,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 264,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 191] outdoors (68,408) gold 10376 food 8"
+ },
+ {
+  "name": "170-south",
+  "from": "169-fort",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "c52ecd69feaa",
+  "day": 192,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 462,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 192] outdoors (274,75) gold 9900 food 407"
+ },
+ {
+  "name": "171-spire1",
+  "from": "170-south",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "c2ff7a261d17",
+  "day": 192,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 39,
+   "spells": 69,
+   "kills": 13
+  },
+  "deaths": [],
+  "note": "[day 192] town 168 Southern Golem Spire (24,22) gold 9900 food 407"
+ },
+ {
+  "name": "172-east",
+  "from": "171-spire1",
+  "seed": 12,
+  "attempts": 12,
+  "sha": "87fad7c3e5ba",
+  "day": 193,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 69,
+   "spells": 17,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 193] outdoors (290,63) gold 9900 food 383"
+ },
+ {
+  "name": "173-spire2",
+  "from": "172-east",
+  "seed": 6,
+  "attempts": 6,
+  "sha": "9ec9f4f39a7c",
+  "day": 193,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 16,
+   "spells": 98,
+   "kills": 11
+  },
+  "deaths": [],
+  "note": "[day 193] town 169 Eastern Golem Spire (23,24) gold 9900 food 383"
+ },
+ {
+  "name": "174-west",
+  "from": "173-spire2",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "1ed24a9d9e00",
+  "day": 194,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 74,
+   "spells": 25,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 194] outdoors (257,58) gold 9900 food 353"
+ },
+ {
+  "name": "175-spire3",
+  "from": "174-west",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "709bfa47aa87",
+  "day": 194,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 39,
+   "spells": 44,
+   "kills": 10
+  },
+  "deaths": [],
+  "note": "[day 194] town 170 Western Golem Spire (30,29) gold 9900 food 358"
+ },
+ {
+  "name": "176-tower",
+  "from": "175-spire3",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "bf6cc20ef7e1",
+  "day": 196,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 68,
+   "spells": 8,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 196] outdoors (274,63) gold 9900 food 334"
+ },
+ {
+  "name": "177-hall",
+  "from": "176-tower",
+  "seed": 6,
+  "attempts": 6,
+  "sha": "581bc2cbb5fc",
+  "day": 197,
+  "stats": {
+   "fights": 2,
+   "rounds": 0,
+   "steps": 2,
+   "spells": 69,
+   "kills": 25
+  },
+  "deaths": [],
+  "note": "[day 197] outdoors (275,62) gold 9900 food 304"
+ },
+ {
+  "name": "178-hall",
+  "from": "177-hall",
+  "seed": 9,
+  "attempts": 9,
+  "sha": "6b5861285594",
+  "day": 198,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 2,
+   "spells": 33,
+   "kills": 16
+  },
+  "deaths": [],
+  "note": "[day 198] town 32 Tower of Shifting Floors (59,32) gold 9900 food 286"
+ },
+ {
+  "name": "179-level2",
+  "from": "178-hall",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "6b26a7f6519c",
+  "day": 198,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 0,
+   "spells": 7,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 198] town 33 Tower of Shifting Floors (L2) (5,5) gold 9900 food 286"
+ },
+ {
+  "name": "180-lever",
+  "from": "179-level2",
+  "seed": 8,
+  "attempts": 8,
+  "sha": "518c3604e118",
+  "day": 198,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 0,
+   "spells": 22,
+   "kills": 2
+  },
+  "deaths": [],
+  "note": "[day 198] town 33 Tower of Shifting Floors (L2) (57,35) gold 9900 food 286"
  }
 ]

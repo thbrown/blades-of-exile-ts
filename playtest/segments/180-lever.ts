@@ -1,0 +1,5 @@
+import { PlayerAgent, Spell, Skill, Status } from '../player'; void Spell; void Skill;
+export default { from: '179-level2', async run(g: PlayerAgent) {
+const { beltTo } = await import('../belts'); g.quiet=true; g.strict=false; const at=()=>JSON.stringify(g.at); const ok=(w:string)=>{ if (g.townNum!==33) g.fail(w+' town '+g.townNum); if (g.party.pcs.some(p=>p.mainStatus!==1)) g.fail('dead '+w+' at '+at()); }; for (let i=0;i<4;i++) g.answer(/^ok/i);
+const b0=g.ter(59,48); await beltTo(g,(x,y)=>Math.max(Math.abs(x-57),Math.abs(y-35))<=1,{run:()=>true}); ok('lever'); g.say('by the lever '+at()+g.status()); g.clearAnswers(); g.answer(/pull|yes|push|flip/i); await g.keys(['N','NE','E','SE','S','SW','W','NW'][[[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1]].findIndex(([x,y])=>x===57-g.at.x&&y===35-g.at.y)]??'N').catch((e:any)=>g.say('k '+e)); g.clearAnswers(); g.say('belt '+b0+'>'+g.ter(59,48)+at()); ok('after lever'); if (g.ter(59,48)===b0) g.fail('lever not pulled '+at()+g.full.slice(-3).join('/'));
+} };
