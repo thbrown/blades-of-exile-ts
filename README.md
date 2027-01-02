@@ -2,7 +2,7 @@
 
 An AI TypeScript port of the game player of [**Blades of Exile**](https://en.wikipedia.org/wiki/Blades_of_Exile), Jeff Vogel's 1997 fantasy role-playing game for Spiderweb Software, running in the browser. It keeps the original rules, the 605x430 screen and the original art. Besides the three scenarios the game shipped with, it also includes over 300 publicly available community-written scenarios, and you can add others from their `.zip`, `.exs` or `.boes` files.
 
-This port also includes "Exile III: Ruined World" as a custom scenario. Stitched together from the 16-bit windows binary, the "Blades of Exile" original source code, and Open Blades of Exile. Plus a lot of guidance from me comparing it with the original game running in [OTVDM](https://github.com/otya128/winevdm). There are many bugs, It's still a work in progress.
+This port also includes "Exile III: Ruined World" as a custom scenario. Stitched together from the 16-bit windows binary, the "Blades of Exile" original source code, and Open Blades of Exile. Plus a lot of guidance from me comparing it with the original game running in [OTVDM](https://github.com/otya128/winevdm). It can be played all the way to the ending ([here's the proof](#has-this-actually-been-tested)), but it's still a work in progress.
 
 This port also ships with a customizable mobile-device overlay under togglable "View" menu.
 
@@ -47,7 +47,7 @@ With the exception of the main menu (and the mobile overlay), I tried to keep ev
 
 Now, I have only played a very small part of a few scenarios. So are probably many bugs that I have yet to encounter. But I hope to squash them, slowly over time, progressively as my Claude 5-hour limit continues to reset.
 
-Right now, I'm trying to get Exile III into a BOE scenario. You can see it in the list of scenarios! You can even start playing it! But it doesn't work very well yet. Is it possible to get the whole thing working? Idk, but it's looking increasingly probable and if there was ever a time that this feat was do-able since this game originally came out, it's now. So standby.
+I also got Exile III into a BOE scenario. You can see it in the list of scenarios!
 
 I might attempt to port the editor at some point and host some nice cloud bucket for actively sharing/rating new scenarios, but no promises here. It's less likely I will scenario-ify Exile I and Exile II, just because I never played them when I was younger so the nostalgia batteries that are powering this Exile III porting adventure won't work there.
 
@@ -166,7 +166,7 @@ For testing and for fun the build provides an interface for AI to play. This is 
   claude --model haiku
 ```
 
-Then ask something like `Start a game of 'Exile III: Runined World' and play throught the slimes mission` A Chromium window opens on the game so you can watch it play. The dev server starts itself if it isn't already running.
+Then ask something like `Start a game of 'Exile III: Ruined World' and play through the slimes mission` A Chromium window opens on the game so you can watch it play. The dev server starts itself if it isn't already running.
 
 ## Licence
 
