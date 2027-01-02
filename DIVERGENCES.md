@@ -1487,6 +1487,22 @@ of the four remembered ones. They are saved now, on `DORMANT` pages rather
 than `CREATURE` ones, which OBoE ignores. A save made before this has already
 lost them until its town is forgotten and entered afresh. No draws.
 
+### 68. The name of the town a save was made in (2027-01-02)
+
+**DECIDED for Exile III: the original's.** Each of the four remembered towns
+is filed under its creature list's own `which_town`, which `start_town_mode`
+sets. OBoE's `cCurTown::readFrom` doesn't restore it, so a party that saves in
+a town, loads, and walks out has that town filed as 200, no town, and **everyone
+it killed there is back** when it returns. The blank also uses up a slot, and
+after four such visits pushes out a town that was remembered properly. 1997
+writes `c_town` whole (FILEIO.CPP:260), and Exile III's save does too: the
+label is at `c_town` +0x29b7 (`tools/e3convert/FORMATS.md`), and the importer
+already reads it for the four. A player can tell, so the scenario flag
+`reloaded-town` = `exile3` puts the label back on loading. BoE scenarios still
+do as OBoE does: by this file's rule they should follow 1997 as well, but that
+wants the replay corpus to hand, which it wasn't. Found by playing: the guards
+of Rentar-Ihrno's keep kept coming back. No draws.
+
 ## Agreements worth recording
 
 The catalogue is not only for differences. When the two references **agree**

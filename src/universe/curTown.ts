@@ -60,7 +60,9 @@ export class CurTown {
    * the party enters some town the ordinary way. `end_town_mode` copies the
    * whole population into a save slot, label included, so the town the party
    * was standing in when it loaded is filed under "no town" and rebuilt from
-   * presets the next time it is walked into. Copied deliberately.
+   * presets the next time it is walked into. Copied deliberately for BoE;
+   * Exile III's save keeps the label, and `resumeLoadedGame` puts it back
+   * under the scenario flag `reloaded-town` = `exile3` (DIVERGENCES.md #68).
    */
   monstWhichTown = 200;
   /**

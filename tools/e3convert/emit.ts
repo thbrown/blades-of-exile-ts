@@ -914,6 +914,7 @@ function scenarioXml(
         <alchemy>exile3</alchemy>
         <balm>exile3</balm>
         <monster-sightings>exile3</monster-sightings>
+        <reloaded-town>exile3</reloaded-town>
         <hostile-movers>${E3_HOSTILE_MOVERS}</hostile-movers>
         <town-timers>repeat</town-timers>
         <inn>exile3</inn>
