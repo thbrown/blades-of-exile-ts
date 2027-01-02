@@ -1,0 +1,3 @@
+import { PlayerAgent, Spell, Skill, Status } from '../player'; void Spell; void Skill;
+export default { from: '219-souls', async run(g: PlayerAgent) {
+g.quiet=true; g.strict=true; g.noExit.add(36); g.noExit.add(35); const at=()=>g.townNum+JSON.stringify(g.at); const LO={} as any; const to=async(id:number,t:number)=>{ for (let k=0;k<6&&g.townNum!==t;k++) { const s=g.spot(id); g.clearAnswers(); g.answer(/climb|up|down|yes/i); await g.go(s.x,s.y,LO).catch((e:any)=>{ if (/killed|lost/.test(String(e))) throw e; g.say(id+' '+String(e).slice(0,140)); }); if (g.townNum!==t) await g.heal(0.7); } g.clearAnswers(); if (g.townNum!==t) g.fail('no stair '+id+' '+at()); g.say('now '+at()+g.status()); }; await g.heal(0.9); await to(15,35); g.say('ok');} };

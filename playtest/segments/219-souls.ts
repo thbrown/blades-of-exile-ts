@@ -1,0 +1,4 @@
+import { PlayerAgent, Spell, Skill, Status } from '../player'; void Spell; void Skill;
+export default { from: '218-freed', async run(g: PlayerAgent) {
+g.quiet=true; g.strict=true; g.noExit.add(36); g.noExit.add(35); const at=()=>g.townNum+JSON.stringify(g.at); const to=async(id:number)=>{ const s=g.spot(id); for (let k=0;k<5&&(g.at.x!==s.x||g.at.y!==s.y);k++) { await g.go(s.x,s.y).catch((e:any)=>{ if (/killed|lost/.test(String(e))) throw e; g.say(id+' '+String(e).slice(0,140)); }); await g.heal(0.7); } }; await to(8); g.say('souls '+at()+' left '+g.town.monsters.filter(m=>m.isAlive&&/Crystal Soul/.test(m.getName())).length+g.full.slice(-2).join('/')); const c=g.spot(2); await g.look(c.x,c.y).catch((e:any)=>g.say('case '+e)); g.say('spec '+[...g.party.specItems].join()+at()+g.status()); if (g.party.specItems.size<14) g.say('size '+g.party.specItems.size);
+} };

@@ -1,0 +1,4 @@
+import { PlayerAgent, Spell, Skill, Status } from '../player'; void Spell; void Skill;
+export default { from: '221-under', async run(g: PlayerAgent) {
+g.quiet=true; g.strict=true; g.noExit.delete(36); g.noExit.delete(35); const at=()=>g.townNum+JSON.stringify(g.at); await g.go(5,32); for (let k=0;k<6&&!g.outdoors;k++) await g.keys('W1'); g.say('out '+g.outdoors+at()+g.status()); if (!g.outdoors) g.fail('not out '+at()); for (let k=0;k<4&&g.fitness()<0.97&&g.party.food>25;k++) await g.camp(); g.say('camped '+at()+g.status()); const A=g as any; const sc=A.univ.scenario; let s=''; for (let y=24;y<66;y++) { s+='\nM'+y+' '; for (let x=48;x<92;x++) { const t=sc.outdoors[Math.floor(x/48)][Math.floor(y/48)].terrain[x%48][y%48]; const T=sc.terTypes[t]; s+=x===79&&y===31?'F':t===0x4b?'~':T.blockage===0?'.':T.flyOver?'^':'#'; } } g.say(s);
+} };

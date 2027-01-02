@@ -3958,5 +3958,141 @@
   },
   "deaths": [],
   "note": "[day 217] town 36 Under Keep of Tinraya (61,61) gold 6400 food 175"
+ },
+ {
+  "name": "215-dock",
+  "from": "214-rest",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "2fec9cd0ca9b",
+  "day": 218,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 21,
+   "spells": 16,
+   "kills": 4
+  },
+  "deaths": [],
+  "note": "[day 218] town 36 Under Keep of Tinraya (50,57) gold 6400 food 163"
+ },
+ {
+  "name": "216-river",
+  "from": "215-dock",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "0bebaa79cd16",
+  "day": 218,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 0,
+   "spells": 26,
+   "kills": 2
+  },
+  "deaths": [],
+  "note": "[day 218] town 36 Under Keep of Tinraya (28,13) gold 6400 food 163"
+ },
+ {
+  "name": "217-captured",
+  "from": "216-river",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "d8e10b554c5f",
+  "day": 218,
+  "stats": {
+   "fights": 2,
+   "rounds": 0,
+   "steps": 134,
+   "spells": 29,
+   "kills": 5
+  },
+  "deaths": [],
+  "note": "[day 218] town 36 Under Keep of Tinraya (40,61) gold 6400 food 151"
+ },
+ {
+  "name": "218-freed",
+  "from": "217-captured",
+  "seed": 2,
+  "attempts": 2,
+  "sha": "2cf520b784b0",
+  "day": 219,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 4,
+   "spells": 10,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 219] town 36 Under Keep of Tinraya (43,62) gold 6400 food 97"
+ },
+ {
+  "name": "219-souls",
+  "from": "218-freed",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "7742ece3d899",
+  "day": 219,
+  "stats": {
+   "fights": 2,
+   "rounds": 0,
+   "steps": 60,
+   "spells": 14,
+   "kills": 5
+  },
+  "deaths": [],
+  "note": "[day 219] town 36 Under Keep of Tinraya (24,62) gold 6482 food 97"
+ },
+ {
+  "name": "220-up",
+  "from": "219-souls",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "aa5026580fca",
+  "day": 219,
+  "stats": {
+   "fights": 3,
+   "rounds": 0,
+   "steps": 71,
+   "spells": 29,
+   "kills": 7
+  },
+  "deaths": [],
+  "note": "[day 219] town 35 Keep of Tinraya (16,26) gold 6862 food 105"
+ },
+ {
+  "name": "221-under",
+  "from": "220-up",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "e320c925c3d0",
+  "day": 220,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 21,
+   "spells": 30,
+   "kills": 9
+  },
+  "deaths": [],
+  "note": "[day 220] town 36 Under Keep of Tinraya (15,29) gold 6862 food 81"
+ },
+ {
+  "name": "222-out",
+  "from": "221-under",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "a26c77dd1bc3",
+  "day": 221,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 14,
+   "spells": 6,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 221] outdoors (72,63) gold 6862 food 75"
  }
 ]
