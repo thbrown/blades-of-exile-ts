@@ -1487,6 +1487,18 @@ of the four remembered ones. They are saved now, on `DORMANT` pages rather
 than `CREATURE` ones, which OBoE ignores. A save made before this has already
 lost them until its town is forgotten and entered afresh. No draws.
 
+### 67. A monster's maximum health on a load (2027-01-02)
+
+**DECIDED: the original's, in play; OBoE's in replays.** In a scenario with
+the difficulty adjustment, a town's monsters arrive with two to four times
+their species' health. OBoE's load assigns the species back over each creature
+(boe.fileio.cpp:73), maximum health included, so a strong party could save,
+load and wait, and its foes bled down to the plain figure. 1997 reads `c_town`
+whole (FILEIO.CPP:260), `m_health` with it. The port keeps the saved maximum
+(`resumeLoadedGame`); the replay harnesses pass `oboeMaxHealth`.
+
+Exile III has no such adjustment: see PROGRESS.md, 2027-01-02.
+
 ## Agreements worth recording
 
 The catalogue is not only for differences. When the two references **agree**

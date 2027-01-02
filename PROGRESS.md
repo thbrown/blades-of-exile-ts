@@ -16688,6 +16688,20 @@ about. The quest test had passed because `canReach(…, { boat: true })` takes
 open ground as passable; a new test rows the river move by move. Found by the
 headless play-through on day 217.
 
+### Exile III's monsters have their own health (2027-01-02)
+
+The converter set BoE's `adjust-difficulty`, so a strong party met monsters
+with up to three times their health that hit up to twice as hard. Exile III
+has no such rule. `FUN_1090_0000`, which fills in every monster, takes the
+table's health (`+0xc8`), halved in easy mode, and none of its six callers
+changes it. Only `FUN_1070_3a53` sums the party's levels, for two things:
+outdoor groups that run from a stronger party, and treasure. The flag is off.
+
+The same routine gives casters 8 spell points a level, and 16 from monster 177
+on; the port had BoE's 12 (`monster-sp`). And a load keeps a creature's saved
+maximum health (DIVERGENCES §67). Found by the headless play-through, whose
+foes shrank to a third after a reload.
+
 ### Play-test notes, ninth round (2026-10-06)
 
 The user's list, and what each turned out to be. Tests for the rules are in

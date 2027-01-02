@@ -1194,6 +1194,27 @@ describe.skipIf(!dir)('Exile 3 main quests', () => {
     });
   });
 
+  it("A strong party's monsters have the original's health and spell points, and keep them over a load", async () => {
+    // `FUN_1090_0000`: the table's health whatever the party's levels (half in
+    // easy mode), and 8 spell points a level, 16 for monsters 177 on.
+    const q = new QuestRunner(scen);
+    for (const pc of q.party.pcs) pc.level = 40;
+    expect(q.univ.difficultyAdjust()).toBe(1);
+    const check = (): void => {
+      for (const [town, name, health, sp] of [[73, /^Rakshasa$/, 125, 200], [60, /^Mind Crystal$/, 200, 240]] as const) {
+        if (q.townNum !== town) continue;
+        expect(q.creatures(name)[0], q.tail()).toMatchObject({ health, maxHealth: health, maxMp: sp });
+      }
+    };
+    for (const town of [73, 60]) { await q.enter(town); check(); q.session.resumeLoadedGame(); check(); }
+    expect([176, 177].map((n) => scen.scenMonsters[n]!.spPerLevel)).toEqual([8, 16]);
+    // A save from before, with the maximum tripled, comes right.
+    const crystal = q.creatures(/Mind Crystal/)[0]!;
+    crystal.maxHealth = 600;
+    q.session.resumeLoadedGame();
+    expect(crystal.maxHealth).toBe(200);
+  });
+
   describe('the golems', () => {
     /** The special items the chain turns on. */
     const ORB = 6, AMULET = 7, WAND = 8;

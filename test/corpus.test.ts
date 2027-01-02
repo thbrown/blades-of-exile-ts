@@ -155,7 +155,7 @@ async function play(path: string): Promise<Row> {
     session.startNewGame();
     seedLoadedReplay(univ.rng, replay);
     applySave(start.save, univ, { oboeIdleOnLoad: true });
-    session.resumeLoadedGame();
+    session.resumeLoadedGame({ oboeMaxHealth: true });
   }
   const startedAt = { ...univ.party.getLoc() };
 
@@ -295,7 +295,7 @@ async function play(path: string): Promise<Row> {
       const other = scenarioDirOf(readSavePreview(save).scenarioId);
       if (other !== start.scenarioId) throw new Error(`mid-run load of another scenario: ${other}`);
       applySave(save, univ, { oboeIdleOnLoad: true });
-      session.resumeLoadedGame();
+      session.resumeLoadedGame({ oboeMaxHealth: true });
     },
   });
 
