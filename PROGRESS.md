@@ -16666,6 +16666,14 @@ ENCOUNTER flake, below), `verify-saves`, `verify-party`.
   once four other towns are visited. Added to E3-CHECK-IN-ORIGINAL #29; the
   user will try `Q29.SAV`.
 
+### The headless play-through, days 189 to 203 (2027-01-02)
+
+The golems: Dalakros, four spires, the Tower of Shifting Floors and the Mind
+Crystal. No new converter bug. One inherited quirk worth a decision: loading a
+save resets each town monster's maximum health to its unscaled base, so a
+strong party's foes fall to a third (`playtest/findings/FINDINGS.md`, 5c).
+Left: the New Formello murders and the endgame.
+
 ### The headless play-through, days 166 to 189 (2027-01-01)
 
 The Concealed Tunnel, the Barrier Cavern, the Orb of Thralni and the Black

@@ -30,8 +30,10 @@ once was already fixed on 2026-10-10 (`castSpellOnSpace`).
 
 - Horses halve a journey: the whole of Valorim, north to south, takes a day. An
   inn costs 5 gold and restores everyone; a camp costs a day.
-- Creatures start above their lasting health and settle to about half of that
-  while the party waits in the same town.
+- Resist Magic halves fire and cold breath, but lasts about eight turns, and a
+  long wait burns it all off.
+- **Lure, don't charge.** In the golems' hall, step up until seen, run back to
+  the door and round the corner: 13 of 16 golems died there in one visit.
 - **Freeze, then kill.** Frozen creatures stay frozen for 1,000 turns. That took
   four Efreets (450 health) and two Drake Lords (1,500) without a scratch.
 - Nobody can aim magic at a target that stands in an antimagic field.
@@ -42,6 +44,20 @@ once was already fixed on 2026-10-10 (`castSpellOnSpace`).
 
 - Rakshasas (armour 20) take almost nothing from unblessed skill-20 fighters.
   Two stacked Major Blessings (+8 to each hit) and Wound kill one in a few rounds.
+
+## 5c. Quirk: saving and loading cuts a strong party's monsters to a third
+
+On a hard party (210+ levels) a town's monsters arrive with three times their
+base health. `resumeLoadedGame` (`session.ts`, `restock`) then resets each
+one's **maximum** to the base figure, and `increase_age` bleeds the extra off,
+a point at a time. So: save, load, wait, and a 375-health Rakshasa has 125.
+The port copies this from OBoE on purpose, and says so. I think the 1997 game
+kept the scaled maximum in its save, but I had no 1997 source here to check.
+
+Every stretch of this play-through starts from a load, so the party had the
+benefit of this wherever it stopped inside a town: the Rakshasas, and the Tower of
+Shifting Floors (the Mind Crystal had 200 health, not 600). The four spires
+were entered fresh, at full health.
 
 ## 5b. Bug: X's people never come to Fort Emergence (PR #11)
 
@@ -70,8 +86,12 @@ in PR #11. This play-through stays on the old scenario, and misses that lesson.
   then the vault's ambush fought from inside its one-wide door.
 
 Each stretch was retried from its save until it came off with nobody dead.
-Most took under five tries.
+Most took one or two; the Barrier Cavern took hundreds.
+- **The golems** (days 190-203): Dalakros fed, Zalifar, four spires, all three
+  floors of the tower, the Mind Crystal, and the reward. The Crystal took
+  about 220 tries over several plans; the winning plan took 82 from its save.
 
 ## 7. Not finished
 
-- The golems, the New Formello murders and the endgame.
+- The New Formello murders and the endgame.
+- The library on the tower's second floor (Divine Thud, Mindduel): skipped.

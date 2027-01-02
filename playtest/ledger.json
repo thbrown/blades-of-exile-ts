@@ -3601,5 +3601,39 @@
   "stats": {},
   "deaths": [],
   "note": ""
+ },
+ {
+  "name": "194-home",
+  "from": "193-mind",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "98dc91a10d7c",
+  "day": 202,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 1,
+   "spells": 1,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 202] outdoors (275,62) gold 9900 food 196"
+ },
+ {
+  "name": "195-reward",
+  "from": "194-home",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "973dd339057b",
+  "day": 203,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 427,
+   "spells": 3,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 203] town 21 Fort Emergence (49,17) gold 9585 food 172"
  }
 ]
