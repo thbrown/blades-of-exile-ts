@@ -1,0 +1,4 @@
+import { PlayerAgent, Spell, Skill, Status } from '../player'; void Spell; void Skill;
+export default { from: '231-walls', async run(g: PlayerAgent) {
+const A=g as any; g.quiet=true; g.strict=true; g.noExit.add(37); const at=()=>g.townNum+JSON.stringify(g.at); const rest=async(n=90)=>{ for (let k=0;k<n&&g.party.pcs.slice(3).some(p=>p.curSp<p.maxSp*0.93);k++) { await A.hand.wait(); await A.settle(); if (g.inFight||g.hostiles(9).length) { await g.fight(); } } await g.heal(0.95); await g.cure(); }; await rest(); g.say('rested '+at()+g.status()); for (const id of [1,2]) { const s=g.spot(id); await g.go(s.x,s.y).catch((e:any)=>{ if (/killed|lost/.test(String(e))) throw e; g.say(id+' '+e); }); await g.heal(0.8); } g.say('wall '+g.ter(23,32)+at()+g.status()); if (g.ter(23,32)!==0) g.fail('wall whole');
+} };

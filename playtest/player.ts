@@ -411,6 +411,7 @@ export class PlayerAgent {
   /** Deal with whatever can be seen: fights, then patches the party up. */
   async alert(): Promise<boolean> {
     if (this.session.mode === GameMode.COMBAT) { await this.fight(); return true; }
+    if (this.bail?.()) return false; // breaking off: don't start another
     if (this.outdoors || this.session.mode !== GameMode.TOWN || this.party.inBoat >= 0) return false; // no fighting afloat
     if (this.hostiles(9).some((m) => !(this.ignore?.test(m.getName())) && !(this.shunned(m) && dist(m.curLoc, this.party.townLoc) > 4) && (dist(m.curLoc, this.party.townLoc) <= 1 || this.reachable(m)))) { await this.fight(); return true; }
     return false;

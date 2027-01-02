@@ -1,0 +1,4 @@
+import { PlayerAgent, Spell, Skill, Status } from '../player'; void Spell; void Skill;
+export default { from: '237-raid', async run(g: PlayerAgent) {
+const A=g as any; g.quiet=true; g.strict=true; const at=()=>g.townNum+JSON.stringify(g.at); await g.toTown(37); g.noExit.add(37); g.say('left '+g.town.monsters.filter(m=>m.isAlive&&!m.isFriendly).map(m=>m.getName().replace('Vahnatai ','').slice(0,6)+m.curLoc.x+','+m.curLoc.y).join(' ')); const s=g.spot(16); const to=async(x:number,y:number)=>{ for (let k=0;k<8&&(g.at.x!==x||g.at.y!==y);k++) { await g.go(x,y).catch((e:any)=>{ if (/killed|lost/.test(String(e))) throw e; }); await g.heal(0.7); } }; await to(45,23); g.say('third '+at()+g.status().slice(0,0)+g.party.pcs.map(p=>p.curHealth+'/'+p.curSp).join(' ')); await to(s.x,s.y); g.say('runes '+g.ter(55,32)+at()+g.status()); if (g.ter(55,32)!==141) g.fail('shut '+at()+' #'+g.full.length);
+} };
