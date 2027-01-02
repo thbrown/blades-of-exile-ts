@@ -1,0 +1,5 @@
+import { PlayerAgent, Spell, Skill, Status } from '../player'; void Spell; void Skill;
+export default { from: '182-panel', async run(g: PlayerAgent) {
+const { beltTo } = await import('../belts'); g.quiet=true; g.strict=false; g.noExit.add(33); const at=()=>JSON.stringify(g.at); g.first=/Demon Golem/; for (let i=0;i<4;i++) g.answer(/^ok/i); const ok=(w:string)=>{ if (g.townNum!==33) g.fail(w+' town '+g.townNum); if (g.party.pcs.some(p=>p.mainStatus!==1)) g.fail('dead '+w+' at '+at()); }; const shut=(x:number,y:number)=>x>=28&&x<=40&&y>=26&&y<=36; const aw=()=>g.town.monsters.filter(m=>m.isAlive&&(m as any).active===2&&Math.max(Math.abs(m.curLoc.x-g.at.x),Math.abs(m.curLoc.y-g.at.y))<14).map(m=>m.getName()+m.curLoc.x+','+m.curLoc.y).join(' ');
+await beltTo(g,(x,y)=>x<=17&&y>=12&&y<=24,{run:()=>true,pick:3,heal:0.5,shut}); ok('leg A'); for (let k=0;k<6;k++) { if (g.hostiles(9).length) await g.fight(); else break; } ok('A fight'); await g.heal(0.9); g.say('leg A '+at()+g.status()+' near '+aw()); if (g.fitness()<0.6) g.fail('worn');
+} };

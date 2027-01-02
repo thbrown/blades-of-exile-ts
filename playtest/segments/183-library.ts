@@ -1,0 +1,5 @@
+import { PlayerAgent, Spell, Skill, Status } from '../player'; void Spell; void Skill;
+export default { from: '182-panel', async run(g: PlayerAgent) {
+const { beltTo } = await import('../belts'); g.quiet=true; g.strict=false; const at=()=>JSON.stringify(g.at); g.first=/Demon Golem/; for (let i=0;i<4;i++) g.answer(/^ok/i); const ok=(w:string)=>{ if (g.townNum!==33) g.fail(w+' town '+g.townNum); if (g.party.pcs.some(p=>p.mainStatus!==1)) g.fail('dead '+w+' at '+at()); };
+await beltTo(g,(x,y)=>Math.max(Math.abs(x-6),Math.abs(y-54))<=1,{run:()=>true,pick:3,heal:0.5,shut:(x,y)=>x>=28&&x<=40&&y>=26&&y<=36}); ok('library'); g.say('library '+at()+g.status()); g.clearAnswers(); g.answer(/read|yes|ok/i,/read|yes|ok/i); g.quiet=false; await g.look(6,54).catch((e:any)=>g.say('a '+e)); await g.look(6,57).catch((e:any)=>g.say('b '+e)); g.quiet=true; g.clearAnswers(); g.say('thud '+g.party.pcs.map(p=>Number(p.priestSpells[Spell.DIVINE_THUD-100])).join('')+' duel '+g.party.pcs.map(p=>Number(p.mageSpells[Spell.MINDDUEL])).join('')); ok('read'); if (!g.party.pcs.some(p=>p.priestSpells[Spell.DIVINE_THUD-100])) g.say('NO THUD');
+} };
