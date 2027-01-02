@@ -4728,8 +4728,8 @@
   "name": "259-rak7",
   "from": "258-rak6",
   "seed": 1,
-  "attempts": 1,
-  "sha": "94342e7801ad",
+  "attempts": 2,
+  "sha": "81cb19ce3d6b",
   "day": 249,
   "stats": {
    "fights": 1,
@@ -4740,5 +4740,22 @@
   },
   "deaths": [],
   "note": "[day 249] town 38 Keep of Rentar-Ihrno (62,59) gold 14020 food 0"
+ },
+ {
+  "name": "260-lever29",
+  "from": "259-rak7",
+  "seed": 3,
+  "attempts": 3,
+  "sha": "22a948400a1f",
+  "day": 249,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 6,
+   "spells": 7,
+   "kills": 1
+  },
+  "deaths": [],
+  "note": "[day 249] town 38 Keep of Rentar-Ihrno (62,59) gold 14143 food 0"
  }
 ]
