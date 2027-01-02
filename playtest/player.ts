@@ -905,6 +905,8 @@ export class PlayerAgent {
   /** Spend spell points on wounds, poison and disease. */
   async heal(frac = 0.75, reserve = 0): Promise<void> {
     for (let n = 0; n < 60; n++) {
+      // Nobody casts from inside an antimagic field.
+      if (this.session.inTown && this.town.hasField(this.at.x, this.at.y, FieldType.FIELD_ANTIMAGIC)) return;
       const pcs = this.party.pcs; const live = pcs.map((p, i) => ({ p, i })).filter((v) => v.p.mainStatus === MainStatus.ALIVE);
       const c = (s: Spell) => live.filter((v) => pcCanCastSpell(this.session, v.p, s) && v.p.curSp - (SPELLS[s]!.cost ?? 0) >= reserve).sort((a, b) => b.p.curSp - a.p.curSp)[0]?.i ?? -1;
       const sick = live.find((v) => (v.p.status[Status.POISON] ?? 0) > 0);
@@ -1195,6 +1197,12 @@ export class PlayerAgent {
   private fragile(m: Creature): boolean { return !!this.splits?.test(m.getName()); }
   /** Against casters: fight from inside an antimagic field, where no spell can be aimed at us. */
   shield = false;
+  /**
+   * A spellcaster to cage: no monster with magic may step into an antimagic field
+   * (`monst_check_one_special_terrain`), so a cloud on top of one leaves it unable to cast or to
+   * move, and shuts its friends out. The casters stay outside to keep the cloud up.
+   */
+  cage: Creature | null = null;
   /** Save the casters' strength until at least this many foes are close (or somebody is badly hurt). */
   thrift = 0;
   /** Give the stretch up as soon as anybody dies, rather than find out at its end. */
@@ -1214,6 +1222,27 @@ export class PlayerAgent {
     const can = (sp: Spell) => pcCanCastSpell(s, pc, sp) && pc.ap >= 1;
     const sees = (m: Creature) => s.canSeeLight(me, m.curLoc) < 5;
     const adj = vis.filter((m) => this.adjacent(me, m) && !this.fragile(m));
+    if (this.cage?.isAlive) {
+      const t = this.cage; const inField = (l: Location) => this.town.hasField(l.x, l.y, FieldType.FIELD_ANTIMAGIC); const d = dist(me, t.curLoc);
+      if (this.casts(pc)) {
+        const front = this.party.pcs.filter((p) => p !== pc && !this.casts(p) && p.mainStatus === MainStatus.ALIVE && dist(p.combatPos, t.curLoc) <= 2);
+        const thin = [-1, 0, 1].some((a) => [-1, 0, 1].some((e) => { const q = { x: t.curLoc.x + a, y: t.curLoc.y + e }; return this.town.isOnMap(q.x, q.y) && !s.isBlocked(q) && !inField(q); }));
+        if (!inField(me) && (!inField(t.curLoc) || thin || front.some((p) => !inField(p.combatPos))) && d <= 8 && sees(t) && can(Spell.ANTIMAGIC)) return this.combatCast(Spell.ANTIMAGIC, [{ ...t.curLoc }]);
+        if (inField(me) || d < 3) {
+          const back = this.combatPath(me, (x, y) => !inField({ x, y }) && dist({ x, y }, t.curLoc) >= 3 && dist({ x, y }, t.curLoc) <= 6 && !s.isBlocked({ x, y }) && !this.party.pcs.some((p) => p !== pc && p.mainStatus === MainStatus.ALIVE && p.combatPos.x === x && p.combatPos.y === y));
+          if (back?.length && back.length < 8 && await this.hand.combatMove(back[0]!)) return;
+        }
+        const hurt = this.party.pcs.map((p, i) => ({ p, i })).filter((v) => v.p.mainStatus === MainStatus.ALIVE && v.p.curHealth < v.p.maxHealth * 0.6 && !inField(v.p.combatPos)).sort((x, y) => x.p.curHealth - y.p.curHealth)[0];
+        if (hurt) for (const sp of [Spell.HEAL_MAJOR, Spell.HEAL]) if (can(sp)) return this.combatCast(sp, undefined, hurt.i);
+        if (this.party.pcs.filter((p) => !this.casts(p)).some((p) => (p.status[Status.BLESS_CURSE] ?? 0) < 3) && pc.curSp > 30 && can(Spell.BLESS_MAJOR)) return this.combatCast(Spell.BLESS_MAJOR);
+        await this.hand.parry(); return;
+      }
+      if (this.adjacent(me, t)) { await this.hand.combatMove(this.nearPart(me, t)); return; }
+      if (adj.length) { await this.hand.combatMove(this.nearPart(me, adj[0]!)); return; }
+      const p = this.combatPath(me, (x, y) => x === t.curLoc.x && y === t.curLoc.y); if (p?.length && p.length < 12 && await this.hand.combatMove(p[0]!)) return;
+      if (pc.ap >= 3 && sees(t) && pc.items.some((it, i) => pc.equip[i] && it.variety === ItemType.CROSSBOW) && pc.items.some((it, i) => pc.equip[i] && it.variety === ItemType.BOLTS) && this.hand.handleMissile()) { await this.hand.fireMissileAt(t.curLoc); return; }
+      await this.hand.parry(); return;
+    }
     if (this.shield && vis.some((m) => m.mon.mu > 0 || m.mon.cl > 0)) {
       const inField = (l: Location) => this.town.hasField(l.x, l.y, FieldType.FIELD_ANTIMAGIC); const us = this.party.pcs.filter((p) => p.mainStatus === MainStatus.ALIVE); const covered = us.filter((p) => inField(p.combatPos)).length;
       if (!inField(me) && covered < Math.ceil(us.length * 0.67) && can(Spell.ANTIMAGIC)) {

@@ -4604,5 +4604,22 @@
   },
   "deaths": [],
   "note": "[day 244] town 38 Keep of Rentar-Ihrno (62,59) gold 13525 food 0"
+ },
+ {
+  "name": "253-lever28",
+  "from": "252-rak1",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "b1555e554511",
+  "day": 244,
+  "stats": {
+   "fights": 2,
+   "rounds": 0,
+   "steps": 0,
+   "spells": 15,
+   "kills": 16
+  },
+  "deaths": [],
+  "note": "[day 244] town 64 Keep of Rentar-Ihrno (L2) (45,28) gold 13645 food 0"
  }
 ]
