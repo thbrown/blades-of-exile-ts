@@ -390,7 +390,7 @@ export class PlayerAgent {
 
   hostiles(range = 12): Creature[] {
     if (!this.univ.town) return [];
-    return this.town.monsters.filter((m) => m.isAlive && !m.isFriendly && dist(m.curLoc, this.fightAt()) <= range && this.session.partyCanSeeMonst(m) && !(this.leaveFrozen && this.frozen(m)) && (!this.outOfReach.has(m) || dist(m.curLoc, this.fightAt()) <= 2));
+    return this.town.monsters.filter((m) => m.isAlive && !m.isFriendly && dist(m.curLoc, this.fightAt()) <= range && this.session.partyCanSeeMonst(m) && !this.fragile(m) && !(this.leaveFrozen && this.frozen(m)) && (!this.outOfReach.has(m) || dist(m.curLoc, this.fightAt()) <= 2));
   }
   private fightAt(): Location { return isCombat(this.session.mode) ? this.univ.currentPc.combatPos : this.party.townLoc; }
 
@@ -709,6 +709,7 @@ export class PlayerAgent {
     return this.party.gold - g;
   }
   useful(it: Item): boolean {
+    if (/^(iron|steel|magic) bolts/i.test(it.fullName)) return true;
     if (/skill ring|charm|bolts|paralysis|doom|choking|poison|cursed|strength p|scroll: flame|slow|sapphire|diamond|ruby|emerald|\bgem|iron bar|torch|necklace$|goblet|gold bar|silver/i.test(it.fullName)) return false;
     return [ItemType.POTION, ItemType.SCROLL, ItemType.WAND, ItemType.SPECIAL, ItemType.QUEST, ItemType.ARROW, ItemType.BOLTS, ItemType.NON_USE_OBJECT, ItemType.FOOD].includes(it.variety) || /pick|balm|key|amulet|horn|orb\b|herb/i.test(it.fullName);
   }
@@ -732,8 +733,10 @@ export class PlayerAgent {
       const S = Skill;
       if (i <= 2) {
         const w = i === 0 ? S.EDGED_WEAPONS : i === 1 ? S.POLE_WEAPONS : S.ARCHERY;
-        this.train(i, [[w, Math.min(20, 6 + t(L / 2))], [S.MAX_HP, 16 + L * 8], [i === 2 ? S.DEXTERITY : S.STRENGTH, Math.min(20, 8 + t(L / 2))], [S.DEFENSE, t(L / 3)], [S.DEXTERITY, 6 + t(L / 4)], [S.MAX_HP, 22 + L * 11]]);
+        this.train(i, [[w, Math.min(20, 6 + t(L / 2))], [S.MAX_HP, 16 + L * 8], [S.DEXTERITY, Math.min(20, 8 + t(L / 2))], [i === 2 ? S.DEXTERITY : S.STRENGTH, Math.min(20, 8 + t(L / 2))], [S.DEFENSE, t(L / 3)], [S.DEXTERITY, 6 + t(L / 4)], [S.MAX_HP, 22 + L * 11]]);
       } else {
+        // Two levels of priesthood bring the mages Wound, the one spell nothing resists.
+        if (i !== 5 && L >= 40 && (p.skills[S.PRIEST_SPELLS] ?? 0) < 2) { if (p.skillPts >= 5 && this.party.gold > 300) this.train(i, [[S.PRIEST_SPELLS, 2]]); if ((p.skills[S.PRIEST_SPELLS] ?? 0) < 2) continue; }
         { const k = i === 5 ? S.PRIEST_SPELLS : S.MAGE_SPELLS; const want = Math.min(7, t(L / 2)); if (L >= 9 && (p.skills[k] ?? 0) < want && this.party.gold > 300) { if (p.skillPts < 6) continue; this.train(i, [[k, want]]); } }
         this.train(i, [[S.MAX_HP, 14 + L * (L > 20 ? 3 : 5)], [S.INTELLIGENCE, Math.min(20, 6 + t(L / 2))], [S.MAX_SP, 18 + L * 4]]);
         const m = i === 5 ? S.PRIEST_SPELLS : S.MAGE_SPELLS; const goal = Math.min(7, 2 + t((L + 1) / 2));
@@ -977,6 +980,9 @@ export class PlayerAgent {
     for (let n = 0; n < tries && up(); n++) { const by = [3, 4].find((c) => this.party.pcs[c]!.mainStatus === MainStatus.ALIVE && this.party.pcs[c]!.curSp >= 6); if (by === undefined) { await this.hand.wait(); await this.settle(); await this.alert(); } else await this.cast(by, Spell.DISPEL_BARRIER, { x, y }); }
     if (up()) this.fail(`the barrier at (${x},${y}) holds`);
   }
+  seesThrough(x: number, y: number): boolean { return this.univ.terrainType(this.ter(x, y)).blockage === 0; }
+  /** Whether the ground itself lets the party stand at (x, y), whatever lies on it. */
+  terrainFree(x: number, y: number): boolean { return this.univ.terrainType(this.ter(x, y)).blockage < 2; }
   /** One move, without stopping to fight whatever is about. */
   async step(d: string): Promise<void> { const q = DIRS.find((v) => Direction[v[2]] === d); if (!q) this.fail(`no direction ${d}`); await this.hand.move(q[2]); await this.settle(); }
   /** One long wait in town (the W key), standing up to whatever comes. */
@@ -1081,7 +1087,7 @@ export class PlayerAgent {
     while (s.mode === GameMode.COMBAT) {
       if (++acts > 3000) throw new Stuck(`endless fight with ${[...foes.keys()].join(', ')}`);
       const all = this.town.monsters.filter((m) => m.isAlive && !m.isFriendly);
-      const vis = arena ? all : all.filter((m) => this.party.pcs.some((p) => p.mainStatus === MainStatus.ALIVE && dist(p.combatPos, m.curLoc) <= 12 && s.canSeeLight(p.combatPos, m.curLoc) < 5 && s.partyCanSeeMonst(m))).filter((m) => !(this.leaveFrozen && this.frozen(m)));
+      const vis = arena ? all : all.filter((m) => this.party.pcs.some((p) => p.mainStatus === MainStatus.ALIVE && dist(p.combatPos, m.curLoc) <= 12 && s.canSeeLight(p.combatPos, m.curLoc) < 5 && s.partyCanSeeMonst(m))).filter((m) => !this.fragile(m) && !(this.leaveFrozen && this.frozen(m)));
       for (const m of vis) if (!seen.has(m)) { seen.add(m); foes.set(m.getName(), (foes.get(m.getName()) ?? 0) + 1); }
       if (!vis.length) {
         idle++;
@@ -1181,6 +1187,9 @@ export class PlayerAgent {
   rich = false;
   /** Strike at once: no blessing first. */
   noBless = false;
+  /** What must not be wounded (it splits): freeze it, or leave it be. */
+  splits: RegExp | null = null;
+  private fragile(m: Creature): boolean { return !!this.splits?.test(m.getName()); }
   /** Against casters: fight from inside an antimagic field, where no spell can be aimed at us. */
   shield = false;
   /** Save the casters' strength until at least this many foes are close (or somebody is badly hurt). */
@@ -1196,7 +1205,7 @@ export class PlayerAgent {
     if (pc.mainStatus !== MainStatus.ALIVE) { await this.hand.parry(); return; }
     const can = (sp: Spell) => pcCanCastSpell(s, pc, sp) && pc.ap >= 1;
     const sees = (m: Creature) => s.canSeeLight(me, m.curLoc) < 5;
-    const adj = vis.filter((m) => this.adjacent(me, m));
+    const adj = vis.filter((m) => this.adjacent(me, m) && !this.fragile(m));
     if (this.shield && vis.some((m) => m.mon.mu > 0 || m.mon.cl > 0)) {
       const inField = (l: Location) => this.town.hasField(l.x, l.y, FieldType.FIELD_ANTIMAGIC); const us = this.party.pcs.filter((p) => p.mainStatus === MainStatus.ALIVE); const covered = us.filter((p) => inField(p.combatPos)).length;
       if (!inField(me) && covered < Math.ceil(us.length * 0.67) && can(Spell.ANTIMAGIC)) {
@@ -1223,7 +1232,9 @@ export class PlayerAgent {
     }
     // Haste and blessings in a real fight.
     if (!this.noBless && dng > 0.22 && can(Spell.BLESS_MAJOR) && !(this.thrift > 0 && vis.filter((m) => !this.frozen(m)).length < this.thrift)) {
-      const plain = this.party.pcs.filter((p) => p.mainStatus === MainStatus.ALIVE && ((p.status[Status.BLESS_CURSE] ?? 0) <= 1 || (p.status[Status.HASTE_SLOW] ?? 0) <= 0)).length;
+      // It stacks: 5% to hit and a point of damage a level, up to eight; twice is worth it in a hard fight.
+      const enough = dng > 0.35 ? 4 : 1;
+      const plain = this.party.pcs.filter((p) => p.mainStatus === MainStatus.ALIVE && ((p.status[Status.BLESS_CURSE] ?? 0) <= enough || (p.status[Status.HASTE_SLOW] ?? 0) <= 0)).length;
       if (plain >= 3) return this.combatCast(Spell.BLESS_MAJOR);
     }
     if (!this.noBless && dng > 0.4) {
@@ -1240,7 +1251,7 @@ export class PlayerAgent {
     const bow = pc.items.some((it, i) => pc.equip[i] && (it.variety === ItemType.BOW || it.variety === ItemType.CROSSBOW)) && pc.items.some((it, i) => pc.equip[i] && (it.variety === ItemType.ARROW || it.variety === ItemType.BOLTS));
     const thrown = pc.items.some((it, i) => pc.equip[i] && (it.variety === ItemType.THROWN_MISSILE || it.variety === ItemType.MISSILE_NO_AMMO));
     if ((bow || thrown) && !adj.length && pc.ap >= (bow ? 3 : 2)) {
-      const t = vis.filter((m) => sees(m) && dist(me, m.curLoc) <= (bow ? 11 : 7)).sort((a, b) => Number(this.magic(b)) - Number(this.magic(a)) || a.health - b.health || dist(me, a.curLoc) - dist(me, b.curLoc))[0];
+      const t = vis.filter((m) => sees(m) && !this.fragile(m) && dist(me, m.curLoc) <= (bow ? 11 : 7)).sort((a, b) => Number(this.magic(b)) - Number(this.magic(a)) || a.health - b.health || dist(me, a.curLoc) - dist(me, b.curLoc))[0];
       if (t && this.hand.handleMissile()) { await this.hand.fireMissileAt(t.curLoc); return; }
     }
     if (adj.length) { const t = adj.sort((a, b) => Number(this.magic(b)) - Number(this.magic(a)) || a.health - b.health)[0]!; if (pc.ap >= 1) { await this.hand.combatMove(this.nearPart(me, t)); return; } }
@@ -1250,7 +1261,7 @@ export class PlayerAgent {
     if (this.holdTurns < 24 && nearest > 3 && dng > 0.45 && guns && !this.casts(pc)) { this.holdTurns += nearest <= 2 ? 0.3 : 1; await this.hand.parry(); return; }
     const soft = this.casts(pc) || (bow && !thrown);
     if (!soft || (dng < 0.35 && !low.some((l) => l.p === pc)) || vis.length === 0) {
-      const goal = (x: number, y: number) => { const m = this.town.monsterAt({ x, y }); return !!m && m.isAlive && !m.isFriendly && vis.includes(m); };
+      const goal = (x: number, y: number) => { const m = this.town.monsterAt({ x, y }); return !!m && m.isAlive && !m.isFriendly && vis.includes(m) && !this.fragile(m); };
       const p = this.combatPath(me, goal); if (p?.length && p.length < 30) { await this.hand.combatMove(p[0]!); return; }
     }
     // No line, nothing to reach: a caster without a view moves up, or everyone digs in.
@@ -1274,6 +1285,7 @@ export class PlayerAgent {
     if (!best) return false; const ap = pc.ap; await this.hand.combatMove(best); return pc.ap < ap;
   }
   /** Spell casters, who summon and curse for as long as they stand. */
+  isFrozen(m: Creature): boolean { return this.frozen(m); }
   private frozen(m: Creature): boolean { return (m.status[Status.PARALYZED] ?? 0) > 2 || (m.status[Status.ASLEEP] ?? 0) > 2; }
   /** The chance a paralysis takes (`Creature.sleep`'s own sum). */
   private freezeOdds(m: Creature): number {
@@ -1294,7 +1306,7 @@ export class PlayerAgent {
     const cand: { sp: Spell; at?: Location[]; v: number }[] = [];
     const can = (sp: Spell) => pcCanCastSpell(s, pc, sp); const L = this.avg();
     // Casters and the strong are worth killing first.
-    const eff = (d: number, m: Creature) => Math.min(d, m.health + 4) * (this.frozen(m) ? 0.3 : 1) * (this.magic(m) ? 4 : 1) * (m.mon.level > L * 1.5 + 2 ? 1.4 : 1);
+    const eff = (d: number, m: Creature) => this.fragile(m) ? -40 : Math.min(d, m.health + 4) * (this.frozen(m) ? 0.3 : 1) * (this.magic(m) ? 4 : 1) * (m.mon.level > L * 1.5 + 2 ? 1.4 : 1);
     const area = (sp: Spell, r: number, dmg: number, type: 'fire' | 'cold' | 'magic') => {
       if (!can(sp)) return; const rng = SPELLS[sp]!.range ?? 8; let best = { v: 0, at: me };
       for (const m of vis) for (const [dx, dy] of [[0, 0], ...DIRS.map((d) => [d[0], d[1]])] as [number, number][]) {
@@ -1317,7 +1329,7 @@ export class PlayerAgent {
     one(Spell.SPARK, 5, 'magic'); one(Spell.FLAME, Math.min(10, 1 + Math.trunc(lvl / 3) + b) * 3.5, 'fire'); one(Spell.ICE_BOLT, Math.min(20, lvl + b) * 2.5, 'cold');
     one(Spell.WOUND, Math.min(7, 2 + b + Math.trunc(lvl / 2)) * 2.5, 'none'); one(Spell.KILL, 55 + lvl * 2, 'magic', (m) => m.health > 25);
     const multi = (sp: Spell, n: number, dmg: number, type: 'fire' | 'cold' | 'magic') => {
-      if (!can(sp) || n < 1) return; const ts = vis.filter((m) => sees(m) && dist(me, m.curLoc) <= (SPELLS[sp]!.range ?? 8)).sort((a, c) => a.health - c.health).slice(0, n); if (!ts.length) return;
+      if (!can(sp) || n < 1) return; const ts = vis.filter((m) => sees(m) && !this.fragile(m) && dist(me, m.curLoc) <= (SPELLS[sp]!.range ?? 8)).sort((a, c) => a.health - c.health).slice(0, n); if (!ts.length) return;
       cand.push({ sp, at: ts.map((m) => m.curLoc), v: ts.reduce((a, m) => a + eff(dmg * res(m, type), m), 0) / (1 + (1 - dng) * (SPELLS[sp]!.cost ?? 0) * 0.35) });
     };
     const t = Math.trunc; multi(Spell.ARROWS_DEATH, Math.max(1, t(lvl / 8) + t(b / 3)), 15 + lvl + 3 * b, 'magic'); multi(Spell.SMITE, Math.max(1, Math.min(8, t(lvl / 4) + t(b / 2))), 6, 'cold');
@@ -1325,6 +1337,10 @@ export class PlayerAgent {
       const ts = vis.filter((m) => sees(m) && !this.frozen(m) && m.summonTime === 0 && dist(me, m.curLoc) <= 8 && m.health > 25).map((m) => ({ m, v: this.freezeOdds(m) * Math.min(160, m.health + 20) * (this.magic(m) ? 2.5 : 1) * (this.breathes(m) ? 1.5 : 1) }))
         .filter((t) => t.v > 12).sort((a, c) => c.v - a.v).slice(0, Math.max(1, t(lvl / 8) + t(b / 3)));
       if (ts.length) cand.push({ sp: Spell.PARALYZE, at: ts.map((t) => t.m.curLoc), v: (this.leaveFrozen ? 3 : 1) * ts.reduce((a, t) => a + t.v, 0) / (1 + (1 - dng) * 7 * 0.15) });
+    }
+    if (can(Spell.CURSE) && dng > 0.3) {
+      const ts = vis.filter((m) => sees(m) && m.summonTime === 0 && m.health > 150 && (m.status[Status.BLESS_CURSE] ?? 0) > -4 && ((m.mon.resist as unknown as Record<number, number>)[DamageType.MAGIC] ?? 100) > 0 && dist(me, m.curLoc) <= (SPELLS[Spell.CURSE]!.range ?? 8)).slice(0, 1);
+      if (ts.length) cand.push({ sp: Spell.CURSE, at: ts.map((m) => m.curLoc), v: 22 });
     }
     if (can(Spell.PARALYSIS_MASS)) {
       const ts = vis.filter((m) => sees(m) && !this.frozen(m) && m.summonTime === 0 && dist(me, m.curLoc) <= 8 && m.health > 25);

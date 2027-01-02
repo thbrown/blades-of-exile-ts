@@ -1,0 +1,4 @@
+import { PlayerAgent, Spell, Skill, Status } from '../player'; void Spell; void Skill;
+export default { from: '146-orb', async run(g: PlayerAgent) {
+g.quiet=true; g.strict=true; g.noExit.add(49); const at=()=>JSON.stringify(g.at); const LO={locked:true,spots:true} as any; for (let k=0;k<5&&g.fitness()<0.93;k++) { await g.sit(0.97,40); await g.heal(0.9); await g.cure(); } const P=g.spot(12); await g.go(P.x,P.y-1,{...LO}).catch(()=>0); if (Math.abs(g.at.y-P.y)>1) await g.go(P.x,P.y+1,LO); g.say('beside '+at()+g.status()); g.answer(/yes/i); await g.go(P.x,P.y,LO).catch(e=>{ if (/killed|lost/.test(String(e))) throw e; }); g.clearAnswers(); g.say('tried '+at()+g.foes()); await g.alert(); for (let k=0;k<5&&g.fitness()<0.9;k++) { await g.sit(0.95,40); await g.heal(0.8); await g.cure(); } g.say(at()+g.status()); if (g.fitness()<0.7) g.fail('unfit');
+} };

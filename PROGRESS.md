@@ -16666,6 +16666,14 @@ ENCOUNTER flake, below), `verify-saves`, `verify-party`.
   once four other towns are visited. Added to E3-CHECK-IN-ORIGINAL #29; the
   user will try `Q29.SAV`.
 
+### The headless play-through, days 166 to 189 (2027-01-01)
+
+The Concealed Tunnel, the Barrier Cavern, the Orb of Thralni and the Black
+Halberd: every artifact quest is done. One converter bug (X and Solberg never
+reach Fort Emergence), fixed in PR #11. `run.ts replay 160-halberd --since
+63-supplies` replays all of it identically. Left: the golems, the New Formello
+murders and the endgame.
+
 ### The headless play-through, days 142 to 166 (2027-01-01)
 
 `playtest/` (README there) played on with the merged engine: the Ring of

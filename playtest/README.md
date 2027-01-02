@@ -34,11 +34,11 @@ A segment is a file exporting `{ from: '<save>', async run(g) { ... } }`.
 
 ## Where the game stands
 
-The main chain ends at `127-dorngas`: day 166, with four of the five artifact
-quests done and Grah-Hoth beaten. `128-remote` to `130-wait` go on from there
-to the Rakshasa Lair's door. See `findings/FINDINGS.md`.
+The main chain ends at `160-halberd`: day 189, with every artifact quest done,
+Grah-Hoth beaten and the Barrier Cavern's crystal smashed. (`128-remote` to
+`130-wait` are an early scouting trip, off the chain.) See `findings/FINDINGS.md`.
 
 Stretches up to `63-supplies` were recorded before PR #10, and replay exactly
 only on this branch's own base. The later ones replay on the merged engine:
 
-    npx vite-node playtest/run.ts replay 127-dorngas --since 63-supplies
+    npx vite-node playtest/run.ts replay 160-halberd --since 63-supplies

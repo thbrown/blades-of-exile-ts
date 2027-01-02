@@ -1,0 +1,5 @@
+import { PlayerAgent, Spell, Skill, Status } from '../player'; void Spell; void Skill;
+export default { from: '131-tunnel', async run(g: PlayerAgent) {
+const { plan, barrelsOf } = await import('../push'); g.quiet=true; g.strict=true; g.noExit.add(54); await g.heal(0.9); let cur:string|null=null; for (let n=0;n<900;n++) { const bs=barrelsOf(g); if (!bs.length) break; const ps=bs.map(b=>({b,m:plan(g,b)})).filter(v=>v.m).sort((a,b)=>a.m!.length-b.m!.length)[0]; if (!ps) g.fail('no plan for '+JSON.stringify(bs)+' from '+JSON.stringify(g.at)); const k=bs.length; for (const d of ps.m!) { const a={...g.at}; await g.step(d); if (g.at.x===a.x&&g.at.y===a.y) { await g.step(d); if (g.at.x===a.x&&g.at.y===a.y) { await g.alert(); break; } } if (await g.alert()) break; } if (barrelsOf(g).length<k) g.say('sunk, left '+(k-1)+g.status()); } if (barrelsOf(g).length) g.fail('left '+barrelsOf(g).length);
+await g.cure(); for (let k=0;k<4&&g.fitness()<0.9;k++) { await g.sit(0.95,40); await g.heal(0.8); } g.say(g.status()+g.foes());
+} };

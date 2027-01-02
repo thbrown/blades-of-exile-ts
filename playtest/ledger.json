@@ -2548,5 +2548,515 @@
   },
   "deaths": [],
   "note": "[day 167] town 73 Rakshasa Lair (18,36) gold 4887 food 141"
+ },
+ {
+  "name": "131-tunnel",
+  "from": "127-dorngas",
+  "seed": 1,
+  "attempts": 2,
+  "sha": "1a352f0d6294",
+  "day": 167,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 445,
+   "spells": 22,
+   "kills": 6
+  },
+  "deaths": [],
+  "note": "[day 167] town 54 Concealed Tunnel (43,43) gold 4887 food 135"
+ },
+ {
+  "name": "132-barrels",
+  "from": "131-tunnel",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "d8741732219f",
+  "day": 168,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 0,
+   "spells": 4,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 168] town 54 Concealed Tunnel (26,28) gold 4887 food 117"
+ },
+ {
+  "name": "133-walls",
+  "from": "132-barrels",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "25e70def7369",
+  "day": 168,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 20,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 168] town 54 Concealed Tunnel (40,6) gold 4887 food 117"
+ },
+ {
+  "name": "134-lever",
+  "from": "133-walls",
+  "seed": 5,
+  "attempts": 5,
+  "sha": "8353cfb1c3f0",
+  "day": 168,
+  "stats": {
+   "fights": 2,
+   "rounds": 0,
+   "steps": 0,
+   "spells": 23,
+   "kills": 26
+  },
+  "deaths": [],
+  "note": "[day 168] town 54 Concealed Tunnel (11,27) gold 4887 food 117"
+ },
+ {
+  "name": "135-reap",
+  "from": "134-lever",
+  "seed": 15,
+  "attempts": 15,
+  "sha": "d74336b5896c",
+  "day": 169,
+  "stats": {
+   "fights": 4,
+   "rounds": 0,
+   "steps": 12,
+   "spells": 137,
+   "kills": 33
+  },
+  "deaths": [],
+  "note": "[day 169] town 54 Concealed Tunnel (15,24) gold 5087 food 87"
+ },
+ {
+  "name": "136-stairs",
+  "from": "135-reap",
+  "seed": 1,
+  "attempts": 5,
+  "sha": "4a02625cc350",
+  "day": 170,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 0,
+   "spells": 75,
+   "kills": 4
+  },
+  "deaths": [],
+  "note": "[day 170] town 103 Barrier Cavern (26,17) gold 5087 food 63"
+ },
+ {
+  "name": "137-crystal",
+  "from": "136-stairs",
+  "seed": 18,
+  "attempts": 36,
+  "sha": "1fd16c3b91f4",
+  "day": 170,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 20,
+   "spells": 1,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 170] town 103 Barrier Cavern (6,15) gold 5087 food 63"
+ },
+ {
+  "name": "138-war",
+  "from": "137-crystal",
+  "seed": 50,
+  "attempts": 50,
+  "sha": "b1f6e9fbdd27",
+  "day": 170,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 19,
+   "spells": 14,
+   "kills": 27
+  },
+  "deaths": [],
+  "note": "[day 170] town 54 Concealed Tunnel (5,18) gold 5087 food 63"
+ },
+ {
+  "name": "139-home",
+  "from": "138-war",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "b3d5f614767b",
+  "day": 171,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 484,
+   "spells": 21,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 171] town 10 Sharimik (40,23) gold 4479 food 320"
+ },
+ {
+  "name": "140-report",
+  "from": "139-home",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "0dfa1a071355",
+  "day": 172,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 563,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 172] town 21 Fort Emergence (5,7) gold 4459 food 308"
+ },
+ {
+  "name": "141-portal",
+  "from": "140-report",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "d71eb6077d06",
+  "day": 172,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 210,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 172] town 134 Arrival Platform (20,22) gold 4459 food 296"
+ },
+ {
+  "name": "142-ambush",
+  "from": "141-portal",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "4ff35bf1c4cc",
+  "day": 173,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 48,
+   "spells": 51,
+   "kills": 37
+  },
+  "deaths": [],
+  "note": "[day 173] outdoors (381,292) gold 4663 food 293"
+ },
+ {
+  "name": "143-dock",
+  "from": "142-ambush",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "be21f1d7dfcb",
+  "day": 174,
+  "stats": {
+   "fights": 3,
+   "rounds": 0,
+   "steps": 105,
+   "spells": 86,
+   "kills": 34
+  },
+  "deaths": [],
+  "note": "[day 174] town 97 Subterranean Dock (9,18) gold 5057 food 257"
+ },
+ {
+  "name": "144-cult",
+  "from": "143-dock",
+  "seed": 1,
+  "attempts": 2,
+  "sha": "9ff3e424a428",
+  "day": 174,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 13,
+   "spells": 1,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 174] town 49 Cult of the Sacred Item (43,24) gold 5057 food 257"
+ },
+ {
+  "name": "145-key",
+  "from": "144-cult",
+  "seed": 5,
+  "attempts": 5,
+  "sha": "ef4ccc1c91f1",
+  "day": 179,
+  "stats": {
+   "fights": 50,
+   "rounds": 0,
+   "steps": 152,
+   "spells": 335,
+   "kills": 144
+  },
+  "deaths": [],
+  "note": "[day 179] town 49 Cult of the Sacred Item (33,38) gold 7139 food 200"
+ },
+ {
+  "name": "146-orb",
+  "from": "145-key",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "74ae221bef00",
+  "day": 182,
+  "stats": {
+   "fights": 32,
+   "rounds": 0,
+   "steps": 133,
+   "spells": 118,
+   "kills": 60
+  },
+  "deaths": [],
+  "note": "[day 182] town 49 Cult of the Sacred Item (18,35) gold 7902 food 141"
+ },
+ {
+  "name": "147-ambush",
+  "from": "146-orb",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "b463fd4c305f",
+  "day": 186,
+  "stats": {
+   "fights": 53,
+   "rounds": 0,
+   "steps": 146,
+   "spells": 163,
+   "kills": 142
+  },
+  "deaths": [],
+  "note": "[day 186] town 49 Cult of the Sacred Item (19,22) gold 10078 food 73"
+ },
+ {
+  "name": "148-home",
+  "from": "147-ambush",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "eaea3c7b2278",
+  "day": 186,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 161,
+   "spells": 0,
+   "kills": 5
+  },
+  "deaths": [],
+  "note": "[day 186] town 45 Bandit Hideout (31,4) gold 10092 food 73"
+ },
+ {
+  "name": "149-fort",
+  "from": "148-home",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "4f29bae19276",
+  "day": 186,
+  "stats": {
+   "fights": 2,
+   "rounds": 0,
+   "steps": 307,
+   "spells": 8,
+   "kills": 16
+  },
+  "deaths": [],
+  "note": "[day 186] town 21 Fort Emergence (46,15) gold 9952 food 67"
+ },
+ {
+  "name": "150-remote",
+  "from": "149-fort",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "3c58bd5afdbe",
+  "day": 187,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 502,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 187] town 72 Remote Cave (43,5) gold 9952 food 51"
+ },
+ {
+  "name": "151-lair",
+  "from": "150-remote",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "22b6d5e67aaf",
+  "day": 187,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 187,
+   "spells": 3,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 187] town 73 Rakshasa Lair (18,36) gold 9952 food 45"
+ },
+ {
+  "name": "152-wait",
+  "from": "151-lair",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "3452b633ed6c",
+  "day": 188,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 0,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 188] town 73 Rakshasa Lair (18,36) gold 9952 food 39"
+ },
+ {
+  "name": "153-hall",
+  "from": "152-wait",
+  "seed": 10,
+  "attempts": 10,
+  "sha": "d23a80eecc3e",
+  "day": 188,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 54,
+   "spells": 7,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 188] town 73 Rakshasa Lair (26,19) gold 9952 food 39"
+ },
+ {
+  "name": "154-plug",
+  "from": "153-hall",
+  "seed": 2,
+  "attempts": 2,
+  "sha": "64e8c60f2225",
+  "day": 188,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 19,
+   "spells": 9,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 188] town 73 Rakshasa Lair (34,16) gold 10081 food 39"
+ },
+ {
+  "name": "155-second",
+  "from": "154-plug",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "af3625161ecd",
+  "day": 188,
+  "stats": {
+   "fights": 2,
+   "rounds": 0,
+   "steps": 40,
+   "spells": 21,
+   "kills": 5
+  },
+  "deaths": [],
+  "note": "[day 188] town 73 Rakshasa Lair (23,18) gold 10219 food 39"
+ },
+ {
+  "name": "156-corridor",
+  "from": "155-second",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "a93013ff903a",
+  "day": 189,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 11,
+   "spells": 5,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 189] town 73 Rakshasa Lair (13,15) gold 10219 food 21"
+ },
+ {
+  "name": "157-ambush",
+  "from": "156-corridor",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "858b6640949a",
+  "day": 189,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 8,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 189] town 73 Rakshasa Lair (13,6) gold 10219 food 21"
+ },
+ {
+  "name": "158-vault",
+  "from": "157-ambush",
+  "seed": 2,
+  "attempts": 2,
+  "sha": "c5bb8fe72c7b",
+  "day": 189,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 6,
+   "spells": 1,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 189] town 73 Rakshasa Lair (13,2) gold 10219 food 21"
+ },
+ {
+  "name": "159-beaten",
+  "from": "158-vault",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "cf60b8a9b417",
+  "day": 189,
+  "stats": {
+   "fights": 3,
+   "rounds": 0,
+   "steps": 1,
+   "spells": 37,
+   "kills": 9
+  },
+  "deaths": [],
+  "note": "[day 189] town 73 Rakshasa Lair (14,2) gold 10385 food 15"
+ },
+ {
+  "name": "160-halberd",
+  "from": "159-beaten",
+  "seed": 2,
+  "attempts": 2,
+  "sha": "c52471a87c72",
+  "day": 189,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 2,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 189] town 73 Rakshasa Lair (12,2) gold 10385 food 15"
  }
 ]

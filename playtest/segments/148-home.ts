@@ -1,0 +1,4 @@
+import { PlayerAgent, Spell, Skill, Status } from '../player'; void Spell; void Skill;
+export default { from: '147-ambush', async run(g: PlayerAgent) {
+g.quiet=true; g.strict=true; g.noExit.add(49); const at=()=>JSON.stringify(g.at); const LO={locked:true,spots:true} as any; const P=g.spot(12), D=g.spot(22); for (let n=0;n<6&&(g.at.x!==D.x+0||g.at.y!==D.y);n++) { g.answer(/yes|push|press|activate|use/i); await g.go(D.x,D.y,LO).catch(e=>{ if (/killed|lost/.test(String(e))) throw e; g.say(String(e).slice(0,90)); }); } g.clearAnswers(); g.say('device '+at()+g.full.slice(-3).join('/')); await g.go(17,39,LO).catch(()=>0); g.answer(/yes/i); await g.go(P.x,P.y,LO).catch(e=>{ if (/killed|lost/.test(String(e))) throw e; }); g.clearAnswers(); g.say(g.townNum+at()); if (g.townNum===49) g.fail('still here '+g.townNum); g.say(g.status());
+} };

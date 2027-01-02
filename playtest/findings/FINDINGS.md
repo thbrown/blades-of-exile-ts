@@ -40,10 +40,14 @@ once was already fixed on 2026-10-10 (`castSpellOnSpace`).
 
 ## 5. Worth a look, not proven wrong
 
-- Rakshasas (armour 20) take almost nothing from skill-20 fighters or from the
-  Fury Crossbow with iron bolts. The code's armour sum agrees; the balance may surprise.
+- Rakshasas (armour 20) take almost nothing from unblessed skill-20 fighters.
+  Two stacked Major Blessings (+8 to each hit) and Wound kill one in a few rounds.
 
-No new port bug turned up between day 142 and day 167.
+## 5b. Bug: X's people never come to Fort Emergence (PR #11)
+
+Cutting Linda's gate never set event 4, which brings X and Solberg to the fort.
+So a party could not learn mage spells 0x32 and 0x34. The fix and its test are
+in PR #11. This play-through stays on the old scenario, and misses that lesson.
 
 ## 6. Played
 
@@ -58,10 +62,16 @@ No new port bug turned up between day 142 and day 167.
 - **Knowledge Brew**: the isles, the Monastery, the recipe, and the monks'
   ambush after it. Not brewed: that needs Alchemy 19.
 - **Pachtar's Plate**: both levels of the Lair of Drakos, and out.
+- **Concealed Tunnel and Barrier Cavern** (days 166-180): the barrels, the
+  moving walls, the crystal smashed. The run out took about 290 tries: the
+  Doomguards split when they are wounded, so the party must not fight them.
+- **Orb of Thralni**: the cult's island, by boat to its east shore.
+- **Black Halberd** (day 189): the two hall Rakshasas under stacked blessings,
+  then the vault's ambush fought from inside its one-wide door.
+
+Each stretch was retried from its save until it came off with nobody dead.
+Most took under five tries.
 
 ## 7. Not finished
 
-- **Black Halberd**: the Remote Cave is solved and the library crossed unseen,
-  but a Rakshasa fills the one-wide hall at (24,19). Only Wound hurts it, and
-  only Michael can cast that. Next: two Priest Spells levels for the two mages.
-- The Concealed Tunnel, the Barrier Cavern, the golems and the endgame.
+- The golems, the New Formello murders and the endgame.
