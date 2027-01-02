@@ -4094,5 +4094,90 @@
   },
   "deaths": [],
   "note": "[day 221] outdoors (72,63) gold 6862 food 75"
+ },
+ {
+  "name": "223-beasts1",
+  "from": "222-out",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "361b559aaf69",
+  "day": 221,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 0,
+   "spells": 8,
+   "kills": 16
+  },
+  "deaths": [],
+  "note": "[day 221] outdoors (69,61) gold 6862 food 75"
+ },
+ {
+  "name": "224-fallback",
+  "from": "223-beasts1",
+  "seed": 3,
+  "attempts": 3,
+  "sha": "3cadc3d3c8e8",
+  "day": 221,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 0,
+   "spells": 4,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 221] outdoors (72,63) gold 6862 food 57"
+ },
+ {
+  "name": "225-second",
+  "from": "224-fallback",
+  "seed": 2,
+  "attempts": 2,
+  "sha": "346f8b119996",
+  "day": 221,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 0,
+   "spells": 87,
+   "kills": 10
+  },
+  "deaths": [],
+  "note": "[day 221] outdoors (69,61) gold 6862 food 57"
+ },
+ {
+  "name": "226-fallback",
+  "from": "225-second",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "d3096793cc27",
+  "day": 222,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 0,
+   "spells": 53,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 222] outdoors (72,63) gold 6862 food 33"
+ },
+ {
+  "name": "227-third",
+  "from": "226-fallback",
+  "seed": 3,
+  "attempts": 3,
+  "sha": "ffa084606b12",
+  "day": 222,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 0,
+   "spells": 48,
+   "kills": 14
+  },
+  "deaths": [],
+  "note": "[day 222] outdoors (69,61) gold 6862 food 33"
  }
 ]

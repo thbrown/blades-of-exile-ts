@@ -1,0 +1,6 @@
+import { PlayerAgent, Spell, Skill, Status } from '../player'; void Spell; void Skill;
+export default { from: '226-fallback', async run(g: PlayerAgent) {
+const A=g as any; g.quiet=true; g.strict=true; g.first=/Demon Golem/; const at=()=>JSON.stringify(g.at); const grp=()=>A.party.outC.filter((o:any)=>o.exists&&Math.max(Math.abs(A.party.outdoorCorner.x*48+o.mLoc.x-g.at.x),Math.abs(A.party.outdoorCorner.y*48+o.mLoc.y-g.at.y))<12).map((o:any)=>(A.party.outdoorCorner.x*48+o.mLoc.x)+','+(A.party.outdoorCorner.y*48+o.mLoc.y)+':'+o.whatMonst.monst.filter((v:number)=>v).join('/')).join(' '); const ok=()=>{ if (g.party.pcs.some(p=>p.mainStatus!==1)) g.fail('dead '+at()); }; await g.heal(0.99); let fights=0;
+const step=async(d:number)=>{ for (let k=0;k<6;k++) { const a=at(); await A.hand.move(d); await A.settle(); if (g.inFight) { fights++; await g.fight(); ok(); await g.heal(0.8); } if (at()!==a) return; await A.hand.pause(); await A.settle(); if (g.inFight) { fights++; await g.fight(); ok(); await g.heal(0.8); } } };
+for (const d of [6,6,7]) await step(d); for (let k=0;k<20&&g.at.y>60&&fights<1;k++) await step([0,0,7,1][k%4]!); ok(); await g.cure(); g.say('fights '+fights+' at '+at()+' groups '+grp()+g.status()); if (!fights&&g.at.y>60) g.fail('nothing '+at());
+} };
