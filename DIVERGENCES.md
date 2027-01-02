@@ -1474,6 +1474,19 @@ hands out gold ore until nobody can carry more, and the town sweep found the
 port piling all of it on the first PC where E3 moves on to the next at 84.
 No draws.
 
+### 66. Creatures waiting to be brought in, in a save (2027-01-01)
+
+**DECIDED: the original's.** A creature with an encounter code is placed but
+not alive until a script wakes its group. 1997 writes `c_town` whole
+(FILEIO.CPP:260), so these survive a save. OBoE writes only the living, and
+gets away with it because `activate_monsters` reads the town's record. Exile
+III's `bringIn` asks the *live* creature for its code first (`if-creature`,
+`ex2a` 2, #21), so here a save dropped them for good: the Troglo Temple's
+altars called no hordlings and no haakai after a load, in the town or in any
+of the four remembered ones. They are saved now, on `DORMANT` pages rather
+than `CREATURE` ones, which OBoE ignores. A save made before this has already
+lost them until its town is forgotten and entered afresh. No draws.
+
 ## Agreements worth recording
 
 The catalogue is not only for differences. When the two references **agree**

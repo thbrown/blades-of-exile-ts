@@ -15,7 +15,7 @@ import {
 import { FsSource } from '../src/fileio/source';
 import { buildOpcodeTable } from '../src/fileio/specialParse';
 import { GameSession } from '../src/game/session';
-import { CreatureStatus, copyMonster } from '../src/universe/creature';
+import { Creature, CreatureStatus, copyMonster } from '../src/universe/creature';
 import { EncNoteType, TOWN_NUM_OUTDOORS } from '../src/universe/party';
 import { PartyPreset } from '../src/universe/player';
 import { MainStatus, PartyStatus, Skill, Status } from '../src/universe/skills';
@@ -289,6 +289,26 @@ describe('.exg round trip', () => {
     const replay = new Universe(scen, new GameRng());
     applySave(data, replay, { oboeIdleOnLoad: true });
     expect(replay.town!.monsters[alert!.slot]!.active).toBe(CreatureStatus.IDLE);
+  });
+
+  it('keeps the creatures a script has yet to bring in, as 1997 does', () => {
+    const wait = (c: { active: CreatureStatus; specEncCode: number }): void => {
+      c.active = CreatureStatus.DEAD;
+      c.specEncCode = 7;
+    };
+    // The last one of a town, so no later creature holds its slot open.
+    const here = univ.town!.monsters;
+    wait(here.at(-1)!);
+    const there = univ.party.creatureSave[1]!;
+    there.monsters = here.map((m) => Object.assign(new Creature(), m));
+    for (const oboeIdleOnLoad of [false, true]) {
+      const back = new Universe(scen, new GameRng());
+      applySave(saveGame(univ), back, { oboeIdleOnLoad });
+      for (const list of [back.town!.monsters, back.party.creatureSave[1]!.monsters]) {
+        expect(list).toHaveLength(here.length);
+        expect(list.at(-1)).toMatchObject({ isAlive: false, specEncCode: 7, slot: here.length - 1 });
+      }
+    }
   });
 
   it('restores the outdoor window and the explored maps', () => {
