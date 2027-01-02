@@ -1,0 +1,4 @@
+import { PlayerAgent, Spell, Skill, Status } from '../player'; void Spell; void Skill;
+export default { from: '63-supplies', async run(g: PlayerAgent) {
+g.quiet=true; g.strict=true; await g.hail('Starcap'); await g.ask('train'); for (const [pc,n] of [[3,4],[4,5]] as const) g.train(pc,[[Skill.MAGE_LORE,n]]); g.bye(); g.say('lore '+g.party.pcs.map(p=>p.skills[Skill.MAGE_LORE]).join()+' pts '+g.party.pcs.map(p=>p.skillPts).join()); await g.leave(); await g.toTown(12); await g.talk(277,'purc'); const h=g.party.horses.find(x=>x.exists&&!x.property&&x.whichTown===g.townNum); if (!h) g.fail('no horse'); await g.go(h.loc.x,h.loc.y); g.say('riding '+g.party.inHorse); await g.leave(); g.say('out '+g.party.inHorse+JSON.stringify(g.at)); if (g.party.inHorse<0) g.fail('on foot'); await g.toTown(147); g.say(g.who(/Masok/)+g.status());
+} };

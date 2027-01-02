@@ -1443,5 +1443,906 @@
   },
   "deaths": [],
   "note": "[day 142] town 9 Sharimik (34,40) gold 14673 food 276"
+ },
+ {
+  "name": "64-horses",
+  "from": "63-supplies",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "ea411a655fbc",
+  "day": 142,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 303,
+   "spells": 9,
+   "kills": 13
+  },
+  "deaths": [],
+  "note": "[day 142] town 147 Angel's Rest (4,24) gold 14164 food 270"
+ },
+ {
+  "name": "65-map",
+  "from": "64-horses",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "02cb28de2e09",
+  "day": 142,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 15,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 142] town 147 Angel's Rest (17,12) gold 12164 food 270"
+ },
+ {
+  "name": "66-malloc",
+  "from": "65-map",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "bfd29980a560",
+  "day": 142,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 155,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 142] town 154 Malloc (27,10) gold 12114 food 264"
+ },
+ {
+  "name": "67-remote",
+  "from": "66-malloc",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "f71d01f86d27",
+  "day": 143,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 225,
+   "spells": 1,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 143] town 72 Remote Cave (43,5) gold 12114 food 246"
+ },
+ {
+  "name": "68-lair",
+  "from": "67-remote",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "5adc176b23de",
+  "day": 143,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 187,
+   "spells": 3,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 143] town 73 Rakshasa Lair (18,36) gold 12114 food 246"
+ },
+ {
+  "name": "69-out",
+  "from": "67-remote",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "9a4d9995b5c4",
+  "day": 144,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 408,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 144] town 4 Shayder (59,32) gold 12104 food 240"
+ },
+ {
+  "name": "70-judith",
+  "from": "69-out",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "056669f89f83",
+  "day": 144,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 66,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 144] town 130 Hectar (18,30) gold 11104 food 234"
+ },
+ {
+  "name": "71-krizsan",
+  "from": "70-judith",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "d6dd53c5c73c",
+  "day": 145,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 296,
+   "spells": 1,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 145] town 120 Delan (43,21) gold 11094 food 222"
+ },
+ {
+  "name": "72-noname",
+  "from": "71-krizsan",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "ad53f6c080a2",
+  "day": 145,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 112,
+   "spells": 1,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 145] town 0 Krizsan (55,17) gold 8594 food 216"
+ },
+ {
+  "name": "73-sharimik",
+  "from": "72-noname",
+  "seed": 1,
+  "attempts": 2,
+  "sha": "5754975998fd",
+  "day": 145,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 335,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 145] town 9 Sharimik (40,23) gold 7482 food 310"
+ },
+ {
+  "name": "74-foxfire",
+  "from": "73-sharimik",
+  "seed": 1,
+  "attempts": 5,
+  "sha": "2158059cdea9",
+  "day": 145,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 183,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 145] town 150 Bengaro (17,16) gold 4582 food 310"
+ },
+ {
+  "name": "75-pit",
+  "from": "74-foxfire",
+  "seed": 4,
+  "attempts": 8,
+  "sha": "1dd3f42bcc29",
+  "day": 146,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 208,
+   "spells": 48,
+   "kills": 8
+  },
+  "deaths": [],
+  "note": "[day 146] town 76 Pit of the Wyrm (4,24) gold 7172 food 295"
+ },
+ {
+  "name": "76-mutants",
+  "from": "75-pit",
+  "seed": 5,
+  "attempts": 5,
+  "sha": "38c460c32a59",
+  "day": 149,
+  "stats": {
+   "fights": 4,
+   "rounds": 0,
+   "steps": 259,
+   "spells": 158,
+   "kills": 29
+  },
+  "deaths": [],
+  "note": "[day 149] town 76 Pit of the Wyrm (27,33) gold 8418 food 241"
+ },
+ {
+  "name": "77-pit2",
+  "from": "76-mutants",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "e5607e46d29a",
+  "day": 150,
+  "stats": {
+   "fights": 4,
+   "rounds": 0,
+   "steps": 143,
+   "spells": 18,
+   "kills": 9
+  },
+  "deaths": [],
+  "note": "[day 150] town 77 Pit of the Wyrm (L2) (5,45) gold 8418 food 217"
+ },
+ {
+  "name": "78-west",
+  "from": "77-pit2",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "362b89bc366f",
+  "day": 152,
+  "stats": {
+   "fights": 3,
+   "rounds": 0,
+   "steps": 48,
+   "spells": 68,
+   "kills": 11
+  },
+  "deaths": [],
+  "note": "[day 152] town 77 Pit of the Wyrm (L2) (5,45) gold 8418 food 169"
+ },
+ {
+  "name": "75-gale",
+  "from": "74-foxfire",
+  "seed": 1,
+  "attempts": 4,
+  "sha": "37402f6167ed",
+  "day": 145,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 389,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 145] town 16 Gale (23,52) gold 3582 food 304"
+ },
+ {
+  "name": "76-skiff",
+  "from": "75-gale",
+  "seed": 1,
+  "attempts": 4,
+  "sha": "c4a15c709c78",
+  "day": 145,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 143,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 145] town 164 Execa (24,6) gold 2482 food 304"
+ },
+ {
+  "name": "77-zkal",
+  "from": "76-skiff",
+  "seed": 7,
+  "attempts": 24,
+  "sha": "fa5e5083dd84",
+  "day": 146,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 148,
+   "spells": 6,
+   "kills": 8
+  },
+  "deaths": [],
+  "note": "[day 146] town 70 Tower of Zkal (43,24) gold 2482 food 294"
+ },
+ {
+  "name": "78-zkal1",
+  "from": "77-zkal",
+  "seed": 1,
+  "attempts": 17,
+  "sha": "0d16b5615365",
+  "day": 146,
+  "stats": {
+   "fights": 2,
+   "rounds": 0,
+   "steps": 104,
+   "spells": 12,
+   "kills": 3
+  },
+  "deaths": [],
+  "note": "[day 146] town 70 Tower of Zkal (1,45) gold 2482 food 294"
+ },
+ {
+  "name": "79-zkal2",
+  "from": "78-zkal1",
+  "seed": 4,
+  "attempts": 10,
+  "sha": "fb1d5fed898e",
+  "day": 146,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 37,
+   "spells": 3,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 146] town 71 Tower of Zkal (L2) (13,2) gold 2482 food 294"
+ },
+ {
+  "name": "80-walls",
+  "from": "79-zkal2",
+  "seed": 7,
+  "attempts": 7,
+  "sha": "7da3b575a57e",
+  "day": 146,
+  "stats": {
+   "fights": 2,
+   "rounds": 0,
+   "steps": 72,
+   "spells": 5,
+   "kills": 4
+  },
+  "deaths": [],
+  "note": "[day 146] town 71 Tower of Zkal (L2) (31,28) gold 2507 food 294"
+ },
+ {
+  "name": "81-lever",
+  "from": "80-walls",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "366ad438e73e",
+  "day": 146,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 21,
+   "spells": 10,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 146] town 71 Tower of Zkal (L2) (38,9) gold 2507 food 288"
+ },
+ {
+  "name": "82-zkal",
+  "from": "81-lever",
+  "seed": 7,
+  "attempts": 7,
+  "sha": "fc35ed0de6d4",
+  "day": 148,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 27,
+   "spells": 136,
+   "kills": 7
+  },
+  "deaths": [],
+  "note": "[day 148] town 71 Tower of Zkal (L2) (33,9) gold 2521 food 258"
+ },
+ {
+  "name": "83-ring",
+  "from": "82-zkal",
+  "seed": 2,
+  "attempts": 2,
+  "sha": "d34173683e5d",
+  "day": 148,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 56,
+   "spells": 6,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 148] town 71 Tower of Zkal (L2) (33,24) gold 2521 food 258"
+ },
+ {
+  "name": "84-home",
+  "from": "83-ring",
+  "seed": 3,
+  "attempts": 3,
+  "sha": "685fafde3042",
+  "day": 148,
+  "stats": {
+   "fights": 9,
+   "rounds": 0,
+   "steps": 85,
+   "spells": 59,
+   "kills": 47
+  },
+  "deaths": [],
+  "note": "[day 148] town 70 Tower of Zkal (1,14) gold 2553 food 268"
+ },
+ {
+  "name": "85-out",
+  "from": "84-home",
+  "seed": 5,
+  "attempts": 13,
+  "sha": "f75d65be2b7b",
+  "day": 148,
+  "stats": {
+   "fights": 3,
+   "rounds": 0,
+   "steps": 261,
+   "spells": 30,
+   "kills": 25
+  },
+  "deaths": [],
+  "note": "[day 148] town 164 Execa (4,24) gold 2766 food 256"
+ },
+ {
+  "name": "87-gale",
+  "from": "85-out",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "01ec547d7a6c",
+  "day": 148,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 98,
+   "spells": 4,
+   "kills": 5
+  },
+  "deaths": [],
+  "note": "[day 148] town 16 Gale (23,32) gold 2401 food 256"
+ },
+ {
+  "name": "88-pit",
+  "from": "87-gale",
+  "seed": 5,
+  "attempts": 5,
+  "sha": "5f68134be244",
+  "day": 150,
+  "stats": {
+   "fights": 6,
+   "rounds": 0,
+   "steps": 761,
+   "spells": 82,
+   "kills": 36
+  },
+  "deaths": [],
+  "note": "[day 150] town 77 Pit of the Wyrm (L2) (5,45) gold 2168 food 232"
+ },
+ {
+  "name": "89-rest",
+  "from": "88-pit",
+  "seed": 16,
+  "attempts": 16,
+  "sha": "ceb8c75dce6a",
+  "day": 152,
+  "stats": {
+   "fights": 18,
+   "rounds": 0,
+   "steps": 0,
+   "spells": 182,
+   "kills": 35
+  },
+  "deaths": [],
+  "note": "[day 152] town 77 Pit of the Wyrm (L2) (5,45) gold 2168 food 196"
+ },
+ {
+  "name": "90-mausoleum",
+  "from": "89-rest",
+  "seed": 20,
+  "attempts": 20,
+  "sha": "1537393cb278",
+  "day": 152,
+  "stats": {
+   "fights": 3,
+   "rounds": 0,
+   "steps": 427,
+   "spells": 50,
+   "kills": 15
+  },
+  "deaths": [],
+  "note": "[day 152] town 77 Pit of the Wyrm (L2) (14,14) gold 2327 food 190"
+ },
+ {
+  "name": "91-crypts",
+  "from": "90-mausoleum",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "e0c7a25e89af",
+  "day": 153,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 30,
+   "spells": 11,
+   "kills": 3
+  },
+  "deaths": [],
+  "note": "[day 153] town 77 Pit of the Wyrm (L2) (14,25) gold 2373 food 180"
+ },
+ {
+  "name": "92-fury",
+  "from": "91-crypts",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "f72a5d171305",
+  "day": 153,
+  "stats": {
+   "fights": 2,
+   "rounds": 0,
+   "steps": 108,
+   "spells": 11,
+   "kills": 4
+  },
+  "deaths": [],
+  "note": "[day 153] town 77 Pit of the Wyrm (L2) (20,37) gold 2373 food 180"
+ },
+ {
+  "name": "93-out",
+  "from": "92-fury",
+  "seed": 2,
+  "attempts": 2,
+  "sha": "42f7995ef4de",
+  "day": 153,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 112,
+   "spells": 1,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 153] outdoors (260,130) gold 2373 food 174"
+ },
+ {
+  "name": "94-bolts",
+  "from": "93-out",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "2d47d16d3f6c",
+  "day": 153,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 266,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 153] outdoors (313,154) gold 1583 food 174"
+ },
+ {
+  "name": "95-gebra",
+  "from": "94-bolts",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "57056d790393",
+  "day": 154,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 447,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 154] town 145 Gebra (24,8) gold 1571 food 162"
+ },
+ {
+  "name": "96-isles",
+  "from": "95-gebra",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "c8481fbdb9b3",
+  "day": 154,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 80,
+   "spells": 32,
+   "kills": 11
+  },
+  "deaths": [],
+  "note": "[day 154] outdoors (331,464) gold 1803 food 156"
+ },
+ {
+  "name": "97-monastery",
+  "from": "96-isles",
+  "seed": 2,
+  "attempts": 2,
+  "sha": "86c8c319c1a0",
+  "day": 155,
+  "stats": {
+   "fights": 3,
+   "rounds": 0,
+   "steps": 70,
+   "spells": 81,
+   "kills": 45
+  },
+  "deaths": [],
+  "note": "[day 155] town 79 Monastery of Madness (L2) (29,5) gold 2375 food 138"
+ },
+ {
+  "name": "98-brew",
+  "from": "97-monastery",
+  "seed": 23,
+  "attempts": 23,
+  "sha": "eb10a82f9bc1",
+  "day": 155,
+  "stats": {
+   "fights": 8,
+   "rounds": 0,
+   "steps": 147,
+   "spells": 39,
+   "kills": 21
+  },
+  "deaths": [],
+  "note": "[day 155] town 79 Monastery of Madness (L2) (10,19) gold 2571 food 132"
+ },
+ {
+  "name": "99-library",
+  "from": "98-brew",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "7ae069a2e770",
+  "day": 156,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 0,
+   "spells": 66,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 156] town 79 Monastery of Madness (L2) (10,19) gold 2571 food 108"
+ },
+ {
+  "name": "100-se",
+  "from": "99-library",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "bc89fd3d51db",
+  "day": 156,
+  "stats": {
+   "fights": 6,
+   "rounds": 0,
+   "steps": 86,
+   "spells": 14,
+   "kills": 35
+  },
+  "deaths": [],
+  "note": "[day 156] town 79 Monastery of Madness (L2) (35,33) gold 3271 food 108"
+ },
+ {
+  "name": "101-down",
+  "from": "100-se",
+  "seed": 3,
+  "attempts": 3,
+  "sha": "3a56c31162e5",
+  "day": 156,
+  "stats": {
+   "fights": 3,
+   "rounds": 0,
+   "steps": 69,
+   "spells": 35,
+   "kills": 47
+  },
+  "deaths": [],
+  "note": "[day 156] town 78 Monastery of Madness (37,6) gold 4053 food 148"
+ },
+ {
+  "name": "102-free",
+  "from": "101-down",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "b8a1b368a59c",
+  "day": 156,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 44,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 156] outdoors (331,464) gold 4053 food 148"
+ },
+ {
+  "name": "103-back",
+  "from": "102-free",
+  "seed": 9,
+  "attempts": 9,
+  "sha": "c07e5ef4e49b",
+  "day": 157,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 30,
+   "spells": 34,
+   "kills": 10
+  },
+  "deaths": [],
+  "note": "[day 157] outdoors (300,453) gold 4229 food 144"
+ },
+ {
+  "name": "104-storm",
+  "from": "103-back",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "788f891d8963",
+  "day": 159,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 36,
+   "spells": 18,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 159] town 143 Storm Port (24,40) gold 4229 food 126"
+ },
+ {
+  "name": "105-fort",
+  "from": "104-storm",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "87263f48ec52",
+  "day": 159,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 299,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 159] town 21 Fort Emergence (30,4) gold 4229 food 120"
+ },
+ {
+  "name": "106-demons",
+  "from": "105-fort",
+  "seed": 1,
+  "attempts": 2,
+  "sha": "3a4a9ab8215e",
+  "day": 160,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 172,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 160] town 21 Fort Emergence (5,7) gold 3724 food 102"
+ },
+ {
+  "name": "107-tower",
+  "from": "106-demons",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "cf2e23836ef0",
+  "day": 160,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 210,
+   "spells": 0,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 160] town 25 Tower of Magi (1,62) gold 3724 food 96"
+ },
+ {
+  "name": "108-help",
+  "from": "107-tower",
+  "seed": 2,
+  "attempts": 2,
+  "sha": "6fb0377c10ac",
+  "day": 160,
+  "stats": {
+   "fights": 2,
+   "rounds": 0,
+   "steps": 683,
+   "spells": 13,
+   "kills": 14
+  },
+  "deaths": [],
+  "note": "[day 160] town 25 Tower of Magi (50,38) gold 3882 food 96"
+ },
+ {
+  "name": "109-athame",
+  "from": "108-help",
+  "seed": 3,
+  "attempts": 3,
+  "sha": "dd18e77d245a",
+  "day": 160,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 47,
+   "spells": 21,
+   "kills": 9
+  },
+  "deaths": [],
+  "note": "[day 160] town 25 Tower of Magi (58,18) gold 3960 food 96"
+ },
+ {
+  "name": "110-temple",
+  "from": "109-athame",
+  "seed": 4,
+  "attempts": 4,
+  "sha": "223086307f3d",
+  "day": 161,
+  "stats": {
+   "fights": 1,
+   "rounds": 0,
+   "steps": 8,
+   "spells": 140,
+   "kills": 8
+  },
+  "deaths": [],
+  "note": "[day 161] town 25 Tower of Magi (58,24) gold 4170 food 87"
+ },
+ {
+  "name": "111-store",
+  "from": "110-temple",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "960e91db60d7",
+  "day": 161,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 67,
+   "spells": 3,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 161] town 25 Tower of Magi (5,12) gold 4170 food 87"
+ },
+ {
+  "name": "112-gate",
+  "from": "111-store",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "d11930fac7fe",
+  "day": 161,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 17,
+   "spells": 2,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 161] town 40 Portal Fortress (5,41) gold 4170 food 87"
+ },
+ {
+  "name": "113-report",
+  "from": "112-gate",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "6492f7a038da",
+  "day": 162,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 464,
+   "spells": 5,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 162] town 21 Fort Emergence (53,23) gold 4120 food 89"
  }
 ]

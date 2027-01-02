@@ -1,0 +1,4 @@
+import { PlayerAgent, Spell, Skill, Status } from '../player'; void Spell; void Skill;
+export default { from: '92-fury', async run(g: PlayerAgent) {
+g.quiet=true; g.strict=true; g.leaveFrozen=true; g.wary=0.35; g.patience=9000; g.noExit.add(77); g.noExit.add(76); g.full.push('Your light is drained'); await g.go(21,39); await g.keys('SW1 S1 W2 N1 W1 S1 W1 S1 W1'); g.say(JSON.stringify(g.at)); if (g.at.x!==15) g.fail('floor back'); await g.keys('W1'); g.answer(/climb|yes/i); await g.sneak(5,46,{avoid:/Wyrm/,near2:1}); if (g.townNum!==76) { await g.go(5,46); } g.clearAnswers(); if (g.townNum!==76) g.fail('not up'); g.say(g.status()); await g.sneak(5,24,{near2:1}); g.noExit.delete(76); await g.leave(); g.say('out '+g.status()+JSON.stringify(g.party.horses.map((h:any)=>h.exists&&!h.property?[h.whichTown,h.sector,h.loc]:0).filter(Boolean)));
+} };

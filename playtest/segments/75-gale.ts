@@ -1,0 +1,4 @@
+import { PlayerAgent, Spell, Skill, Status } from '../player'; void Spell; void Skill;
+export default { from: '74-foxfire', async run(g: PlayerAgent) {
+g.quiet=true; g.strict=true; await g.leave(); await g.toTown(16); g.say('day '+g.day+JSON.stringify(g.at)); await g.talk('Pasi','assi'); g.answer(/yes|enter|onward|climb|follow|push/i); await g.go(55,8).catch(()=>0); g.clearAnswers(); g.say(JSON.stringify(g.at)); if (g.at.x===55) g.fail('not in'); await g.talk('Herb Seller','libr','owne'); g.say('gold '+g.party.gold); await g.go(28,52); g.quiet=false; for (const id of [23,20,21,22]) { const s=g.spot(id); await g.go(s.x,s.y,{near:1}); g.answer(/read|yes|take/i); await g.look(s.x,s.y); g.clearAnswers(); } g.say('drakos '+g.scen.towns[74]!.canFind+' AMC '+(g.party.pcs[3]!.mageSpells as any)[0x33]+' MP '+(g.party.pcs[3]!.mageSpells as any)[0x38]); if (!g.scen.towns[74]!.canFind) g.fail('no books');
+} };

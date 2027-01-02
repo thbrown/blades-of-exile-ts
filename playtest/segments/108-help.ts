@@ -1,0 +1,4 @@
+import { PlayerAgent, Spell, Skill, Status } from '../player'; void Spell; void Skill;
+export default { from: '107-tower', async run(g: PlayerAgent) {
+g.quiet=true; g.strict=true; g.noExit.add(25); g.leaveFrozen=true; g.wary=0.35; g.patience=9000; await g.sneak(5,53,{near2:1}).catch(()=>0); await g.talk(129,'gate','demo'); await g.sneak(54,54,{near2:1}).catch(e=>g.say(String(e))); await g.talk(128,'bles','temp'); await g.sneak(52,42,{near2:1}).catch(e=>g.say(String(e))); await g.talk(132,'teac'); g.say('MM '+g.party.pcs.map(p=>(p.priestSpells as any)[Spell.MOVE_MOUNTAINS-100]).join()); for (const o of [{spots:true},{locked:true,spots:true},{secret:true,spots:true}] as any[]) g.say(JSON.stringify(o)+g.townPath({x:55,y:25},o)?.length); if (!g.party.pcs.some(p=>(p.priestSpells as any)[Spell.MOVE_MOUNTAINS-100])) g.fail('no MM');
+} };

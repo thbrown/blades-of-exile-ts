@@ -35,7 +35,7 @@ import { TalkAction } from '../src/game/talk';
 import { curWeight, equipItem, maxWeight } from '../src/universe/inventory';
 import { PartyPreset, type Player } from '../src/universe/player';
 import { MainStatus, PartyStatus, Skill, Status } from '../src/universe/skills';
-import { CHARM_ODDS, type Creature } from '../src/universe/creature';
+import { CHARM_ODDS, CreatureStatus, type Creature } from '../src/universe/creature';
 import { Universe } from '../src/universe/universe';
 
 for (const name of STRING_TABLES)
@@ -79,6 +79,8 @@ export class PlayerAgent {
   }
   /** Worth in gold below which loot is left on the floor. */
   lootMin = 8;
+  /** Worthless things worth taking all the same: a paper a quest wants, say. */
+  want: RegExp | null = null;
   /** Use big spells freely (true), or save points for the hard fights. */
   stats = { fights: 0, rounds: 0, steps: 0, spells: 0, kills: 0 };
   private answers: (RegExp | number)[] = [];
@@ -229,7 +231,7 @@ export class PlayerAgent {
       if (i < 0) { this.err = new Stuck(`no button ${want} in [${labels.join('/')}] for: ${strs.join(' ').slice(0, 300)}`); i = 0; }
     } else {
       // Nothing was planned for this: back out if there's a way to, and say so.
-      if (this.outdoors) { i = labels.findIndex((l) => /^Yes$/i.test(l)); if (i < 0 || !labels.some((l) => /^Attack$/i.test(l))) i = labels.findIndex((l) => /^Attack$/i.test(l)); }
+      if (this.outdoors) { i = labels.findIndex((l) => /^Yes$/i.test(l)); if (i < 0 || !labels.some((l) => /^Attack$/i.test(l)) || !/checkpoint|soldier/i.test(strs.join(' '))) i = labels.findIndex((l) => /^Attack$/i.test(l)); }
       if (i < 0) i = labels.findIndex((l) => /^Take( it)?$/i.test(l));
       if (i < 0) i = labels.findIndex((l) => /^(OK|Leave|No|Cancel|Refuse|Walk|Ignore|Step Away|Back|Stay)/i.test(l));
       if (i < 0) i = labels.length - 1;
@@ -271,7 +273,10 @@ export class PlayerAgent {
   }
   firstAlive(): number { return this.party.pcs.findIndex((p) => p.mainStatus === MainStatus.ALIVE); }
 
+  /** Operations after which a stretch is going nowhere. */
+  patience = 25000;
   async settle(): Promise<void> {
+    if (!this.script && this.tape.ops.length > this.patience) { this.patience = Infinity; throw new Stuck(`going nowhere: ${this.tape.ops.length} operations, at ${JSON.stringify(this.at)}`); }
     await this.hand.settle();
     if (this.err) { const e = this.err; this.err = null; throw e; }
     if (this.dead || !this.party.pcs.some((p) => p.mainStatus === MainStatus.ALIVE)) throw new Wiped(`killed by ${this.univ.town ? this.foes().slice(0, 160) : '?'}: party wiped out at ${JSON.stringify(this.at)} ${this.outdoors ? 'outdoors' : `town ${this.party.townNum}`}; ${this.full.filter((l) => !NOISE.test(l)).slice(-6).join(' / ').slice(0, 220)}`);
@@ -364,6 +369,7 @@ export class PlayerAgent {
       if (this.party.inBoat >= 0 && ty.boatOver) { if (x !== fx && y !== fy) return Infinity; }
       else if (ty.blockage >= TerObstruct.BLOCK_MOVE && !way && !(fly && (ty.flyOver))) return isTo ? 2 : Infinity;
       if (ty.special === TerSpec.TOWN_ENTRANCE && !isTo) return Infinity;
+      if (this.party.inHorse >= 0 && this.horsesBalk(t)) w += 40; // `go` gets down there
       if (ty.special === TerSpec.DAMAGING) { if (!o.lava) return Infinity; w += 4; } else if (ty.special === TerSpec.DANGEROUS) w += 30;
       if (s && !way && !isTo) { const sec = this.scen.outdoors[s[0]]![s[1]]!; void sec; if (o.spots === false) return Infinity; w += 30; }
       return w;
@@ -371,7 +377,9 @@ export class PlayerAgent {
   }
 
   /** One step to a neighbouring square (a door that opens gets a second try). */
+  private horsesBalk(t: number): boolean { const ty = this.univ.terrainType(t); return ty.blockHorse || ty.special === TerSpec.DANGEROUS || ty.special === TerSpec.DAMAGING; }
   private async stepTo(p: Location): Promise<boolean> {
+    if (this.outdoors && this.party.inHorse >= 0 && this.horsesBalk(this.ter(p.x, p.y))) await this.dismount();
     const from = this.at; const d = DIRS.find(([dx, dy]) => from.x + dx === p.x && from.y + dy === p.y);
     if (!d) throw new Stuck(`not beside (${p.x},${p.y}) from (${from.x},${from.y})`);
     this.stats.steps++;
@@ -382,7 +390,7 @@ export class PlayerAgent {
 
   hostiles(range = 12): Creature[] {
     if (!this.univ.town) return [];
-    return this.town.monsters.filter((m) => m.isAlive && !m.isFriendly && dist(m.curLoc, this.fightAt()) <= range && this.session.partyCanSeeMonst(m) && (!this.outOfReach.has(m) || dist(m.curLoc, this.fightAt()) <= 2));
+    return this.town.monsters.filter((m) => m.isAlive && !m.isFriendly && dist(m.curLoc, this.fightAt()) <= range && this.session.partyCanSeeMonst(m) && !(this.leaveFrozen && this.frozen(m)) && (!this.outOfReach.has(m) || dist(m.curLoc, this.fightAt()) <= 2));
   }
   private fightAt(): Location { return isCombat(this.session.mode) ? this.univ.currentPc.combatPos : this.party.townLoc; }
 
@@ -437,6 +445,7 @@ export class PlayerAgent {
         if (x === nxt.x && y === nxt.y && (this.out.length > before)) return false;
         const key = `${nxt.x},${nxt.y}`; const c = (tried.get(key) ?? 0) + 1; tried.set(key, c);
         const m = !this.outdoors && this.town.monsterAt(nxt);
+        if (m && this.leaveFrozen && this.frozen(m) && c >= 2) { this.leaveFrozen = false; try { await this.fight(); } finally { this.leaveFrozen = true; } continue; }
         if (m) { if (c < 4) { await this.hand.pause(); await this.settle(); continue; } }
         else if (c < 5) { if (c > 1) { await this.hand.pause(); await this.settle(); } continue; }
         if (!m) { if (x === nxt.x && y === nxt.y) throw new Stuck(`(${x},${y}) won't let the party in: ${this.full.slice(-2).join(' / ')}`); this.bset().add(k(nxt.x, nxt.y)); }
@@ -472,6 +481,8 @@ export class PlayerAgent {
 
   private async keepLight(want = 50): Promise<void> {
     if (this.town.record.lightingType === 0 || (this.party.lightLevel ?? 0) > want) return;
+    // Where the dark eats the light, lighting it again is strength thrown away.
+    if (this.full.slice(-400).some((l) => /light is drained/.test(l))) return;
     const i = this.party.pcs.findIndex((pc) => pcCanCastSpell(this.session, pc, Spell.LIGHT_LONG));
     const sp = i >= 0 ? Spell.LIGHT_LONG : Spell.LIGHT;
     const j = i >= 0 ? i : this.party.pcs.findIndex((pc) => pcCanCastSpell(this.session, pc, Spell.LIGHT));
@@ -491,12 +502,48 @@ export class PlayerAgent {
     if (!this.outdoors) await this.leave();
     const es = this.entrances(town).map((e) => ({ e, p: this.path(e, o) })).filter((v) => v.p).sort((a, b) => a.p!.length - b.p!.length);
     if (!es.length) throw new Stuck(`no way on foot to town ${town} from (${this.at.x},${this.at.y}); entrances ${JSON.stringify(this.entrances(town))}`);
-    const { e } = es[0]!;
+    const { e, p } = es[0]!;
+    if (p!.length > 20) await this.mount();
+    // The horses wait outside: ride up beside the gate and get down.
+    for (let i = 0; i < 30 && this.outdoors && this.party.inHorse >= 0; i++) { if (Math.max(Math.abs(this.at.x - e.x), Math.abs(this.at.y - e.y)) <= 2) { await this.dismount(); break; } await this.careOutdoors(); await this.mount(); await this.go(e.x, e.y, { ...o, near: 1 }); }
     for (let i = 0; i < 30 && this.outdoors; i++) { await this.careOutdoors(); await this.go(e.x, e.y, o); }
     // A town that has come down in the world since is another record of the same name.
     if (this.townNum !== town && this.scen.towns[this.townNum]?.name !== this.scen.towns[town]?.name) throw new Stuck(`meant town ${town}, got ${this.townNum}`);
     this.say(`> in ${this.town.record.name} (${town}) at (${this.at.x},${this.at.y}), day ${this.day}`);
   }
+  /** Get on the party's own horses, if they stand within `within` steps out here. Riding halves the time a journey takes. */
+  async mount(within = 15): Promise<boolean> {
+    if (!this.outdoors || this.party.inHorse >= 0 || this.party.inBoat >= 0) return this.party.inHorse >= 0;
+    for (const h of this.party.horses) {
+      if (!h.exists || h.property || h.whichTown < 200) continue;
+      const at = { x: h.sector.x * 48 + h.loc.x, y: h.sector.y * 48 + h.loc.y }; const p = this.path(at); if (!p || p.length > within) continue;
+      if (!p.length) { const q = DIRS.map(([x, y]) => ({ x: at.x + x, y: at.y + y })).find((c) => this.path(c)?.length === 1); if (q) await this.go(q.x, q.y); }
+      await this.go(at.x, at.y); if (this.party.inHorse >= 0) { this.say('  mounted'); return true; }
+    }
+    return false;
+  }
+  /**
+   * Go unseen: Stealth kept up, keeping clear of the creatures, and no fight
+   * sought. Fights only what stands next to the party.
+   */
+  async sneak(x: number, y: number, o: Omit<WalkOpts, 'avoid'> & { avoid?: RegExp; least?: number; near2?: number } = {}): Promise<boolean> {
+    const shun0 = this.shun; if (o.avoid) this.shun = o.avoid; const t = this.townNum;
+    try {
+      let was = ''; let stuck = 0;
+      for (let n = 0; n < 600 && this.townNum === t; n++) {
+        if (this.at.x === x && this.at.y === y) return true;
+        const here = `${this.at.x},${this.at.y}`; stuck = here === was ? stuck + 1 : 0; was = here;
+        if (stuck >= 3 && this.leaveFrozen && this.town.monsters.some((m) => m.isAlive && !m.isFriendly && dist(m.curLoc, this.at) <= 1)) { this.leaveFrozen = false; try { await this.fight(); } finally { this.leaveFrozen = true; } stuck = 0; continue; }
+        if ((this.party.partyStatus[PartyStatus.STEALTH] ?? 0) <= (o.least ?? 2)) {
+          const by = this.party.pcs.findIndex((p) => pcCanCastSpell(this.session, p, Spell.STEALTH)); if (by >= 0) await this.cast(by, Spell.STEALTH); // dry: on without it
+        }
+        if (this.hostiles(o.near2 ?? 3).some((m) => m.active === CreatureStatus.ALERTED)) { await this.fight(); continue; }
+        try { await this.go(x, y, { near: o.near, spots: o.spots, locked: o.locked, fight: false, max: 1 }); } catch (e) { if (!(e instanceof Stuck) || !/gave up/.test(e.message)) throw e; }
+      }
+      return this.townNum !== t;
+    } finally { this.shun = shun0; }
+  }
+  async dismount(): Promise<void> { if (this.party.inHorse >= 0) { await this.hand.pause(); await this.settle(); } }
   /** Walk to the town's edge and out, by the nearest way (or toward `side`). */
   async leave(side?: 'n' | 's' | 'e' | 'w'): Promise<void> {
     if (this.outdoors) return;
@@ -556,7 +603,7 @@ export class PlayerAgent {
     const mark = this.full.length; const items = await this.hand.adjTownLook({ x, y }) as Item[] | null; await this.settle();
     if (items?.length) {
       this.say(`  found in (${x},${y}): ${items.map((i) => i.ident ? i.fullName : `?${i.name}`).join(', ')}`);
-      const clean = items.filter((i) => !i.property && (i.value >= 5 || i.variety === ItemType.GOLD || i.variety === ItemType.FOOD || this.worth({ ...i, contained: false }))); for (const it of clean) this.take(it);
+      const clean = items.filter((i) => !i.property && (i.value >= 5 || this.want?.test(i.fullName) || /Crossbow|Halberd|Plate|Ring/.test(i.fullName) || i.variety === ItemType.GOLD || i.variety === ItemType.FOOD || this.worth({ ...i, contained: false }))); for (const it of clean) this.take(it);
       await this.hand.afterPartyTurn(); await this.settle();
     }
     const news = this.newsFrom(mark); if (news.length) this.say(`  look(${x},${y}): ${news.slice(0, 4).join(' / ').trim()}`);
@@ -869,6 +916,18 @@ export class PlayerAgent {
     }
   }
   /** How rested the party is, 0..1, by its worst health and its casters' points. */
+  /** Drink one of `pc`'s own (or hand over somebody else's) potions or items matching `re`; false when there are none. */
+  async drink(pc: number, re: RegExp): Promise<boolean> {
+    let at = this.party.pcs[pc]!.items.findIndex((i) => i.variety && re.test(i.fullName));
+    if (at < 0) { const h = this.hasItem(re); if (!h || !this.give(h[0], h[1], pc)) return false; at = this.party.pcs[pc]!.items.findIndex((i) => i.variety && re.test(i.fullName)); }
+    if (at < 0) return false; await this.useItem(pc, at); return true;
+  }
+  /** Fill the casters up from the Ring of Endless Magery (45 points a charge), down to `least` charges. */
+  async brim(upTo = 0.7, least = 5, pcs = [3, 4, 5]): Promise<void> {
+    const keeper = this.hasItem(/Ring of Magery/)?.[0]; if (keeper === undefined) return;
+    for (const pc of pcs) { const p = this.party.pcs[pc]!; for (let n = 0; n < 4 && p.mainStatus === MainStatus.ALIVE && p.curSp < p.maxSp * upTo; n++) { const h = this.hasItem(/Ring of Magery/); if (!h || this.party.pcs[h[0]]!.items[h[1]]!.charges <= least) break; if (!await this.drink(pc, /Ring of Magery/)) break; } }
+    const h = this.hasItem(/Ring of Magery/); if (h && h[0] !== keeper) this.give(h[0], h[1], keeper);
+  }
   /** Have whoever can cure the poisoned and the diseased do so, out of combat. */
   async cure(): Promise<void> {
     for (const [st, sp] of [[Status.DISEASE, Spell.DISEASE_CURE], [Status.POISON, Spell.POISON_CURE]] as const) for (let pc = 0; pc < 6; pc++) for (let k = 0; k < 6; k++) {
@@ -883,7 +942,7 @@ export class PlayerAgent {
   private async careOutdoors(): Promise<void> { await this.heal(0.6, 4); if (this.fitness() < 0.5 && this.party.food > 20) await this.camp(); }
   /** Camp outdoors until rested. */
   async camp(tries = 12): Promise<void> {
-    if (!this.outdoors) await this.leave();
+    if (!this.outdoors) await this.leave(); const rode = this.party.inHorse >= 0; if (rode) await this.dismount();
     for (let i = 0; i < tries && this.fitness() < 0.95; i++) {
       await this.heal(0.9); const mark = this.full.length; const ok = await this.hand.rest(); await this.settle();
       if ((this.session.mode as GameMode) === GameMode.COMBAT) { await this.fight(); continue; }
@@ -893,6 +952,7 @@ export class PlayerAgent {
         for (let j = 0; j < 12; j++) { const open = DIRS.filter(([dx, dy]) => { const t = this.ter(this.at.x + dx, this.at.y + dy); return t >= 0 && this.univ.terrainType(t).blockage < 3 && this.univ.terrainType(t).special === TerSpec.NONE && !this.outSpots?.has(k(this.at.x + dx, this.at.y + dy)); }); if (!open.length) break; await this.hand.move(open[this.roll(0, open.length - 1)]![2]); await this.settle(); if (this.session.mode === GameMode.COMBAT) { await this.fight(); break; } }
       }
     }
+    if (rode) await this.mount();
     this.say(`  camped: fitness ${this.fitness().toFixed(2)}, food ${this.party.food}, day ${this.day}`);
   }
   /** Long waits in a safe town spot until casters are back (slow, but free). */
@@ -911,6 +971,10 @@ export class PlayerAgent {
   private restedTo: number | null = null;
   noExit = new Set<number>();
   /** Stand still a turn. */
+  /** One long wait in town (the W key), standing up to whatever comes. */
+  async wait(): Promise<void> { await this.hand.wait(); await this.settle(); await this.alert(); }
+  /** Let one turn go by, whatever is about. */
+  async turn(): Promise<void> { await this.hand.pause(); await this.settle(); }
   async pauseOnce(): Promise<void> { await this.hand.pause(); await this.settle(); await this.alert(); }
   // For the few fights that want a plan of their own: open combat, act by hand, then hand over to `fight`.
   get inFight(): boolean { return this.session.mode === GameMode.COMBAT; }
@@ -1009,12 +1073,12 @@ export class PlayerAgent {
     while (s.mode === GameMode.COMBAT) {
       if (++acts > 3000) throw new Stuck(`endless fight with ${[...foes.keys()].join(', ')}`);
       const all = this.town.monsters.filter((m) => m.isAlive && !m.isFriendly);
-      const vis = arena ? all : all.filter((m) => this.party.pcs.some((p) => p.mainStatus === MainStatus.ALIVE && dist(p.combatPos, m.curLoc) <= 12 && s.canSeeLight(p.combatPos, m.curLoc) < 5 && s.partyCanSeeMonst(m)));
+      const vis = arena ? all : all.filter((m) => this.party.pcs.some((p) => p.mainStatus === MainStatus.ALIVE && dist(p.combatPos, m.curLoc) <= 12 && s.canSeeLight(p.combatPos, m.curLoc) < 5 && s.partyCanSeeMonst(m))).filter((m) => !(this.leaveFrozen && this.frozen(m)));
       for (const m of vis) if (!seen.has(m)) { seen.add(m); foes.set(m.getName(), (foes.get(m.getName()) ?? 0) + 1); }
       if (!vis.length) {
         idle++;
         if (arena) { if (await this.arenaLoot()) continue; }
-        if (arena || idle > 6) { if (this.hand.endCombat()) { await this.settle(); if (!arena) await this.hand.afterPartyTurn(); await this.settle(); break; } if (idle > 150) throw new Stuck(`combat won't end: ${this.full.slice(-2).join(' / ')}`); await this.regroup(); continue; }
+        if (arena || idle > (this.leaveFrozen ? 1 : 6)) { if (this.hand.endCombat()) { await this.settle(); if (!arena) await this.hand.afterPartyTurn(); await this.settle(); break; } if (idle > 150) throw new Stuck(`combat won't end: ${this.full.slice(-2).join(' / ')}`); await this.regroup(); continue; }
         await this.hand.parry(); await this.settle(); continue;
       }
       idle = 0;
@@ -1032,7 +1096,7 @@ export class PlayerAgent {
     const lost = this.party.pcs.reduce((a, p, i) => a + Math.max(0, hp0[i]! - p.curHealth), 0);
     this.stats.kills += seen.size; void mark;
     this.say(`  fight @${this.outdoors ? `out(${this.at.x},${this.at.y})` : `${this.townNum}(${this.at.x},${this.at.y})`}: ${[...foes].map(([n, c]) => c > 1 ? `${c} ${n}` : n).join(', ')} | -${lost}hp, hp ${this.party.pcs.map((p) => p.curHealth).join('/')} sp ${this.party.pcs.map((p) => p.curSp).join('/')}`);
-    if (!this.outdoors && s.mode === GameMode.TOWN) { await this.loot(); await this.heal(0.5, 6); await this.outfit(); }
+    if (!this.outdoors && s.mode === GameMode.TOWN) { await this.loot(); if (this.rich) await this.brim(0.4); await this.heal(this.rich ? 0.75 : 0.5, 6); await this.outfit(); }
   }
   private async arenaLoot(): Promise<boolean> {
     const pc = this.univ.currentPc; const { items } = this.hand.reach(pc.combatPos) as { items: Item[] };
@@ -1096,9 +1160,19 @@ export class PlayerAgent {
     const us = this.party.pcs.reduce((a, p) => a + (p.mainStatus === MainStatus.ALIVE ? (p.level + 2) * (0.5 + p.curHealth / 30) : 0), 0);
     // What the fight has already cost says more than anyone's level does.
     const lost = 1 - this.party.pcs.reduce((a, p) => a + Math.max(0, p.curHealth), 0) / Math.max(1, this.hpAtStart);
-    return Math.min(1, Math.max(them / Math.max(1, us) / 1.2, lost * 3));
+    return Math.min(1, Math.max(this.wary, them / Math.max(1, us) / 1.2, lost * 3));
   }
 
+  /** The least danger (0..1) to take any fight for. */
+  wary = 0;
+  /** Paralysed is as good as dead: don't waste strength on what can't move, just walk on. */
+  leaveFrozen = false;
+  /** How dangerous (0..1) a fight must be for a dry caster to drink an energy potion; 0 never. */
+  quaff = 0;
+  /** With the Ring of Endless Magery in hand: cast freely, and fill up from it after a fight. */
+  rich = false;
+  /** Save the casters' strength until at least this many foes are close (or somebody is badly hurt). */
+  thrift = 0;
   /** Give the stretch up as soon as anybody dies, rather than find out at its end. */
   strict = false;
   private outOfReach = new Set<Creature>();
@@ -1118,8 +1192,11 @@ export class PlayerAgent {
       for (const sp of low[0]!.p.maxHealth > 50 ? [Spell.HEAL_MAJOR, Spell.HEAL, Spell.HEAL_MINOR] : [Spell.HEAL, Spell.HEAL_MINOR]) if (can(sp)) return this.combatCast(sp, undefined, low[0]!.i);
     }
     if (pc.curHealth < pc.maxHealth * 0.35 && pc.ap >= 3) { const i = pc.items.findIndex((it) => it.variety === ItemType.POTION && it.ident && /heal|curing/i.test(it.fullName)); if (i >= 0 && /heal/i.test(pc.items[i]!.fullName)) { await this.hand.useItem(this.univ.curPc, i); await this.hand.afterPartyTurn(); return; } }
+    if (this.quaff && this.casts(pc) && pc.skill(Skill.MAGE_SPELLS) + pc.skill(Skill.PRIEST_SPELLS) >= 6 && pc.curSp < (this.rich ? 25 : 10) && dng > this.quaff && pc.ap >= 1) {
+      let i = pc.items.findIndex((it) => it.variety && /Ring of Magery/.test(it.fullName) && it.charges > 0); if (i < 0) i = pc.items.findIndex((it) => it.variety === ItemType.POTION && /energy/i.test(it.fullName)); if (i >= 0) { const what = pc.items[i]!.fullName; await this.hand.useItem(this.univ.curPc, i); await this.hand.afterPartyTurn(); this.say(`  ${pc.name} uses ${what}`); return; }
+    }
     // Haste and blessings in a real fight.
-    if (dng > 0.22 && can(Spell.BLESS_MAJOR)) {
+    if (dng > 0.22 && can(Spell.BLESS_MAJOR) && !(this.thrift > 0 && vis.filter((m) => !this.frozen(m)).length < this.thrift)) {
       const plain = this.party.pcs.filter((p) => p.mainStatus === MainStatus.ALIVE && ((p.status[Status.BLESS_CURSE] ?? 0) <= 1 || (p.status[Status.HASTE_SLOW] ?? 0) <= 0)).length;
       if (plain >= 3) return this.combatCast(Spell.BLESS_MAJOR);
     }
@@ -1132,7 +1209,8 @@ export class PlayerAgent {
     }
     // A caster with room to spare backs off from what's coming, and casts with the last action point (any will do).
     if (this.casts(pc) && pc.curSp >= 2 && !adj.length && pc.ap >= 2 && pc.ap <= 5 && await this.backOff(pc, vis)) return;
-    const ahead = pc.level > this.party.pcs.reduce((a, p) => a + p.level, 0) / 6; const shot = dng < 0.25 && ahead ? null : this.bestSpell(pc, vis, dng, sees); if (shot) return this.combatCast(shot.sp, shot.at);
+    const ahead = pc.level > this.party.pcs.reduce((a, p) => a + p.level, 0) / 6; const few = this.thrift > 0 && vis.filter((m) => !this.frozen(m) && dist(me, m.curLoc) <= 7).length < this.thrift && Math.min(...this.party.pcs.filter((p) => p.mainStatus === MainStatus.ALIVE).map((p) => p.curHealth / p.maxHealth)) > 0.4;
+    const shot = few || dng < 0.25 && ahead && !this.rich ? null : this.bestSpell(pc, vis, this.rich ? Math.max(dng, 0.8) : dng, sees); if (shot) return this.combatCast(shot.sp, shot.at);
     const bow = pc.items.some((it, i) => pc.equip[i] && (it.variety === ItemType.BOW || it.variety === ItemType.CROSSBOW)) && pc.items.some((it, i) => pc.equip[i] && (it.variety === ItemType.ARROW || it.variety === ItemType.BOLTS));
     const thrown = pc.items.some((it, i) => pc.equip[i] && (it.variety === ItemType.THROWN_MISSILE || it.variety === ItemType.MISSILE_NO_AMMO));
     if ((bow || thrown) && !adj.length && pc.ap >= (bow ? 3 : 2)) {
@@ -1220,7 +1298,11 @@ export class PlayerAgent {
     if (can(Spell.PARALYZE)) {
       const ts = vis.filter((m) => sees(m) && !this.frozen(m) && m.summonTime === 0 && dist(me, m.curLoc) <= 8 && m.health > 25).map((m) => ({ m, v: this.freezeOdds(m) * Math.min(160, m.health + 20) * (this.magic(m) ? 2.5 : 1) * (this.breathes(m) ? 1.5 : 1) }))
         .filter((t) => t.v > 12).sort((a, c) => c.v - a.v).slice(0, Math.max(1, t(lvl / 8) + t(b / 3)));
-      if (ts.length) cand.push({ sp: Spell.PARALYZE, at: ts.map((t) => t.m.curLoc), v: ts.reduce((a, t) => a + t.v, 0) / (1 + (1 - dng) * 7 * 0.15) });
+      if (ts.length) cand.push({ sp: Spell.PARALYZE, at: ts.map((t) => t.m.curLoc), v: (this.leaveFrozen ? 3 : 1) * ts.reduce((a, t) => a + t.v, 0) / (1 + (1 - dng) * 7 * 0.15) });
+    }
+    if (can(Spell.PARALYSIS_MASS)) {
+      const ts = vis.filter((m) => sees(m) && !this.frozen(m) && m.summonTime === 0 && dist(me, m.curLoc) <= 8 && m.health > 25);
+      if (ts.length >= 4) cand.push({ sp: Spell.PARALYSIS_MASS, v: (this.leaveFrozen ? 3 : 1) * ts.reduce((a, m) => a + Math.max(0, this.freezeOdds(m) - 0.25) * Math.min(160, m.health + 20) * (this.magic(m) ? 2.5 : 1), 0) / (1 + (1 - dng) * 20 * 0.1) });
     }
     if (!cand.length) return null; cand.sort((a, c) => c.v - a.v); const c0 = cand[0]!; return c0.v >= 1.2 ? c0 : null;
   }
