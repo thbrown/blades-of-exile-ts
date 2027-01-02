@@ -4366,5 +4366,56 @@
   },
   "deaths": [],
   "note": "[day 231] town 37 Great Walls (48,9) gold 8862 food 15"
+ },
+ {
+  "name": "239-caves",
+  "from": "238-runes",
+  "seed": 26,
+  "attempts": 26,
+  "sha": "717ee83f9d79",
+  "day": 234,
+  "stats": {
+   "fights": 8,
+   "rounds": 0,
+   "steps": 0,
+   "spells": 136,
+   "kills": 108
+  },
+  "deaths": [],
+  "note": "[day 234] outdoors (350,3) gold 9576 food 0"
+ },
+ {
+  "name": "240-home",
+  "from": "239-caves",
+  "seed": 18,
+  "attempts": 18,
+  "sha": "7a2fd4e82b62",
+  "day": 234,
+  "stats": {
+   "fights": 2,
+   "rounds": 0,
+   "steps": 74,
+   "spells": 44,
+   "kills": 28
+  },
+  "deaths": [],
+  "note": "[day 234] town 109 Vahnatai Home (13,27) gold 10104 food 0"
+ },
+ {
+  "name": "241-bon",
+  "from": "240-home",
+  "seed": 1,
+  "attempts": 1,
+  "sha": "80ff36711aa7",
+  "day": 235,
+  "stats": {
+   "fights": 0,
+   "rounds": 0,
+   "steps": 46,
+   "spells": 2,
+   "kills": 0
+  },
+  "deaths": [],
+  "note": "[day 235] town 109 Vahnatai Home (24,15) gold 10104 food 26"
  }
 ]

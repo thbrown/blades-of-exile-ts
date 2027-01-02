@@ -1,0 +1,4 @@
+import { PlayerAgent, Spell, Skill, Status } from '../player'; void Spell; void Skill;
+export default { from: '240-home', async run(g: PlayerAgent) {
+g.quiet=false; g.strict=true; g.noExit.add(109); const A=g as any; const at=()=>g.townNum+JSON.stringify(g.at); await g.talk('Bon','help','keep','rent','crys'); g.quiet=true; g.want=/Energy|Healing|Speed|Food/; for (const [x,y] of [[16,8],[21,8],[24,14],[25,14],[26,14],[23,14]]) { await g.look(x!,y!).catch((e:any)=>g.say('l '+String(e).slice(0,90))); await g.loot(2); } g.say('food '+g.party.food); for (let k=0;k<160&&g.party.pcs.slice(3).some(p=>p.curSp<p.maxSp*0.98);k++) { await A.hand.wait(); await A.settle(); } await g.heal(0.99); await g.cure(); for (let k=0;k<60&&g.party.pcs[5]!.curSp<94;k++) { await A.hand.wait(); await A.settle(); } g.say('rested '+at()+' food '+g.party.food+g.status()); g.say(g.pack().slice(0,1500));
+} };
