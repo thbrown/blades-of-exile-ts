@@ -43,6 +43,11 @@ export async function loadScenario(
   scen.scenMonsters = readMonstersFromXml(
     await parseXmlDoc(await src.getText('monsters.xml'), 'monsters.xml'),
   );
+  // Exile III's casters have 8 spell points a level, and its last fourteen
+  // monsters (177 on) 16 (`1090:013d`); BoE's all have 12.
+  if (scen.featureFlags['monster-sp'] === 'exile3') {
+    scen.scenMonsters.forEach((mon, n) => { mon.spPerLevel = n >= 0xb1 ? 16 : 8; });
+  }
   // fileio_scen.cpp:1395 — shops name items by index, so they can only be
   // filled in once the item list exists.
   for (const shop of scen.shops) shop.refreshItems(scen.scenItems);

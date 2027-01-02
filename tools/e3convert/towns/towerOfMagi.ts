@@ -88,7 +88,9 @@ export function towerOfMagi(town: number) {
       // Linda's gate: OK, Attack or Step In. Only the athame cuts it.
       [2, [b.choiceDialog(0xcb3,
         [b.ifSpecItem(ATHAME, [
-          b.setTer(0xc, 0xb, 0), b.dialog(0xcb4), b.journal(0x13),
+          // The day goes into `key_times[4]` (party+0x8505, `1078:234f`):
+          // Solberg, 'X' and others turn up in the forts from then on.
+          b.setTer(0xc, 0xb, 0), b.setEvent(4), b.dialog(0xcb4), b.journal(0x13),
           b.xp(50), b.setFlag(DEMON_PLOT, 3), b.setFlag(DEMON_COUNT_HI, 0), b.setFlag(DEMON_COUNT_LO, 0),
           b.forgetTowns(), toPortalFortress(b),
         ], [b.msg(B, 0x17)])],

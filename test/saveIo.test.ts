@@ -276,6 +276,19 @@ describe('.exg round trip', () => {
     expect(back.town!.record.terrain[3]![3]).toBe(17);
   });
 
+  it("keeps a creature's own maximum health, as 1997 does, and OBoE's reset for replays", () => {
+    const c = univ.town!.monsters.find((m) => m.isAlive)!;
+    const base = scen.scenMonsters[c.number]!.health;
+    c.maxHealth = c.health = base * 3;
+    const data = saveGame(univ);
+    for (const oboeMaxHealth of [false, true]) {
+      const back = loadSave(data, scen, new GameRng());
+      new GameSession(back).resumeLoadedGame({ oboeMaxHealth });
+      expect(back.town!.monsters[c.slot]).toMatchObject({ health: base * 3, maxHealth: oboeMaxHealth ? base : base * 3 });
+    }
+    c.maxHealth = c.health = base;
+  });
+
   it('keeps a creature that had noticed the party alert, as 1997 does', () => {
     const town = univ.town!;
     const [alert, idle] = town.monsters.filter((m) => m.isAlive);

@@ -16690,6 +16690,30 @@ Plate, and Grah-Hoth's gate. No new engine bug. All 60 stretches after
 `63-supplies` replay identically (`run.ts replay 127-dorngas --since
 63-supplies`, two minutes), which makes them a regression test. Left: the
 Black Halberd, the Concealed Tunnel, the golems and the endgame.
+### The gate's plot event (2027-01-01)
+
+- [x] **Solberg and 'X' never came to Fort Emergence after the Tower fell.**
+      Found by the headless play-through: Anaximander says they're in the fort,
+      and nobody is there. Cutting Linda's gate stores the day in
+      `key_times[4]` (`1078:2345`-`234f`), which four creatures wait for:
+      speakers 30, 31 and 35 in the fort, and 44 in the Portal Fortress. The
+      converter set events 0-3 only. Test: `e3quests.test.ts`, "Grah-Hoth".
+      A save made after the gate was cut keeps the old behaviour: the event
+      isn't added to it.
+
+### Exile III's monsters have their own health (2027-01-02)
+
+The converter set BoE's `adjust-difficulty`, so a strong party met monsters
+with up to three times their health that hit up to twice as hard. Exile III
+has no such rule. `FUN_1090_0000`, which fills in every monster, takes the
+table's health (`+0xc8`), halved in easy mode, and none of its six callers
+changes it. Only `FUN_1070_3a53` sums the party's levels, for two things:
+outdoor groups that run from a stronger party, and treasure. The flag is off.
+
+The same routine gives casters 8 spell points a level, and 16 from monster 177
+on; the port had BoE's 12 (`monster-sp`). And a load keeps a creature's saved
+maximum health (DIVERGENCES §67). Found by the headless play-through, whose
+foes shrank to a third after a reload.
 
 ### Play-test notes, ninth round (2026-10-06)
 

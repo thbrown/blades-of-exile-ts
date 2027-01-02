@@ -88,6 +88,8 @@ export interface Monster {
   speed: number;
   mu: number;
   cl: number;
+  /** A caster's spell points a level; absent, BoE's 12. Exile III's own differ (loadScenario.ts). */
+  spPerLevel?: number;
   treasure: number;
   /** uAbility abil[eMonstAbil] — indexed by `MonstAbil`, all 24 slots present. */
   abil: Ability[];
