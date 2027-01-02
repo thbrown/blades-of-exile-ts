@@ -41,6 +41,8 @@ import { killMonst } from '../src/game/damage';
 import { Alchemy, alchemyName } from '../src/data/alchemy';
 import { alchemyChoices, makePotion } from '../src/game/alchemy';
 import { giveItem } from '../src/universe/inventory';
+import { applySave, saveGame } from '../src/fileio/saveIo';
+import { CreatureStatus } from '../src/universe/creature';
 
 const dir = findE3Dir();
 /** Gale's townsperson after hush money: E3's personality 337, the engine's 336. */
@@ -4722,6 +4724,28 @@ describe.skipIf(!dir)('Exile 3 main quests', () => {
 
     /** The keep's ten channels, flags 0x304–0x30d, one per lever on level 2 (spots 20–29). */
     const CHANNELS = [...Array(10).keys()].map((k) => 0x304 + k);
+
+    it("Whoever was killed in a town stays dead for a party that saves there, loads, and walks out and back", async () => {
+      // Exile III's save holds `c_town` whole, `which_town` and all (`reloaded-town`, DIVERGENCES.md #68).
+      const q = new QuestRunner(scen);
+      await q.outdoorsAt(425, 85);
+      await q.go(Direction.E);
+      expect(q.townNum).toBe(38);
+      const living = (): number => q.town.monsters.filter((m) => m.isAlive).length;
+      const before = living();
+      for (const m of q.town.monsters.slice(0, 20)) if (m.isAlive) m.active = CreatureStatus.DEAD;
+      const after = living();
+      expect(after).toBeLessThan(before);
+      applySave(saveGame(q.univ), q.univ);
+      q.session.resumeLoadedGame();
+      expect(q.townNum).toBe(38);
+      for (let i = 0; i < 6 && !q.session.isOutdoors; i++) await q.go(Direction.W);
+      expect(q.session.isOutdoors, q.tail()).toBe(true);
+      expect(q.party.creatureSave.map((p) => p.whichTown)).toContain(38);
+      await q.go(Direction.E);
+      expect(q.townNum).toBe(38);
+      expect(living()).toBe(after);
+    });
 
     it("The Keep of Rentar-Ihrno, level 1: in by the west gate, the false barriers, the reading crystals, and the way to all four stairs", async () => {
       const q = new QuestRunner(scen);
