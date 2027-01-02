@@ -114,9 +114,15 @@ function doorSpecial(t: number): E3TerrainSpecial | null {
   return null;
 }
 
-/** `FUN_1010_7169`'s boat test: 22, 24–35, 50–64, 71, 74, 75, 86. */
+/**
+ * E3's two bridges. A boat that reaches one is asked whether to go under or
+ * land (dialog 1086), outdoors (`1010:7597`) and in town (`1010:815e`).
+ */
+export const E3_BRIDGES: ReadonlySet<number> = new Set([0x48, 0x49]);
+
+/** `FUN_1010_7169`'s boat test: 22, 24–35, 50–64, 71, 74, 75, 86, and the bridges. */
 function boatPassable(t: number): boolean {
-  return t === 0x16 || (t >= 0x18 && t <= 0x23) || (t >= 0x32 && t <= 0x40)
+  return E3_BRIDGES.has(t) || t === 0x16 || (t >= 0x18 && t <= 0x23) || (t >= 0x32 && t <= 0x40)
     || t === 0x47 || t === 0x4a || t === 0x4b || t === 0x56;
 }
 
